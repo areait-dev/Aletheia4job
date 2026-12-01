@@ -18,6 +18,7 @@ import { checkRateLimit, getClientIp } from "../rate-limiter";
 import { unstable_cache } from "next/cache";
 import { logFunnelEvent } from "./funnelEvents";
 import { validateCvForOrganization } from "../cvStorage";
+import { PUBLIC_JOB_WHERE } from "../publicJobs";
 
 // Libreria OpenAI (compatibile con Groq)
 import OpenAI from 'openai';
@@ -161,7 +162,7 @@ export async function deleteJobAction(id: string): Promise<DeleteJobResult> {
 // mostrato all'utente; uno annuncio nuovo può impiegare fino a 60s a comparire.
 const getCachedPublicJobs = unstable_cache(
   async (sector?: string, location?: string, mode?: string) => {
-    const where: Prisma.JobWhereInput = { isActive: true, status: "Aperto", postToCareerPage: { not: false } };
+    const where: Prisma.JobWhereInput = { ...PUBLIC_JOB_WHERE };
     if (sector && sector !== "tutti") where.sector = { equals: sector, mode: "insensitive" };
     if (location) where.location = { contains: location, mode: "insensitive" };
     if (mode) where.mode = mode;
@@ -196,7 +197,7 @@ export async function getPublicJobsAction(params?: { sector?: string; location?:
 const getCachedPublicJobSlugMap = unstable_cache(
   async () => {
     const jobs = await dbUnscoped.job.findMany({
-      where: { isActive: true, status: "Aperto", postToCareerPage: { not: false } },
+      where: PUBLIC_JOB_WHERE,
       orderBy: [{ postedAt: "asc" }, { id: "asc" }],
       select: { id: true, title: true, location: true },
     });
@@ -235,7 +236,7 @@ export async function resolvePublicJobSlugAction(slug: string): Promise<{ id: st
 export async function getPublicJobByIdAction(id: string) {
   try {
     return await dbUnscoped.job.findFirst({
-      where: { id, isActive: true, status: "Aperto", postToCareerPage: { not: false } },
+      where: { id, ...PUBLIC_JOB_WHERE },
       select: {
         id: true, organizationId: true, title: true, company: true, companyLogoUrl: true, imageUrl: true, location: true, sector: true, mode: true,
         salaryMin: true, salaryMax: true, salaryCurrency: true, remoteType: true,

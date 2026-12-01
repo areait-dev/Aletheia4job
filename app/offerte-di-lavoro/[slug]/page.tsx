@@ -9,6 +9,7 @@ import Logo from '@/components/Logo';
 import Reveal from '@/components/Reveal';
 import ThemeToggle from '@/components/ThemeToggle';
 import { truncateAtWordBoundary } from '@/utils/text';
+import { toEmploymentType } from '@/utils/publicJobs';
 import { SOCIAL_LINKS } from '@/utils/socialLinks';
 import ApplyClickCta from '@/components/ApplyClickCta';
 import { logFunnelEvent } from '@/utils/actions/funnelEvents';
@@ -64,7 +65,7 @@ function jobPostingJsonLd(job: NonNullable<Awaited<ReturnType<typeof getPublicJo
       value: job.id,
     },
     datePosted: job.postedAt ? new Date(job.postedAt).toISOString() : undefined,
-    employmentType: job.mode?.toUpperCase().replace('-', '_'),
+    employmentType: toEmploymentType(job.mode),
     hiringOrganization: {
       '@type': 'Organization',
       name: job.company,
