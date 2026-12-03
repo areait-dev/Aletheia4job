@@ -88,6 +88,19 @@ describe("applySpontaneousApplicationAction", () => {
     );
   });
 
+  it("salva l'origine indicata (modulo incorporato), altrimenti quella predefinita", async () => {
+    prismaMock.candidate.findFirst.mockResolvedValue(null);
+    prismaMock.candidate.create.mockResolvedValue({ id: "candidate-1" });
+
+    await applySpontaneousApplicationAction({ ...validPayload, source: "sito Promotergroup" });
+    await applySpontaneousApplicationAction(validPayload);
+
+    expect(prismaMock.candidate.create.mock.calls.map(([arg]) => arg.data.source)).toEqual([
+      "sito Promotergroup",
+      "Candidatura Spontanea",
+    ]);
+  });
+
   it("happy path: candidato già esistente (stessa email), aggiorna invece di duplicare", async () => {
     prismaMock.candidate.findFirst.mockResolvedValue({ id: "candidate-existing", phone: "old" });
     prismaMock.candidate.update.mockResolvedValue({ id: "candidate-existing" });

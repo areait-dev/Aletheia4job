@@ -1,0 +1,10 @@
+{
+  "percorsoCandidatura": "/incorpora/candidatura-spontanea",
+  "originiConsentite": [
+    "https://promotergroupspa.vercel.app",
+    "https://www.promotergroup.eu",
+    "https://promotergroup.eu",
+    "http://localhost:3000"
+  ],
+  "origineCandidatura": "sito Promotergroup"
+}

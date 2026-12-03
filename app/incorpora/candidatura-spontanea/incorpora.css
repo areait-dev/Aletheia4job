@@ -1,0 +1,108 @@
+/* Stili della sola pagina incorporata. Ogni regola è limitata a [data-incorpora]. */
+
+/* Sfondo trasparente e nessuno scorrimento proprio: l'altezza la regola la pagina contenitore.
+   color-scheme "normal": se differisse da quello dell'iframe, il browser dipingerebbe uno sfondo opaco. */
+html:has([data-incorpora]),
+html:has([data-incorpora]) body {
+  background: transparent !important;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  color-scheme: normal !important;
+}
+
+[data-incorpora] {
+  display: flow-root;
+  --testo: #000814;
+  --testo-rgb: 0 8 20;
+  --campo: #f7f6f4;
+  --errore: #b91c1c;
+  --successo: #166534;
+  color: var(--testo);
+}
+
+[data-incorpora='scuro'] {
+  --testo: #f0eee9;
+  --testo-rgb: 240 238 233;
+  --campo: #001428;
+  --errore: #f87171;
+  --successo: #4ade80;
+}
+
+[data-incorpora] :is(h3, p, span, label) {
+  color: var(--testo);
+}
+
+[data-incorpora] h3 {
+  font-weight: 600;
+}
+
+/* Campi: testo di almeno 16px (niente zoom automatico su iPhone e iPad).
+   Bordo attenuato ma con contrasto di almeno 3:1. */
+[data-incorpora] input:not([type='checkbox']):not([type='file']) {
+  font-size: 16px;
+  color: var(--testo);
+  background-color: var(--campo);
+  border: 1px solid rgb(var(--testo-rgb) / 0.55);
+}
+
+[data-incorpora] input::placeholder {
+  color: rgb(var(--testo-rgb) / 0.65);
+}
+
+[data-incorpora] input[aria-invalid='true'] {
+  border-color: var(--errore);
+}
+
+[data-incorpora] input[type='checkbox'] {
+  accent-color: #0563f0;
+}
+
+[data-incorpora] .zona-cv {
+  background-color: var(--campo);
+  border-color: rgb(var(--testo-rgb) / 0.55);
+}
+
+[data-incorpora] .zona-cv :is(svg) {
+  color: var(--testo);
+}
+
+[data-incorpora] .zona-cv .text-green-600,
+[data-incorpora] .zona-cv .text-green-500,
+[data-incorpora] .esito-ok svg {
+  color: var(--successo);
+}
+
+/* Focus visibile in entrambi i temi, disegnato all'interno per non essere tagliato dal bordo dell'iframe. */
+[data-incorpora] :is(input, button, a):focus-visible,
+[data-incorpora] input[type='file']:focus-visible + .zona-cv {
+  outline: 2px solid #0563f0;
+  outline-offset: -2px;
+  box-shadow: none;
+}
+
+[data-incorpora] button[type='submit'] {
+  font-weight: 600;
+  color: #fff;
+  background-color: #0563f0;
+  box-shadow: none;
+}
+
+[data-incorpora] button[type='submit']:hover {
+  background-color: #044ab4;
+}
+
+[data-incorpora] a {
+  color: var(--testo);
+  text-decoration: underline;
+}
+
+[data-incorpora] .text-destructive,
+[data-incorpora] .text-destructive a,
+[data-incorpora] [role='alert'] {
+  color: var(--errore);
+}
+
+[data-incorpora] [role='alert'] {
+  border: 1px solid var(--errore);
+}

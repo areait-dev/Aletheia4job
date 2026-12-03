@@ -1,3 +1,5 @@
+const incorpora = require('./utils/incorpora.json');
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     typescript: {
@@ -8,6 +10,19 @@ const nextConfig = {
     },
     experimental: {
         serverComponentsExternalPackages: ['pdf-parse', 'pdfjs-dist'],
+    },
+    // Solo il modulo incorporabile: chi può metterlo in un iframe e niente indicizzazione.
+    // Non aggiungere X-Frame-Options a questo percorso: bloccherebbe l'iframe.
+    async headers() {
+        return [
+            {
+                source: incorpora.percorsoCandidatura,
+                headers: [
+                    { key: 'Content-Security-Policy', value: `frame-ancestors ${incorpora.originiConsentite.join(' ')}` },
+                    { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+                ],
+            },
+        ];
     },
     // Vecchi URL in inglese -> nuovi URL in italiano (segnalibri e link già condivisi).
     async redirects() {

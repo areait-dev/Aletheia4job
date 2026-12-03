@@ -1,8 +1,15 @@
 import { createServerClient, type CookieOptions } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 import { isMultipostingEnabled, isMultipostingPath } from '@/utils/featureFlags'
+import incorpora from '@/utils/incorpora.json'
 
 export async function updateSession(request: NextRequest) {
+  // Modulo incorporato nel sito di Promotergroup: pubblico e senza sessione, quindi nessun cookie.
+  // Solo l'indirizzo esatto: ogni altro percorso sotto /incorpora segue le regole normali.
+  if (request.nextUrl.pathname === incorpora.percorsoCandidatura) {
+    return NextResponse.next()
+  }
+
   // Multiposting: a flag spento questi endpoint non esistono (404, senza passare dal login).
   // A flag acceso il webhook ha un'autenticazione propria (secret) e salta la sessione.
   if (isMultipostingPath(request.nextUrl.pathname)) {

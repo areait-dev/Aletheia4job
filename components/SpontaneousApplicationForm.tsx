@@ -14,12 +14,26 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 
-export default function SpontaneousApplicationForm() {
+type Props = {
+  /** Versione per l'iframe: senza card, titolo, introduzione, avvisi a comparsa e link al resto del sito. */
+  incorporata?: boolean;
+  /** Origine salvata sul candidato (colonna `source`); se assente decide l'azione server. */
+  origine?: string;
+};
+
+export default function SpontaneousApplicationForm({ incorporata = false, origine }: Props = {}) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [uploadError, setUploadError] = useState<string | null>(null);
   const { toast } = useToast();
+
+  // Nella pagina incorporata gli avvisi a comparsa finirebbero fuori vista (l'iframe è alto quanto
+  // il modulo): gli errori si mostrano dentro il modulo.
+  const avvisa = (props: Parameters<typeof toast>[0]) => {
+    if (!incorporata) toast(props);
+  };
 
   const form = useForm<SpontaneousApplicationType>({
     resolver: zodResolver(spontaneousApplicationSchema),
@@ -38,9 +52,11 @@ export default function SpontaneousApplicationForm() {
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    setUploadError(null);
 
     if (isFileTooLarge(file.size)) {
-      toast({
+      setUploadError(fileTooLargeMessage(file.size, 'CV'));
+      avvisa({
         title: 'File troppo grande',
         description: fileTooLargeMessage(file.size, 'CV'),
         variant: 'destructive',
@@ -54,7 +70,8 @@ export default function SpontaneousApplicationForm() {
       const { url, error } = await uploadCV(file, { bucket: 'candidates' });
 
       if (error || !url) {
-        toast({
+        setUploadError(error || 'Non è stato possibile caricare il CV. Riprova.');
+        avvisa({
           title: 'Errore caricamento',
           description: error || 'Non è stato possibile caricare il CV. Riprova.',
           variant: 'destructive',
@@ -63,13 +80,14 @@ export default function SpontaneousApplicationForm() {
       }
 
       form.setValue('cvUrl', url, { shouldValidate: true });
-      toast({
+      avvisa({
         title: 'CV caricato',
         description: 'Il tuo curriculum è stato caricato correttamente.',
       });
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Errore sconosciuto';
-      toast({
+      setUploadError(message);
+      avvisa({
         title: 'Errore caricamento',
         description: message,
         variant: 'destructive',
@@ -91,23 +109,24 @@ export default function SpontaneousApplicationForm() {
         city: values.city,
         sector: values.sector,
         cvUrl: values.cvUrl || undefined,
+        source: origine,
       });
 
       if (result.ok) {
         setIsSuccess(true);
-        toast({
+        avvisa({
           title: 'Candidatura inviata!',
           description: 'Il tuo profilo è stato inserito nel nostro database.',
         });
       } else {
         const message = result.error || "Si è verificato un errore durante l'invio.";
         setSubmitError(message);
-        toast({ title: 'Errore', description: message, variant: 'destructive' });
+        avvisa({ title: 'Errore', description: message, variant: 'destructive' });
       }
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Errore imprevisto';
       setSubmitError(`Errore di rete o di sistema: ${message}`);
-      toast({ title: 'Errore', description: message, variant: 'destructive' });
+      avvisa({ title: 'Errore', description: message, variant: 'destructive' });
     } finally {
       setIsSubmitting(false);
     }
@@ -117,7 +136,12 @@ export default function SpontaneousApplicationForm() {
 
   if (isSuccess) {
     return (
-      <div className="bg-white/70 dark:bg-background/70 backdrop-blur-md border border-white/40 dark:border-white/10 rounded-3xl p-8 text-center space-y-4 shadow-sm">
+      <div
+        role={incorporata ? 'status' : undefined}
+        className={incorporata
+          ? 'esito-ok py-6 text-center space-y-4'
+          : 'bg-white/70 dark:bg-background/70 backdrop-blur-md border border-white/40 dark:border-white/10 rounded-3xl p-8 text-center space-y-4 shadow-sm'}
+      >
         <div className="w-16 h-16 bg-green-500/20 text-green-500 rounded-full flex items-center justify-center mx-auto">
           <CheckCircle2 className="w-10 h-10" />
         </div>
@@ -125,9 +149,11 @@ export default function SpontaneousApplicationForm() {
         <p className="text-muted-foreground text-sm">
           Grazie per l&apos;interesse. Verrai inserito nel nostro Database: ti contatteremo qualora una posizione aperta fosse in linea con la tua figura professionale.
         </p>
-        <Button asChild>
-          <a href="/">Torna alle posizioni</a>
-        </Button>
+        {!incorporata && (
+          <Button asChild>
+            <a href="/">Torna alle posizioni</a>
+          </Button>
+        )}
       </div>
     );
   }
@@ -137,16 +163,20 @@ export default function SpontaneousApplicationForm() {
       <form
         onSubmit={form.handleSubmit(onSubmit)}
         noValidate
-        className="bg-white/70 dark:bg-background/70 backdrop-blur-md border border-white/40 dark:border-white/10 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm"
+        className={incorporata
+          ? 'space-y-6'
+          : 'bg-white/70 dark:bg-background/70 backdrop-blur-md border border-white/40 dark:border-white/10 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm'}
       >
-        <div className="space-y-2">
-          <h1 className="text-2xl font-bold">Candidatura spontanea</h1>
-          <p className="text-sm text-muted-foreground">
-            Non trovi la posizione che fa per te? Compila il form: verrai inserito nel nostro Database e ti contatteremo qualora una posizione aperta fosse in linea con la tua figura professionale.
-          </p>
-        </div>
+        {!incorporata && (
+          <div className="space-y-2">
+            <h1 className="text-2xl font-bold">Candidatura spontanea</h1>
+            <p className="text-sm text-muted-foreground">
+              Non trovi la posizione che fa per te? Compila il form: verrai inserito nel nostro Database e ti contatteremo qualora una posizione aperta fosse in linea con la tua figura professionale.
+            </p>
+          </div>
+        )}
 
-        {submitError && (
+        {!incorporata && submitError && (
           <div className="rounded-xl border border-red-500/30 bg-red-500/5 px-4 py-3 text-sm text-red-600">
             {submitError}
           </div>
@@ -253,7 +283,7 @@ export default function SpontaneousApplicationForm() {
                     className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
                     disabled={uploading}
                   />
-                  <div className={`border-2 border-dashed rounded-2xl p-6 text-center transition-colors ${
+                  <div className={`${incorporata ? 'zona-cv ' : ''}border-2 border-dashed rounded-2xl p-6 text-center transition-colors ${
                     cvUrl ? 'border-green-500/30 bg-green-500/5' : 'border-border hover:border-primary/30'
                   }`}>
                     {uploading ? (
@@ -278,6 +308,9 @@ export default function SpontaneousApplicationForm() {
                 </div>
               </FormControl>
               <FormMessage />
+              {incorporata && uploadError && (
+                <p role="alert" className="rounded-xl px-4 py-3 text-sm">{uploadError}</p>
+              )}
             </FormItem>
           )}
         />
@@ -314,6 +347,10 @@ export default function SpontaneousApplicationForm() {
             </FormItem>
           )}
         />
+
+        {incorporata && submitError && (
+          <p role="alert" className="rounded-xl px-4 py-3 text-sm">{submitError}</p>
+        )}
 
         <Button
           type="submit"

@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import ThemeToggle from '@/components/ThemeToggle';
-import { isDashboardRoute } from '@/utils/publicRouteSegments';
+import { isDashboardRoute, isEmbedRoute } from '@/utils/publicRouteSegments';
 
 // Route della dashboard autenticata: ha già un proprio ThemeToggle in
 // components/Navbar.tsx, quindi qui va nascosto per non duplicarlo. Le
@@ -15,7 +15,7 @@ const HAS_OWN_TOGGLE_PREFIXES = ['/offerte-di-lavoro', '/registrazione'];
 export default function PublicThemeToggle() {
   const pathname = usePathname() || '/';
 
-  if (isDashboardRoute(pathname)) return null;
+  if (isDashboardRoute(pathname) || isEmbedRoute(pathname)) return null;
   if (HAS_OWN_TOGGLE_PREFIXES.some(p => pathname.startsWith(p))) return null;
 
   return (

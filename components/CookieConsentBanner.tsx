@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { Cookie } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { isDashboardRoute } from '@/utils/publicRouteSegments';
+import { isDashboardRoute, isEmbedRoute } from '@/utils/publicRouteSegments';
 
 const STORAGE_KEY = 'aletheia4job:cookie-consent';
 
@@ -44,7 +44,7 @@ export default function CookieConsentBanner() {
     setVisible(true);
   }, [pathname]);
 
-  if (isDashboardRoute(pathname) || !visible) return null;
+  if (isDashboardRoute(pathname) || isEmbedRoute(pathname) || !visible) return null;
 
   function accept() {
     try {

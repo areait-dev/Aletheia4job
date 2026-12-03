@@ -12,3 +12,8 @@ export function isDashboardRoute(pathname: string): boolean {
   const firstSegment = (pathname || '/').split('/')[1] || '';
   return DASHBOARD_ROUTE_SEGMENTS.includes(firstSegment);
 }
+
+// Pagine mostrate dentro un iframe su altri siti: nessun elemento globale (tema, banner cookie).
+export function isEmbedRoute(pathname: string): boolean {
+  return (pathname || '/').split('/')[1] === 'incorpora';
+}
