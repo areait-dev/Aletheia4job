@@ -72,8 +72,11 @@ export function checkRateLimit(key: string, limit: number, windowMs: number): Ra
  * degrada a un singolo bucket condiviso, meglio di nessun limite.
  */
 export function getClientIp(): string {
-  const headerList = headers();
+  return clientIpFromHeaders(headers());
+}
 
+/** Come `getClientIp`, per i route handler che hanno già gli header della richiesta. */
+export function clientIpFromHeaders(headerList: { get(name: string): string | null }): string {
   const forwardedFor = headerList.get('x-forwarded-for');
   if (forwardedFor) {
     return forwardedFor.split(',')[0].trim();
