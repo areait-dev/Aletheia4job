@@ -15,6 +15,7 @@ import { checkRateLimit, getClientIp } from "../rate-limiter";
 import { logFunnelEvent } from "./funnelEvents";
 import { validateCvForOrganization } from "../cvStorage";
 import { removeCvFileAfterCandidateDelete } from "../cvFileCleanup";
+import { noteConOrigine } from "../candidaturePromotergroup";
 
 // Candidatura spontanea pubblica (nessun annuncio associato). L'organizzazione e
 // il proprietario destinatari sono fissati via env, perché la piattaforma è
@@ -52,6 +53,7 @@ export async function applySpontaneousApplicationAction(values: {
     if (!cvCheck.ok) return { ok: false, error: cvCheck.error };
 
     if (existing) {
+      const notes = noteConOrigine(existing, values.source, new Date());
       await prisma.candidate.update({
         where: { id: existing.id },
         data: {
@@ -61,6 +63,7 @@ export async function applySpontaneousApplicationAction(values: {
           city: values.city,
           sector: values.sector,
           ...(cvCheck.value ? { cvUrl: cvCheck.value } : {}),
+          ...(notes ? { notes } : {}),
         },
       });
       // Solo dopo che la scrittura è andata a buon fine: logFunnelEvent

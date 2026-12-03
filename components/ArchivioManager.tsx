@@ -15,6 +15,8 @@ import SectorFolders from "./SectorFolders";
 import FolderGroup from "./FolderGroup";
 import { Sparkles, Inbox, Loader2, SearchX, Search, Users, ListChecks } from "lucide-react";
 import { isLongListCandidate } from "./JobFolders";
+import { isCandidaturaPromotergroup } from "@/utils/candidaturePromotergroup";
+import incorpora from "@/utils/incorpora.json";
 import { cn } from "@/lib/utils";
 
 type Tab = "tutti" | "posizioni" | "longlist" | "settore";
@@ -86,7 +88,10 @@ export default function ArchivioManager() {
   // La Long List (form /diventa-docente) è un sottoinsieme delle posizioni aperte.
   const isLongList = isLongListCandidate;
   const automaticCandidates = filtered.filter(c => isLongList(c) || (c.applications && c.applications.length > 0));
-  const manualCandidates = filtered.filter(c => !isLongList(c) && (!c.applications || c.applications.length === 0));
+  // Chi arriva dal sito di Promotergroup ha la sua cartella invece di quelle per settore;
+  // se ha anche candidature a posizioni o è in Long List resta visibile pure lì.
+  const promotergroupCandidates = filtered.filter(isCandidaturaPromotergroup);
+  const manualCandidates = filtered.filter(c => !isLongList(c) && !isCandidaturaPromotergroup(c) && (!c.applications || c.applications.length === 0));
   const longListCandidates = filtered.filter(c => isLongList(c));
 
   const tabs: { id: Tab; label: string; icon: any; count: number }[] = [
@@ -148,6 +153,7 @@ export default function ArchivioManager() {
         <div className="space-y-6">
           {tab === "tutti" && (
             <>
+              <FolderGroup title={incorpora.nomeCartella} candidates={promotergroupCandidates} subtitle="candidature" variant="primary" />
               <JobFolders candidates={automaticCandidates} />
               {manualCandidates.length > 0 && <SectorFolders candidates={manualCandidates} />}
             </>

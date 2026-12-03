@@ -101,6 +101,22 @@ describe("applySpontaneousApplicationAction", () => {
     ]);
   });
 
+  it("candidato esistente che arriva da Promotergroup: aggiunge il segno nelle note una sola volta", async () => {
+    prismaMock.candidate.update.mockResolvedValue({ id: "c1" });
+    prismaMock.candidate.findFirst.mockResolvedValueOnce({ id: "c1", source: "Diretto", notes: "Nota del recruiter" });
+    await applySpontaneousApplicationAction({ ...validPayload, source: "sito Promotergroup" });
+    const notes = prismaMock.candidate.update.mock.calls[0][0].data.notes;
+    expect(notes).toMatch(/^Nota del recruiter\n\n\[sito Promotergroup — /);
+
+    prismaMock.candidate.findFirst.mockResolvedValueOnce({ id: "c1", source: "Diretto", notes });
+    await applySpontaneousApplicationAction({ ...validPayload, source: "sito Promotergroup" });
+    prismaMock.candidate.findFirst.mockResolvedValueOnce({ id: "c1", source: "Diretto", notes: null });
+    await applySpontaneousApplicationAction(validPayload);
+    for (const call of prismaMock.candidate.update.mock.calls.slice(1)) {
+      expect(call[0].data).not.toHaveProperty("notes");
+    }
+  });
+
   it("happy path: candidato già esistente (stessa email), aggiorna invece di duplicare", async () => {
     prismaMock.candidate.findFirst.mockResolvedValue({ id: "candidate-existing", phone: "old" });
     prismaMock.candidate.update.mockResolvedValue({ id: "candidate-existing" });
