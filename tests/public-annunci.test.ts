@@ -96,7 +96,7 @@ describe("GET /api/public/annunci", () => {
         {
           titolo: "Impiegato Amministrativo",
           societa: "Società Prova S.p.A.",
-          url: "https://www.aletheia4job.it/offerte-di-lavoro/impiegato-amministrativo",
+          url: "https://aletheia4job.it/offerte-di-lavoro/impiegato-amministrativo",
           data: "2026-12-01", // le 23:30 UTC sono già il giorno dopo in Italia
           scadenza: "2099-12-31",
           sede: "Ragusa",

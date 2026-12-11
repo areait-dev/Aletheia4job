@@ -1,15 +1,5 @@
 import { MetadataRoute } from "next";
-import { headers } from "next/headers";
-
-// Vedi commento in app/sitemap.ts: preferisce l'host reale della richiesta
-// a NEXT_PUBLIC_SITE_URL, che su Vercel puo' essere mal configurato.
-function getSiteUrl(): string {
-  const host = headers().get("host");
-  if (host && !host.includes("localhost")) {
-    return `https://${host}`;
-  }
-  return process.env.NEXT_PUBLIC_SITE_URL || "https://aletheia4job.it";
-}
+import { SITE_URL } from "@/utils/site";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -34,10 +24,13 @@ export default function robots(): MetadataRoute.Robots {
           "/sign-in",
           "/sign-up",
           "/invito",
+          "/reimposta-password",
+          "/auth",
+          "/incorpora",
           "/api",
         ],
       },
     ],
-    sitemap: `${getSiteUrl()}/sitemap.xml`,
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

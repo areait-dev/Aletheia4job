@@ -13,29 +13,15 @@
  * - Metadata is used for SEO and social media sharing
  */
 import type { Metadata } from "next";
-import { headers } from "next/headers";
 import "./globals.css";
 import Providers from "./providers";
 import PublicThemeToggle from "@/components/PublicThemeToggle";
 import CookieConsentBanner from "@/components/CookieConsentBanner";
-
-// Preferisce l'host reale della richiesta a NEXT_PUBLIC_SITE_URL, che su
-// Vercel puo' essere mal configurato (vedi app/sitemap.ts e app/robots.ts
-// per lo stesso pattern): senza questo, metadataBase - e quindi ogni
-// canonical/og:url/og:image relativo generato dall'app - punterebbe a
-// un dominio sbagliato in produzione.
-function getSiteUrl(): string {
-  const host = headers().get("host");
-  if (host && !host.includes("localhost")) {
-    return `https://${host}`;
-  }
-  return process.env.NEXT_PUBLIC_SITE_URL || "https://aletheia4job.it";
-}
+import { SITE_URL } from "@/utils/site";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const siteUrl = getSiteUrl();
   return {
-    metadataBase: new URL(siteUrl),
+    metadataBase: new URL(SITE_URL),
     title: {
       default: "Offerte di Lavoro | Aletheia4Job",
       template: "%s | Aletheia4Job",
@@ -62,7 +48,6 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       type: "website",
       locale: "it_IT",
-      url: siteUrl,
       siteName: "Aletheia4Job",
       title: "Offerte di Lavoro | Aletheia4Job",
       description:
@@ -90,9 +75,8 @@ export async function generateMetadata(): Promise<Metadata> {
         },
       ],
     },
-    alternates: {
-      canonical: siteUrl,
-    },
+    // Niente canonical qui: verrebbe ereditato da ogni pagina che non ne
+    // dichiara uno, facendola passare per la home. Ogni pagina pubblica ha il suo.
   };
 }
 

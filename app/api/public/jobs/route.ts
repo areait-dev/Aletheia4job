@@ -1,10 +1,10 @@
 import { NextResponse } from 'next/server';
 import { dbUnscoped } from '@/utils/db';
 import { getPublicJobSlugMapAction } from '@/utils/actions/jobs';
+import { SITE_URL } from '@/utils/site';
 
 export const dynamic = 'force-dynamic';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://aletheia4job.it';
 const DEFAULT_LIMIT = 6;
 const MAX_LIMIT = 50;
 const CACHE_CONTROL = 'public, s-maxage=300, stale-while-revalidate=600';

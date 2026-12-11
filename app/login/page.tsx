@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { LoginForm } from "@/components/LoginForm";
 
 export const dynamic = 'force-dynamic';
+export const metadata = { robots: { index: false, follow: false } };
 
 export default function LoginPage() {
   return (

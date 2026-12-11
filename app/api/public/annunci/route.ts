@@ -3,11 +3,10 @@ import { dbUnscoped } from '@/utils/db';
 import { getPublicJobSlugMapAction } from '@/utils/actions/jobs';
 import { PUBLIC_JOB_WHERE, toEmploymentType } from '@/utils/publicJobs';
 import { logger } from '@/utils/logger';
+import { SITE_URL } from '@/utils/site';
 
 export const dynamic = 'force-dynamic';
 
-// Dominio fisso: gli url devono essere gli stessi qualunque sia l'host chiamato.
-const SITE_URL = 'https://www.aletheia4job.it';
 const DEFAULT_LIMIT = 10;
 const MAX_LIMIT = 50;
 const MAX_COMPANY_LENGTH = 200;

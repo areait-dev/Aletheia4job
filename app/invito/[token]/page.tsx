@@ -4,6 +4,7 @@ import { acceptMemberInviteAction } from "@/utils/actions";
 import { createClient } from "@/utils/supabase/server";
 
 export const dynamic = "force-dynamic";
+export const metadata = { robots: { index: false, follow: false } };
 
 async function resolveUser(): Promise<{ userId?: string; email: string | null }> {
   try {

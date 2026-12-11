@@ -1,5 +1,6 @@
 import { getPublicJobByIdAction, resolvePublicJobSlugAction } from '@/utils/actions';
 import { notFound, redirect } from 'next/navigation';
+import { SITE_URL } from '@/utils/site';
 import { MapPin, Briefcase, Clock, Euro, ArrowLeft, Star, MapPinned, ListChecks } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -65,6 +66,7 @@ function jobPostingJsonLd(job: NonNullable<Awaited<ReturnType<typeof getPublicJo
       value: job.id,
     },
     datePosted: job.postedAt ? new Date(job.postedAt).toISOString() : undefined,
+    validThrough: job.expiresAt ? new Date(job.expiresAt).toISOString() : undefined,
     employmentType: toEmploymentType(job.mode),
     hiringOrganization: {
       '@type': 'Organization',
@@ -201,7 +203,7 @@ export default async function CareerJobPage({ params }: { params: { slug: string
     ? 'Più sedi disponibili'
     : job.location;
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://aletheia4job.it';
+  const siteUrl = SITE_URL;
 
   return (
     <div className="min-h-screen bg-background">

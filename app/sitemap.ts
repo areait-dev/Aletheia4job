@@ -1,21 +1,13 @@
 import { MetadataRoute } from "next";
-import { headers } from "next/headers";
+import { SITE_URL } from "@/utils/site";
+import { isCompanySignUpEnabled } from "@/utils/featureFlags";
 import { getPublicJobsAction, getPublicJobSlugMapAction } from "@/utils/actions";
 
-// Deriva il dominio dalla richiesta reale invece di fidarsi solo di
-// NEXT_PUBLIC_SITE_URL: se quella variabile e' mal configurata su Vercel
-// (es. rimasta a localhost) la sitemap resterebbe comunque corretta.
-function getSiteUrl(): string {
-  const host = headers().get("host");
-  if (host && !host.includes("localhost")) {
-    const protocol = host.includes("localhost") ? "http" : "https";
-    return `${protocol}://${host}`;
-  }
-  return process.env.NEXT_PUBLIC_SITE_URL || "https://aletheia4job.it";
-}
+// Annunci sempre aggiornati: la sitemap si rigenera a ogni richiesta.
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = getSiteUrl();
+  const siteUrl = SITE_URL;
   const [jobs, slugMap] = await Promise.all([
     getPublicJobsAction(),
     getPublicJobSlugMapAction(),
@@ -41,6 +33,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    {
+      url: `${siteUrl}/registrazione`,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    ...(isCompanySignUpEnabled()
+      ? [{ url: `${siteUrl}/aziende/registrati`, changeFrequency: "monthly" as const, priority: 0.5 }]
+      : []),
+    { url: `${siteUrl}/privacy-policy`, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${siteUrl}/cookie-policy`, changeFrequency: "yearly", priority: 0.2 },
     ...jobEntries,
   ];
 }

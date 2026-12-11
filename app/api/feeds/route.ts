@@ -3,9 +3,9 @@ import { isMultipostingEnabled } from '@/utils/featureFlags';
 import { dbUnscoped } from '@/utils/db';
 import { buildAggregatorXmlFeed } from '@/utils/aggregator';
 import { JobStatus, JobMode } from '@/utils/types';
+import { SITE_URL } from '@/utils/site';
 
 const AUTH_TOKEN = process.env.AGGREGATOR_FEED_TOKEN;
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://example.com';
 
 export const dynamic = 'force-dynamic';
 
