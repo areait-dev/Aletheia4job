@@ -13,6 +13,7 @@ import { spontaneousApplicationSchema, SpontaneousApplicationType } from '@/util
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
+import PrivacyConsentDialog from '@/components/PrivacyConsentDialog';
 
 type Props = {
   /** Versione per l'iframe: senza card, titolo, introduzione, avvisi a comparsa e link al resto del sito. */
@@ -35,6 +36,7 @@ export default function SpontaneousApplicationForm({ incorporata = false, origin
     if (!incorporata) toast(props);
   };
 
+  const [privacyOpen, setPrivacyOpen] = useState(false);
   const form = useForm<SpontaneousApplicationType>({
     resolver: zodResolver(spontaneousApplicationSchema),
     defaultValues: {
@@ -324,26 +326,36 @@ export default function SpontaneousApplicationForm({ incorporata = false, origin
                 <input
                   type="checkbox"
                   checked={field.value === true}
-                  onChange={e => field.onChange(e.target.checked)}
+                  onChange={e => (e.target.checked ? setPrivacyOpen(true) : field.onChange(false))}
                   className="mt-0.5 w-4 h-4 shrink-0 rounded border accent-primary outline-none transition-colors"
                 />
               </FormControl>
               <div className="space-y-1">
                 <FormLabel className="font-normal text-xs text-muted-foreground leading-relaxed">
                   Accetto il trattamento dei dati personali ai sensi della{' '}
-                  <a
-                    href="/privacy-policy"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <button
+                    type="button"
                     className="text-primary font-medium hover:underline"
-                    onClick={e => e.stopPropagation()}
+                    onClick={e => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      setPrivacyOpen(true);
+                    }}
                   >
                     Privacy Policy
-                  </a>
+                  </button>
                   .
                 </FormLabel>
                 <FormMessage />
               </div>
+              <PrivacyConsentDialog
+                open={privacyOpen}
+                onClose={() => setPrivacyOpen(false)}
+                onAccept={() => {
+                  field.onChange(true);
+                  setPrivacyOpen(false);
+                }}
+              />
             </FormItem>
           )}
         />

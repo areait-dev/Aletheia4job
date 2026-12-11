@@ -13,6 +13,7 @@ import { buildJobApplicationSchema, JobApplicationType } from "@/utils/types";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import PrivacyConsentDialog from "@/components/PrivacyConsentDialog";
 import {
   Select,
   SelectContent,
@@ -38,6 +39,7 @@ export default function JobApplicationForm({ jobId, jobTitle, locationInputType,
   const requiresAppliedLocation = locationInputType === "select" || locationInputType === "free_text";
   const schema = useMemo(() => buildJobApplicationSchema(requiresAppliedLocation), [requiresAppliedLocation]);
 
+  const [privacyOpen, setPrivacyOpen] = useState(false);
   const form = useForm<JobApplicationType>({
     resolver: zodResolver(schema),
     defaultValues: {
@@ -411,7 +413,7 @@ export default function JobApplicationForm({ jobId, jobTitle, locationInputType,
                   <input
                     type="checkbox"
                     checked={field.value === true}
-                    onChange={e => field.onChange(e.target.checked)}
+                    onChange={e => (e.target.checked ? setPrivacyOpen(true) : field.onChange(false))}
                     className="mt-0.5 w-5 h-5 accent-primary shrink-0 cursor-pointer"
                   />
                 </FormControl>
@@ -421,6 +423,15 @@ export default function JobApplicationForm({ jobId, jobTitle, locationInputType,
                   </FormLabel>
                   <FormMessage />
                 </div>
+                <PrivacyConsentDialog
+                  open={privacyOpen}
+                  onClose={() => setPrivacyOpen(false)}
+                  onAccept={() => {
+                    field.onChange(true);
+                    setPrivacyOpen(false);
+                  }}
+                />
+              
               </FormItem>
             )}
           />
