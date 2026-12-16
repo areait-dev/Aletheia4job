@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
+import CookiePreferencesButton from '@/components/CookiePreferencesButton';
 
 export const metadata = {
   title: 'Cookie Policy | Alètheia S.r.l.',
-  description: 'Informativa sui cookie utilizzati dal portale Alètheia4job per la gestione di sessione e autenticazione.',
+  description: 'Informativa sui cookie utilizzati dal portale Alètheia4job per sessione, autenticazione e statistiche di visita.',
   alternates: { canonical: '/cookie-policy' },
 };
 
@@ -13,6 +14,12 @@ const cookieTable = [
     tipologia: 'Tecnico / necessario',
     finalita: 'Gestione della sessione di autenticazione degli utenti registrati (recruiter e staff Alètheia)',
     durata: 'Sessione / fino al logout o alla scadenza del token',
+  },
+  {
+    nome: '_ga / _ga_*',
+    tipologia: 'Statistico, di terza parte (Google) / solo con consenso',
+    finalita: 'Statistiche di visita con Google Analytics, caricato tramite Google Tag Manager',
+    durata: 'Fino a 2 anni',
   },
 ];
 
@@ -45,17 +52,17 @@ export default function CookiePolicyPage() {
             <p className="text-muted-foreground">
               I cookie sono piccoli file di testo che i siti visitati inviano al browser dell&apos;utente, dove vengono
               memorizzati per essere poi ritrasmessi agli stessi siti alla visita successiva. Il portale Alètheia4job
-              (di titolarità di Alètheia S.r.l.) utilizza esclusivamente cookie tecnici, necessari al corretto
-              funzionamento del servizio.
+              (di titolarità di Alètheia S.r.l.) utilizza cookie tecnici, necessari al corretto funzionamento del
+              servizio, e, solo con il consenso dell&apos;utente, cookie statistici di Google Analytics.
             </p>
           </section>
 
           <section className="space-y-3">
             <h2 className="text-lg font-bold">Cookie utilizzati</h2>
             <p className="text-muted-foreground">
-              Non vengono utilizzati cookie di profilazione o di terze parti a fini pubblicitari. I soli cookie
-              presenti sono di natura tecnica, indispensabili per l&apos;autenticazione degli utenti registrati
-              (recruiter e staff interno) e non richiedono consenso ai sensi della normativa vigente.
+              I cookie tecnici sono indispensabili per l&apos;autenticazione degli utenti registrati (recruiter e
+              staff interno) e non richiedono consenso. I cookie di Google Analytics, forniti da Google Ireland
+              Limited, vengono installati solo dopo aver premuto &quot;Accetta&quot; nel banner.
             </p>
             <div className="overflow-x-auto rounded-2xl border border-border">
               <table className="w-full min-w-[640px] border-collapse text-xs sm:text-sm">
@@ -84,10 +91,12 @@ export default function CookiePolicyPage() {
           <section className="space-y-3">
             <h2 className="text-lg font-bold">Gestione dei cookie</h2>
             <p className="text-muted-foreground">
-              Trattandosi di cookie tecnici necessari all&apos;erogazione del servizio, la loro disattivazione tramite le
-              impostazioni del browser può impedire il corretto funzionamento dell&apos;area riservata e delle funzionalità
-              di autenticazione del portale.
+              Il consenso ai cookie statistici è facoltativo e si può revocare o modificare in qualsiasi momento con il
+              pulsante qui sotto. La disattivazione dei cookie tecnici tramite le impostazioni del browser può invece
+              impedire il corretto funzionamento dell&apos;area riservata e delle funzionalità di autenticazione del
+              portale.
             </p>
+            <CookiePreferencesButton />
           </section>
 
           <section className="space-y-3">
