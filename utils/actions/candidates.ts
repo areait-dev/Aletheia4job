@@ -16,6 +16,7 @@ import { logFunnelEvent } from "./funnelEvents";
 import { validateCvForOrganization } from "../cvStorage";
 import { removeCvFileAfterCandidateDelete } from "../cvFileCleanup";
 import { noteConOrigine } from "../candidaturePromotergroup";
+import { notifyNewCv } from "../newCvNotification";
 
 // Candidatura spontanea pubblica (nessun annuncio associato). L'organizzazione e
 // il proprietario destinatari sono fissati via env, perché la piattaforma è
@@ -69,10 +70,17 @@ export async function applySpontaneousApplicationAction(values: {
       // Solo dopo che la scrittura è andata a buon fine: logFunnelEvent
       // inghiottisce già i propri errori internamente.
       await logFunnelEvent({ organizationId, eventType: "spontaneous_submitted" });
+      await notifyNewCv({
+        organizationId,
+        candidateId: existing.id,
+        fullName: `${values.firstName} ${values.lastName}`,
+        position: "Candidatura spontanea",
+        hasCv: Boolean(cvCheck.value),
+      });
       return { ok: true };
     }
 
-    await prisma.candidate.create({
+    const created = await prisma.candidate.create({
       data: {
         firstName: values.firstName,
         lastName: values.lastName,
@@ -91,6 +99,13 @@ export async function applySpontaneousApplicationAction(values: {
     });
 
     await logFunnelEvent({ organizationId, eventType: "spontaneous_submitted" });
+    await notifyNewCv({
+      organizationId,
+      candidateId: created.id,
+      fullName: `${values.firstName} ${values.lastName}`,
+      position: "Candidatura spontanea",
+      hasCv: Boolean(cvCheck.value),
+    });
     return { ok: true };
   } catch (error) {
     logger.error("Errore candidatura spontanea", error);
@@ -145,6 +160,7 @@ export async function getAllCandidatesAction(params: GetAllCandidatesActionTypes
           applications: {
             select: { 
               jobId: true,
+              createdAt: true,
               job: {
                 select: { title: true }
               }

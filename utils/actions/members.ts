@@ -4,6 +4,21 @@ import prisma from "@/utils/db";
 import { AuditAction, MembershipRole, MembershipInviteStatus } from "@prisma/client";
 import { canManageMembers, createAuditLogEntry, getCurrentUserPrimaryEmail, getAuthContext } from "@/utils/authz";
 import { authenticateAndRedirect } from "./shared";
+import { sendEmail } from "@/utils/email";
+
+async function sendInviteEmail(email: string, token: string) {
+  const base = (process.env.NEXT_PUBLIC_SITE_URL || "https://aletheia4job.it").replace(/\/+$/, "");
+  const url = `${base}/invito/${token}`;
+  return sendEmail({
+    to: email,
+    subject: "Invito ad Alètheia",
+    html: `<div style="font-family:Arial,sans-serif;font-size:14px;color:#1f2937">
+      <p>Hai ricevuto un invito a entrare nel team su Alètheia.</p>
+      <p><a href="${url}">Accetta l'invito</a></p>
+      <p>Accedi con questo indirizzo email (${email.replace(/&/g, "&amp;").replace(/</g, "&lt;")}). Il link scade tra 7 giorni.</p>
+    </div>`,
+  });
+}
 
 export async function getCurrentOrganizationContextAction() {
   const { userId, organizationId, role } = await authenticateAndRedirect();
@@ -41,7 +56,8 @@ export async function createMemberInviteAction(email: string, inviteRole: Member
   try {
     const invite = await prisma.membershipInvite.create({ data: { organizationId, email: normalizedEmail, role: inviteRole, invitedByUserId: userId, token, expiresAt } });
     await createAuditLogEntry({ userId, organizationId, action: AuditAction.CREATE, entity: "membership_invite", entityId: invite.id, metadata: { email: normalizedEmail, role: inviteRole } });
-    return { ok: true, invite };
+    const emailSent = await sendInviteEmail(normalizedEmail, token);
+    return { ok: true, invite, emailSent };
   } catch (error) { return { ok: false, error: "Errore creazione invito" }; }
 }
 
@@ -64,8 +80,7 @@ export async function resendMemberInviteAction(inviteId: string) {
   const invite = await prisma.membershipInvite.findFirst({ where: { id: inviteId, organizationId } });
   if (!invite) return { ok: false, error: "Invito non trovato" };
 
-  // In un sistema reale invieremmo un'email qui. 
-  // Per ora aggiorniamo solo la data di scadenza e il token.
+  // Il reinvio genera un nuovo token e una nuova scadenza: il link precedente non vale più.
   const newToken = crypto.randomUUID();
   const expiresAt = new Date(Date.now() + 1000 * 60 * 60 * 24 * 7);
 
@@ -75,7 +90,8 @@ export async function resendMemberInviteAction(inviteId: string) {
   });
 
   await createAuditLogEntry({ userId, organizationId, action: AuditAction.UPDATE, entity: "membership_invite", entityId: inviteId, metadata: { action: "resend" } });
-  return { ok: true };
+  const emailSent = await sendInviteEmail(invite.email, newToken);
+  return { ok: true, emailSent };
 }
 
 export async function acceptMemberInviteAction(token: string) {

@@ -5,6 +5,8 @@ import { Folder, FolderOpen, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CandidateType } from "@/utils/types";
 import CandidateRow from "./CandidateRow";
+import NewBadge from "./NewBadge";
+import { useNewInFolder } from "./useNewInFolder";
 
 const PER_PAGE = 20;
 
@@ -19,10 +21,12 @@ export interface FolderItem {
 export default function FolderGrid({ folders, subtitle }: { folders: FolderItem[]; subtitle: string }) {
   const [selected, setSelected] = useState<string | null>(null);
   const [shown, setShown] = useState(PER_PAGE);
+  const { countNew, markSeen } = useNewInFolder();
   const current = folders.find((f) => f.title === selected) ?? null;
 
   const select = (title: string) => {
     setShown(PER_PAGE);
+    markSeen(`${subtitle}:${title}`);
     setSelected((s) => (s === title ? null : title));
   };
 
@@ -44,7 +48,10 @@ export default function FolderGrid({ folders, subtitle }: { folders: FolderItem[
             >
               <div className="flex items-center justify-between w-full">
                 <Icon className={cn("w-6 h-6", f.primary || active ? "text-primary" : "text-muted-foreground")} />
-                <span className="text-xs font-black px-2 py-0.5 rounded-lg bg-muted">{f.candidates.length}</span>
+                <span className="flex items-center gap-1">
+                  <NewBadge count={countNew(`${subtitle}:${f.title}`, f.candidates)} />
+                  <span className="text-xs font-black px-2 py-0.5 rounded-lg bg-muted">{f.candidates.length}</span>
+                </span>
               </div>
               <span className="font-bold text-sm capitalize leading-tight line-clamp-2 w-full">{f.title}</span>
             </button>

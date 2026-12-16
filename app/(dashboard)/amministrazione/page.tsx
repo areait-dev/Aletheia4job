@@ -3,6 +3,7 @@ export const dynamic = 'force-dynamic';
 import { Globe, Shield, Users, BarChart3, Clock, ArrowRight } from "lucide-react";
 import { AuditAction, MembershipRole } from "@prisma/client";
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import {
   createMemberInviteAction,
   getAuditLogsAction,
@@ -22,7 +23,7 @@ const auditActions = Object.values(AuditAction);
 async function AdminPage({
   searchParams,
 }: {
-  searchParams?: { entity?: string; action?: string; fromDate?: string; toDate?: string; cronofy?: string };
+  searchParams?: { entity?: string; action?: string; fromDate?: string; toDate?: string; cronofy?: string; invito?: string };
 }) {
   await protectPageByRole(canAccessAdmin);
   const context = await getCurrentOrganizationContextAction();
@@ -51,8 +52,9 @@ async function AdminPage({
     const email = String(formData.get("email") ?? "");
     const role = String(formData.get("role") ?? "") as MembershipRole;
     if (!email || !roles.includes(role)) return;
-    await createMemberInviteAction(email, role);
+    const result = await createMemberInviteAction(email, role);
     revalidatePath("/amministrazione");
+    redirect(`/amministrazione?invito=${!result.ok ? "errore" : result.emailSent ? "inviato" : "non-inviato"}`);
   }
 
   async function revokeInvite(formData: FormData) {
@@ -67,8 +69,9 @@ async function AdminPage({
     "use server";
     const inviteId = String(formData.get("inviteId") ?? "");
     if (!inviteId) return;
-    await resendMemberInviteAction(inviteId);
+    const result = await resendMemberInviteAction(inviteId);
     revalidatePath("/amministrazione");
+    redirect(`/amministrazione?invito=${!result.ok ? "errore" : result.emailSent ? "inviato" : "non-inviato"}`);
   }
 
   return (
@@ -107,6 +110,15 @@ async function AdminPage({
             Send Invite
           </button>
         </form>
+        {searchParams?.invito === "inviato" && (
+          <p role="status" className="mt-3 text-sm text-green-600">Email di invito inviata.</p>
+        )}
+        {searchParams?.invito === "non-inviato" && (
+          <p role="alert" className="mt-3 text-sm text-red-600">Invito salvato, ma l&apos;email non è partita. Manda il link a mano.</p>
+        )}
+        {searchParams?.invito === "errore" && (
+          <p role="alert" className="mt-3 text-sm text-red-600">Invito non creato (forse ne esiste già uno per questa email).</p>
+        )}
         <div className="mt-4 space-y-2">
           {pendingInvites.length === 0 ? (
             <p className="text-sm text-muted-foreground">No pending invites.</p>
@@ -118,7 +130,7 @@ async function AdminPage({
                   role: {invite.role} | expires: {invite.expiresAt ? new Date(invite.expiresAt).toLocaleDateString() : "-"}
                 </div>
                 <div className="mt-1">
-                  <code className="text-xs break-all">/invite/{invite.token}</code>
+                  <code className="text-xs break-all">/invito/{invite.token}</code>
                 </div>
                 <div className="mt-3 flex items-center gap-2">
                   <form action={resendInvite}>

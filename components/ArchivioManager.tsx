@@ -45,6 +45,8 @@ export default function ArchivioManager() {
       province,
       limit: visibleLimit
     }),
+    // I nuovi CV compaiono senza ricaricare la pagina.
+    refetchInterval: 60_000,
   });
 
   if (isPending) {

@@ -22,6 +22,8 @@ import { PUBLIC_JOB_WHERE } from "../publicJobs";
 
 // Libreria OpenAI (compatibile con Groq)
 import OpenAI from 'openai';
+import { sendEmail } from "@/utils/email";
+import { notifyNewCv } from "@/utils/newCvNotification";
 
 // Crea cartella per la posizione aperta in Supabase Storage
 async function ensureJobFolder(jobId: string) {
@@ -373,6 +375,28 @@ export async function applyToJobAction(values: {
     // Solo dopo che la scrittura di candidato/candidatura è andata a buon
     // fine: logFunnelEvent inghiottisce già i propri errori internamente.
     await logFunnelEvent({ organizationId: job.organizationId, jobId: values.jobId, eventType: "application_submitted" });
+
+    // Conferma al candidato. Il testo non riprende i campi del form pubblico, così
+    // non si può usare per spedire contenuti a terzi. Se l'invio fallisce la
+    // candidatura resta valida (sendEmail non lancia eccezioni).
+    const title = job.title.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    await sendEmail({
+      to: emailLower,
+      subject: `Candidatura ricevuta: ${job.title}`,
+      html: `<div style="font-family:Arial,sans-serif;font-size:14px;color:#1f2937">
+        <p>Abbiamo ricevuto la tua candidatura per la posizione <strong>${title}</strong>.</p>
+        <p>Ti ricontatteremo se il tuo profilo è in linea con la ricerca.</p>
+        <p>Alètheia</p>
+      </div>`,
+    });
+
+    await notifyNewCv({
+      organizationId,
+      candidateId: result.candidateId,
+      fullName: `${values.firstName} ${values.lastName}`,
+      position: job.title,
+      hasCv: Boolean(cvValue),
+    });
 
     return { ok: true };
   } catch (error) {

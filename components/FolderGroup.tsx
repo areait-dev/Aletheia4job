@@ -5,6 +5,8 @@ import { Folder, FolderOpen, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CandidateType } from "@/utils/types";
 import CandidateRow from "./CandidateRow";
+import NewBadge from "./NewBadge";
+import { useNewInFolder } from "./useNewInFolder";
 
 const PER_PAGE = 20;
 
@@ -25,12 +27,14 @@ export default function FolderGroup({
   const [isOpen, setIsOpen] = useState(defaultOpen);
   const [shown, setShown] = useState(PER_PAGE);
   const primary = variant === "primary";
+  const { countNew, markSeen } = useNewInFolder();
+  const folderKey = `${subtitle}:${title}`;
 
   const latest = candidates.reduce<number>((m, c) => Math.max(m, new Date(c.createdAt).getTime() || 0), 0);
 
   return (
     <div className={cn("overflow-hidden rounded-2xl border", primary ? "border-primary/20 bg-white/40" : "border-border bg-muted/30")}>
-      <button onClick={() => setIsOpen(!isOpen)} className="w-full flex items-center justify-between p-3 hover:bg-white/60 transition-colors text-left">
+      <button onClick={() => { setIsOpen(!isOpen); markSeen(folderKey); }} className="w-full flex items-center justify-between p-3 hover:bg-white/60 transition-colors text-left">
         <div className="flex items-center gap-3 min-w-0">
           <div className="p-2 bg-white rounded-xl shadow-sm">
             {isOpen ? (
@@ -47,7 +51,10 @@ export default function FolderGroup({
             </span>
           </div>
         </div>
-        <ChevronDown className={cn("w-4 h-4 transition-transform", !isOpen && "-rotate-90")} />
+        <span className="flex items-center gap-2 shrink-0">
+          <NewBadge count={countNew(folderKey, candidates)} />
+          <ChevronDown className={cn("w-4 h-4 transition-transform", !isOpen && "-rotate-90")} />
+        </span>
       </button>
 
       {isOpen && (
