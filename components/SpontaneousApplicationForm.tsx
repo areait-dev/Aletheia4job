@@ -14,6 +14,7 @@ import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, For
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import PrivacyConsentDialog from '@/components/PrivacyConsentDialog';
+import RequiredMark from '@/components/RequiredMark';
 
 type Props = {
   /** Versione per l'iframe: senza card, titolo, introduzione, avvisi a comparsa e link al resto del sito. */
@@ -178,8 +179,10 @@ export default function SpontaneousApplicationForm({ incorporata = false, origin
           </div>
         )}
 
+        <p className="text-xs text-muted-foreground">I campi contrassegnati con * sono obbligatori.</p>
+
         {!incorporata && submitError && (
-          <div className="rounded-xl border border-red-500/30 bg-red-500/5 px-4 py-3 text-sm text-red-600">
+          <div className="rounded-xl border border-red-500/30 bg-red-500/5 px-4 py-3 text-sm text-destructive">
             {submitError}
           </div>
         )}
@@ -190,9 +193,9 @@ export default function SpontaneousApplicationForm({ incorporata = false, origin
             name="firstName"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Nome</FormLabel>
+                <FormLabel>Nome<RequiredMark /></FormLabel>
                 <FormControl>
-                  <Input placeholder="Mario" {...field} />
+                  <Input placeholder="Mario" aria-required="true" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -203,9 +206,9 @@ export default function SpontaneousApplicationForm({ incorporata = false, origin
             name="lastName"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Cognome</FormLabel>
+                <FormLabel>Cognome<RequiredMark /></FormLabel>
                 <FormControl>
-                  <Input placeholder="Rossi" {...field} />
+                  <Input placeholder="Rossi" aria-required="true" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -218,9 +221,9 @@ export default function SpontaneousApplicationForm({ incorporata = false, origin
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email</FormLabel>
+              <FormLabel>Email<RequiredMark /></FormLabel>
               <FormControl>
-                <Input type="email" placeholder="mario.rossi@esempio.it" {...field} />
+                <Input type="email" placeholder="mario.rossi@esempio.it" aria-required="true" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -246,9 +249,9 @@ export default function SpontaneousApplicationForm({ incorporata = false, origin
             name="city"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Città</FormLabel>
+                <FormLabel>Città<RequiredMark /></FormLabel>
                 <FormControl>
-                  <Input placeholder="Milano" {...field} />
+                  <Input placeholder="Milano" aria-required="true" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -261,9 +264,9 @@ export default function SpontaneousApplicationForm({ incorporata = false, origin
           name="sector"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Settore di interesse</FormLabel>
+              <FormLabel>Settore di interesse<RequiredMark /></FormLabel>
               <FormControl>
-                <Input placeholder="Es. Logistica, Marketing, IT…" {...field} />
+                <Input placeholder="Es. Logistica, Marketing, IT…" aria-required="true" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -273,14 +276,16 @@ export default function SpontaneousApplicationForm({ incorporata = false, origin
         <FormField
           control={form.control}
           name="cvUrl"
-          render={() => (
+          render={({ field }) => (
             <FormItem>
-              <FormLabel>Carica CV (PDF, DOC, DOCX)</FormLabel>
+              <FormLabel>Carica CV (PDF, DOC, DOCX)<RequiredMark /></FormLabel>
               {/* Nella pagina incorporata il focus è già disegnato da incorpora.css. */}
               <div className={`relative rounded-2xl ${incorporata ? '' : 'focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 ring-offset-background'}`}>
                 <FormControl>
                   <input
+                    ref={field.ref}
                     type="file"
+                    aria-required="true"
                     accept=".pdf,.doc,.docx"
                     onChange={handleFileUpload}
                     className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
@@ -328,7 +333,9 @@ export default function SpontaneousApplicationForm({ incorporata = false, origin
             <FormItem className="flex items-start gap-2.5 space-y-0">
               <FormControl>
                 <input
+                  ref={field.ref}
                   type="checkbox"
+                  aria-required="true"
                   checked={field.value === true}
                   onChange={e => (e.target.checked ? setPrivacyOpen(true) : field.onChange(false))}
                   className="mt-0.5 w-4 h-4 shrink-0 rounded border accent-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background transition-colors"
@@ -348,7 +355,7 @@ export default function SpontaneousApplicationForm({ incorporata = false, origin
                   >
                     Privacy Policy
                   </button>
-                  .
+                  .<RequiredMark />
                 </FormLabel>
                 <FormMessage />
               </div>

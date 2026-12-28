@@ -1,6 +1,7 @@
 import { CompanySignUpForm } from "@/components/CompanySignUpForm";
 import { LegalPagePlaceholder } from "@/components/LegalPagePlaceholder";
 import { isCompanySignUpEnabled } from "@/utils/featureFlags";
+import SkipLink from '@/components/SkipLink';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,5 +16,12 @@ export default function CompanySignUpPage() {
   if (!isCompanySignUpEnabled()) {
     return <LegalPagePlaceholder title="Registrazione aziendale in arrivo" />;
   }
-  return <CompanySignUpForm />;
+  return (
+    <>
+      <SkipLink />
+      <main id="contenuto" tabIndex={-1} className="focus:outline-none">
+        <CompanySignUpForm />
+      </main>
+    </>
+  );
 }

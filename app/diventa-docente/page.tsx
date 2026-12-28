@@ -6,6 +6,7 @@ import Logo from '@/components/Logo';
 import ThemeToggle from '@/components/ThemeToggle';
 import TeacherLongListForm from '@/components/TeacherLongListForm';
 import { getPublicTeacherOrgId, readTeacherPageContent } from '@/utils/pageContentReader';
+import SkipLink from '@/components/SkipLink';
 
 const display = Nunito({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
 const title = Viga({ subsets: ['latin'], weight: '400', variable: '--font-title', display: 'swap' });
@@ -48,6 +49,7 @@ export default async function DiventaDocentePage() {
 
   return (
     <div className={`${display.variable} ${title.variable} font-[family-name:var(--font-display)] min-h-screen bg-background`}>
+      <SkipLink />
       {/* Hero: la lavagna */}
       <header className="bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center">
@@ -56,6 +58,8 @@ export default async function DiventaDocentePage() {
           </Link>
         </div>
       </header>
+
+      <main id="contenuto" tabIndex={-1} className="focus:outline-none">
 
       <section className="bg-[#007882] text-[#FFFFFF] overflow-hidden">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 lg:gap-12">
@@ -161,6 +165,8 @@ export default async function DiventaDocentePage() {
           </div>
         </div>
       </section>
+
+      </main>
 
       <footer>
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground">
