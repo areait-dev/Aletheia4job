@@ -339,7 +339,7 @@ export default function JobApplicationForm({ jobId, jobTitle, locationInputType,
                   ) : cvUrl ? (
                     <div className="flex flex-col items-center gap-1">
                       <CheckCircle2 className="w-6 h-6 text-green-500" />
-                      <span className="text-sm font-medium text-green-600">CV caricato correttamente</span>
+                      <span className="text-sm font-medium text-green-700 dark:text-green-600">CV caricato correttamente</span>
                       <span className="text-xs text-muted-foreground">Clicca per cambiare file</span>
                     </div>
                   ) : (

@@ -136,7 +136,7 @@
 
   /* === Glass Input === */
   .glass-input {
-    @apply bg-white/70 dark:bg-black/40 backdrop-blur-lg border border-white/40 dark:border-white/10 shadow-inner shadow-black/5 placeholder:text-muted-foreground/60;
+    @apply bg-white/70 dark:bg-black/40 backdrop-blur-lg border border-white/40 dark:border-white/10 shadow-inner shadow-black/5 placeholder:text-muted-foreground/80 dark:placeholder:text-muted-foreground/60;
   }
 
   /* === Glass Button (primary) === */

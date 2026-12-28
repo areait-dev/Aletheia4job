@@ -67,7 +67,7 @@ html:has([data-incorpora]) body {
   color: var(--testo);
 }
 
-[data-incorpora] .zona-cv .text-green-600,
+[data-incorpora] .zona-cv .text-green-700,
 [data-incorpora] .zona-cv .text-green-500,
 [data-incorpora] .esito-ok svg {
   color: var(--successo);

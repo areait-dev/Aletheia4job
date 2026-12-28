@@ -86,7 +86,7 @@ export default async function CareersPage({
                   name="q"
                   defaultValue={searchParams.q}
                   placeholder="Cerca per titolo, azienda o settore…"
-                  className="flex-1 min-w-0 bg-transparent text-sm py-2 outline-none placeholder:text-muted-foreground/60"
+                  className="flex-1 min-w-0 bg-transparent text-sm py-2 outline-none placeholder:text-muted-foreground/80 dark:placeholder:text-muted-foreground/60"
                 />
               </div>
               <div className="flex gap-2">
