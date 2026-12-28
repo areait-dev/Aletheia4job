@@ -149,7 +149,7 @@ function SearchForm() {
       </div>
 
       <div className='flex items-end gap-3'>
-        <div className='text-xs text-muted-foreground/60 italic flex items-center gap-2'>
+        <div className='text-xs text-muted-foreground italic flex items-center gap-2'>
           {hasActiveFilters ? '🔍 Ricerca attiva' : 'La ricerca è automatica mentre digiti'}
           {activeSector && (
             <span className='px-2 py-1 bg-primary/10 text-primary-strong rounded-full text-xs font-medium'>
