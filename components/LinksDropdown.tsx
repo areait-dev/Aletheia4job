@@ -19,7 +19,7 @@ function DropdownLinks({ role }: { role: MembershipRole }) {
         <Button variant='outline' size='icon' className='max-sm:h-10 max-sm:w-10 border-white/20 bg-transparent text-white hover:bg-white/10 hover:text-white'>
           <AlignLeft className='max-sm:h-5 max-sm:w-5' />
 
-          <span className='sr-only'>Toggle links</span>
+          <span className='sr-only'>Apri menu</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent
