@@ -148,7 +148,7 @@ export const jobApplicationSchema = z.object({
 
 export type JobApplicationType = z.infer<typeof jobApplicationSchema>;
 
-// Per gli annunci multi-sede (locationInputType 'select' o 'free_text') il
+// Per gli annunci multi-sede (locationInputType 'select') il
 // campo appliedLocation diventa obbligatorio: il vincolo dipende dall'annuncio
 // quindi non può essere fisso nello schema base.
 export function buildJobApplicationSchema(requireAppliedLocation: boolean) {
@@ -291,8 +291,6 @@ const jobFieldsSchema = z.object({
   postToLinkedIn: z.boolean().default(false),
   postToIndeed: z.boolean().default(false),
   postToJooble: z.boolean().default(false),
-  // "free_text" resta solo sugli annunci creati prima della scelta nel modulo:
-  // alla prima modifica vanno indicate le città.
   locationInputType: z.enum(['single', 'select']).optional(),
   locationOptions: z
     .array(z.string().trim())

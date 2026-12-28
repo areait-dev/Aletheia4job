@@ -191,7 +191,7 @@ export default async function CareerJobPage({ params }: { params: { slug: string
   // inviata, e perderemmo silenziosamente la maggior parte degli eventi.
   await logFunnelEvent({ organizationId: job.organizationId, jobId: job.id, eventType: 'job_view' });
 
-  const hasMultipleSites = job.locationInputType === 'select' || job.locationInputType === 'free_text';
+  const hasMultipleSites = job.locationInputType === 'select';
 
   const requirementsText = hasMultipleSites ? stripLocationTail(job.requirements) : job.requirements;
 
@@ -199,10 +199,8 @@ export default async function CareerJobPage({ params }: { params: { slug: string
   const benefits = splitToBulletLines(job.benefits);
   const requirementsList = splitToBulletLines(requirementsText);
 
-  const sedeMetaValue = job.locationInputType === 'select'
+  const sedeMetaValue = hasMultipleSites
     ? `${job.locationOptions.length} sedi disponibili`
-    : job.locationInputType === 'free_text'
-    ? 'Più sedi disponibili'
     : job.location;
 
   const siteUrl = SITE_URL;
@@ -335,22 +333,16 @@ export default async function CareerJobPage({ params }: { params: { slug: string
               <MapPinned className="w-5 h-5 text-primary" />
               <h2 className="font-bold text-lg">Sedi disponibili</h2>
             </div>
-            {job.locationInputType === 'select' ? (
-              <div className="flex flex-wrap gap-2">
-                {job.locationOptions.map(loc => (
-                  <span
-                    key={loc}
-                    className="text-sm font-medium px-3 py-1.5 rounded-full bg-primary/10 text-primary-strong border border-primary/20"
-                  >
-                    {loc}
-                  </span>
-                ))}
-              </div>
-            ) : (
-              <p className="text-sm text-muted-foreground">
-                Questo annuncio è disponibile per numerose sedi diverse: consulta l&apos;elenco completo nel testo dell&apos;annuncio qui sotto, poi indica nel form la sede per cui ti candidi.
-              </p>
-            )}
+            <div className="flex flex-wrap gap-2">
+              {job.locationOptions.map(loc => (
+                <span
+                  key={loc}
+                  className="text-sm font-medium px-3 py-1.5 rounded-full bg-primary/10 text-primary-strong border border-primary/20"
+                >
+                  {loc}
+                </span>
+              ))}
+            </div>
           </section>
           </Reveal>
         )}

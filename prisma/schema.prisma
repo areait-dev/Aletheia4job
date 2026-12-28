@@ -264,7 +264,7 @@ model Job {
   postToLinkedIn     Boolean       @default(false)
 
   // --- CAMPO SEDE DINAMICO (career page) ---
-  locationInputType String?  @default("single") // "single" | "select" | "free_text"
+  locationInputType String?  @default("single") // "single" | "select"
   locationOptions   String[] @default([])       // popolato solo se locationInputType = "select"
   // ------------------------------------------
 

@@ -305,8 +305,8 @@ export async function applyToJobAction(values: {
     // città previste, per quelli a sede unica non si salva nulla.
     const sede = typeof values.appliedLocation === "string" ? values.appliedLocation.trim() : "";
     const sedi = job.locationInputType === "select" ? (job.locationOptions ?? []).map((c) => c.trim()) : [];
-    const sedeRichiesta = sedi.length > 0 || job.locationInputType === "free_text";
-    if (sedeRichiesta && (!sede || (sedi.length > 0 && !sedi.includes(sede)))) {
+    const sedeRichiesta = sedi.length > 0;
+    if (sedeRichiesta && !sedi.includes(sede)) {
       return { ok: false, error: "Scegli la sede per cui ti candidi." };
     }
 

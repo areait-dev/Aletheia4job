@@ -126,8 +126,8 @@ describe("sedi dell'annuncio", () => {
   });
 });
 
-describe("chiusura di un annuncio a testo libero", () => {
-  // Quello che invia il modulo aprendo un annuncio a testo libero: "Più sedi" senza città.
+describe("chiusura di un annuncio senza città", () => {
+  // "Più sedi" scelto nel modulo senza città.
   const fromForm = { ...valid, locationInputType: "select", locationOptions: [] };
 
   it("si chiude senza città e le sedi salvate restano com'erano", async () => {
@@ -162,7 +162,7 @@ describe("il controllo sulla sede non blocca le candidature valide", () => {
     ["sede unica", { locationInputType: "single", locationOptions: [] }, undefined, undefined],
     ["annuncio senza il campo", {}, undefined, undefined],
     ["sede unica, valore inviato ignorato", { locationInputType: "single", locationOptions: [] }, "Peru", undefined],
-    ["testo libero", { locationInputType: "free_text", locationOptions: [] }, " Tortolì ", "Tortolì"],
+    ["vecchio valore a testo libero: nessuna sede salvata", { locationInputType: "free_text", locationOptions: [] }, "Peru", undefined],
     ["tendina", { locationInputType: "select", locationOptions: ["Ragusa", "Vittoria "] }, "Vittoria", "Vittoria"],
     ["tendina senza elenco", { locationInputType: "select", locationOptions: [] }, undefined, undefined],
   ])("%s", async (_name, job, sent, saved) => {
