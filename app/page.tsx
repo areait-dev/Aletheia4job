@@ -290,7 +290,11 @@ export default async function CareersPage({
 
           <div className="mt-10 pt-6 border-t border-white/20 dark:border-white/10 text-center">
             <p className="text-xs text-muted-foreground">
-              © {new Date().getFullYear()} Aletheia4Job. Tutti i diritti riservati.
+              © {new Date().getFullYear()} Aletheia4Job. Tutti i diritti riservati.{" "}
+              Powered by{" "}
+              <a href="https://promocommunication.it" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-primary-strong transition-colors">
+                Promo Communication
+              </a>
             </p>
           </div>
         </div>

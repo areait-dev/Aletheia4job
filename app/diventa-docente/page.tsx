@@ -164,7 +164,12 @@ export default async function DiventaDocentePage() {
 
       <footer>
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground">
-          <p>© {new Date().getFullYear()} Alètheia S.r.l. — Promotergroup S.p.A.</p>
+          <p>© {new Date().getFullYear()} Alètheia S.r.l. — Promotergroup S.p.A.{" · "}
+              Powered by{" "}
+              <a href="https://promocommunication.it" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-primary-strong transition-colors">
+                Promo Communication
+              </a>
+          </p>
           <div className="flex items-center gap-4">
             <Link href="/privacy-policy" className="hover:text-primary-strong transition-colors">
               Privacy Policy

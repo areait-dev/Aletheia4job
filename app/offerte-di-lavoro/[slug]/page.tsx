@@ -413,7 +413,12 @@ export default async function CareerJobPage({ params }: { params: { slug: string
       {/* Footer minimale — la CTA "Candidati" resta l'elemento con più peso visivo */}
       <footer className="bg-white/40 dark:bg-background/40 backdrop-blur-sm border-t border-white/20 dark:border-white/10">
         <div className="max-w-4xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground">
-          <p>© {new Date().getFullYear()} Alètheia4Job. Tutti i diritti riservati.</p>
+          <p>© {new Date().getFullYear()} Alètheia4Job. Tutti i diritti riservati.{" "}
+              Powered by{" "}
+              <a href="https://promocommunication.it" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-primary-strong transition-colors">
+                Promo Communication
+              </a>
+          </p>
           <div className="flex items-center gap-4">
             <a href="mailto:supporto@aletheia4job.it" className="hover:text-primary-strong transition-colors">
               supporto@aletheia4job.it
