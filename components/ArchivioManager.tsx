@@ -117,7 +117,7 @@ export default function ArchivioManager() {
             value={localSearch}
             onChange={(e) => setLocalSearch(e.target.value)}
             placeholder="Cerca per nome, email, telefono o mansione..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary/20"
+            className="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary"
           />
         </div>
         <select value={cityFilter} onChange={(e) => setCityFilter(e.target.value)} className="px-4 py-2.5 rounded-2xl border border-border bg-white text-sm shrink-0">

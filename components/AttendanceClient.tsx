@@ -118,7 +118,7 @@ export default function AttendanceClient({ employees, initialAbsences, initialAt
             <form action={handleUpsertAttendance} className="space-y-4">
               <div className="space-y-2">
                 <label className="text-xs font-bold uppercase text-muted-foreground ml-1">Dipendente</label>
-                <select name="employeeId" required className="w-full h-11 rounded-xl border bg-background/50 px-3 text-sm focus:ring-2 focus:ring-primary dark:focus:ring-primary/20 outline-none">
+                <select name="employeeId" required className="w-full h-11 rounded-xl border bg-background/50 px-3 text-sm focus:ring-2 focus:ring-primary outline-none">
                   {employees.map(e => (
                     <option key={e.id} value={e.id}>{e.firstName} {e.lastName}</option>
                   ))}
@@ -126,21 +126,21 @@ export default function AttendanceClient({ employees, initialAbsences, initialAt
               </div>
               <div className="space-y-2">
                 <label className="text-xs font-bold uppercase text-muted-foreground ml-1">Data</label>
-                <input name="date" type="date" required defaultValue={new Date().toISOString().split('T')[0]} className="w-full h-11 rounded-xl border bg-background/50 px-3 text-sm focus:ring-2 focus:ring-primary dark:focus:ring-primary/20 outline-none" />
+                <input name="date" type="date" required defaultValue={new Date().toISOString().split('T')[0]} className="w-full h-11 rounded-xl border bg-background/50 px-3 text-sm focus:ring-2 focus:ring-primary outline-none" />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-2">
                   <label className="text-xs font-bold uppercase text-muted-foreground ml-1">Ore Lavorate</label>
-                  <input name="hours" type="number" step="0.5" required placeholder="8" className="w-full h-11 rounded-xl border bg-background/50 px-3 text-sm focus:ring-2 focus:ring-primary dark:focus:ring-primary/20 outline-none" />
+                  <input name="hours" type="number" step="0.5" required placeholder="8" className="w-full h-11 rounded-xl border bg-background/50 px-3 text-sm focus:ring-2 focus:ring-primary outline-none" />
                 </div>
                 <div className="space-y-2">
                   <label className="text-xs font-bold uppercase text-muted-foreground ml-1">Straordinari</label>
-                  <input name="overtime" type="number" step="0.5" placeholder="0" className="w-full h-11 rounded-xl border bg-background/50 px-3 text-sm focus:ring-2 focus:ring-primary dark:focus:ring-primary/20 outline-none" />
+                  <input name="overtime" type="number" step="0.5" placeholder="0" className="w-full h-11 rounded-xl border bg-background/50 px-3 text-sm focus:ring-2 focus:ring-primary outline-none" />
                 </div>
               </div>
               <div className="space-y-2">
                 <label className="text-xs font-bold uppercase text-muted-foreground ml-1">Note</label>
-                <textarea name="notes" placeholder="Dettagli attività..." className="w-full h-24 rounded-xl border bg-background/50 px-3 py-2 text-sm focus:ring-2 focus:ring-primary dark:focus:ring-primary/20 outline-none resize-none" />
+                <textarea name="notes" placeholder="Dettagli attività..." className="w-full h-24 rounded-xl border bg-background/50 px-3 py-2 text-sm focus:ring-2 focus:ring-primary outline-none resize-none" />
               </div>
               <button
                 type="submit"
@@ -217,7 +217,7 @@ export default function AttendanceClient({ employees, initialAbsences, initialAt
             <form action={handleCreateAbsence} className="space-y-4">
               <div className="space-y-2">
                 <label className="text-xs font-bold uppercase text-muted-foreground ml-1">Dipendente</label>
-                <select name="employeeId" required className="w-full h-11 rounded-xl border bg-background/50 px-3 text-sm focus:ring-2 focus:ring-primary dark:focus:ring-primary/20 outline-none">
+                <select name="employeeId" required className="w-full h-11 rounded-xl border bg-background/50 px-3 text-sm focus:ring-2 focus:ring-primary outline-none">
                   {employees.map(e => (
                     <option key={e.id} value={e.id}>{e.firstName} {e.lastName}</option>
                   ))}
@@ -237,16 +237,16 @@ export default function AttendanceClient({ employees, initialAbsences, initialAt
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-2">
                   <label className="text-xs font-bold uppercase text-muted-foreground ml-1">Dal</label>
-                  <input name="startDate" type="date" required className="w-full h-11 rounded-xl border bg-background/50 px-3 text-sm focus:ring-2 focus:ring-primary dark:focus:ring-primary/20 outline-none" />
+                  <input name="startDate" type="date" required className="w-full h-11 rounded-xl border bg-background/50 px-3 text-sm focus:ring-2 focus:ring-primary outline-none" />
                 </div>
                 <div className="space-y-2">
                   <label className="text-xs font-bold uppercase text-muted-foreground ml-1">Al</label>
-                  <input name="endDate" type="date" required className="w-full h-11 rounded-xl border bg-background/50 px-3 text-sm focus:ring-2 focus:ring-primary dark:focus:ring-primary/20 outline-none" />
+                  <input name="endDate" type="date" required className="w-full h-11 rounded-xl border bg-background/50 px-3 text-sm focus:ring-2 focus:ring-primary outline-none" />
                 </div>
               </div>
               <div className="space-y-2">
                 <label className="text-xs font-bold uppercase text-muted-foreground ml-1">Motivazione</label>
-                <textarea name="notes" placeholder="Note facoltative..." className="w-full h-24 rounded-xl border bg-background/50 px-3 py-2 text-sm focus:ring-2 focus:ring-primary dark:focus:ring-primary/20 outline-none resize-none" />
+                <textarea name="notes" placeholder="Note facoltative..." className="w-full h-24 rounded-xl border bg-background/50 px-3 py-2 text-sm focus:ring-2 focus:ring-primary outline-none resize-none" />
               </div>
               <button
                 type="submit"

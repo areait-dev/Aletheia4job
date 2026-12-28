@@ -98,11 +98,11 @@ async function PerformancePage() {
         </h2>
         <form action={createCycle} className="grid sm:grid-cols-4 gap-3">
           <input name="name" placeholder="Nome ciclo (es. Q2 2026) *" required
-            className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary/30" />
+            className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
           <input name="startsAt" type="date"
-            className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary/30" />
+            className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
           <input name="endsAt" type="date"
-            className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary/30" />
+            className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
           <button type="submit"
             className="h-10 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary-hover transition-colors shadow-sm shadow-primary/20">
             Crea Ciclo
@@ -153,22 +153,22 @@ async function PerformancePage() {
           </h2>
           <form action={saveReview} className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
             <select name="employeeId" required
-              className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary/30">
+              className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary">
               <option value="">Dipendente</option>
               {employees.map(e => <option key={e.id} value={e.id}>{e.firstName} {e.lastName}</option>)}
             </select>
             <select name="reviewCycleId" required
-              className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary/30">
+              className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary">
               <option value="">Ciclo</option>
               {cycles.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
             <select name="score"
-              className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary/30">
+              className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary">
               <option value="">Score</option>
               {[1,2,3,4,5].map(n => <option key={n} value={n}>{"★".repeat(n)} ({n}/5)</option>)}
             </select>
             <input name="summary" placeholder="Commento breve"
-              className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary/30" />
+              className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
             <button type="submit"
               className="h-10 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary-hover transition-colors shadow-sm shadow-primary/20">
               Salva
