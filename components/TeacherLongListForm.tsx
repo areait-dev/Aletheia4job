@@ -69,7 +69,7 @@ export default function TeacherLongListForm() {
 
     const ext = file.name.split('.').pop()?.toLowerCase() ?? '';
     if (!ACCEPTED_EXT.includes(ext)) {
-      toast({ title: 'Formato non supportato', description: 'Carica un file PDF o DOC/DOCX.', variant: 'destructive' });
+      toast({ title: 'Formato non supportato', description: 'Carica un file PDF, DOC o DOCX.', variant: 'destructive' });
       return;
     }
     if (isFileTooLarge(file.size)) {
@@ -346,7 +346,7 @@ export default function TeacherLongListForm() {
           name="cvUrl"
           render={() => (
             <FormItem>
-              <FormLabel>Curriculum vitae * <span className="font-normal text-muted-foreground">(PDF o DOC, max {MAX_UPLOAD_LABEL})</span></FormLabel>
+              <FormLabel>Curriculum vitae * <span className="font-normal text-muted-foreground">(PDF, DOC, DOCX, max {MAX_UPLOAD_LABEL})</span></FormLabel>
               <div className="relative rounded-md focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 ring-offset-background">
                 <FormControl>
                   <input
