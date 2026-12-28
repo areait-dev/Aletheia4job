@@ -80,10 +80,10 @@ export function RichiediReimpostazioneForm() {
       {error && <ErrorBox message={error} />}
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="space-y-1.5">
-          <label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Email</label>
+          <label htmlFor="reimposta-email" className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Email</label>
           <div className="relative">
             <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/60" />
-            <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="nome@azienda.it" className={INPUT} />
+            <input id="reimposta-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="nome@azienda.it" className={INPUT} />
           </div>
         </div>
         <button type="submit" disabled={loading} className={BUTTON}>
@@ -129,17 +129,17 @@ export function NuovaPasswordForm() {
       {error && <ErrorBox message={error} />}
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="space-y-1.5">
-          <label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Nuova password</label>
+          <label htmlFor="reimposta-nuova-password" className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Nuova password</label>
           <div className="relative">
             <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/60" />
-            <input type="password" required minLength={8} autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} className={INPUT} />
+            <input id="reimposta-nuova-password" type="password" required minLength={8} autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} className={INPUT} />
           </div>
         </div>
         <div className="space-y-1.5">
-          <label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Ripeti la password</label>
+          <label htmlFor="reimposta-conferma-password" className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Ripeti la password</label>
           <div className="relative">
             <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/60" />
-            <input type="password" required minLength={8} autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} className={INPUT} />
+            <input id="reimposta-conferma-password" type="password" required minLength={8} autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} className={INPUT} />
           </div>
         </div>
         <button type="submit" disabled={loading} className={BUTTON}>

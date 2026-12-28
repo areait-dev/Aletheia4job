@@ -61,10 +61,11 @@ export function LoginForm() {
 
         <form onSubmit={handleLogin} className="space-y-4">
           <div className="space-y-1.5">
-            <label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Email</label>
+            <label htmlFor="login-email" className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Email</label>
             <div className="relative">
               <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/60" />
               <input
+                id="login-email"
                 type="email"
                 required
                 value={email}
@@ -76,10 +77,11 @@ export function LoginForm() {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Password</label>
+            <label htmlFor="login-password" className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Password</label>
             <div className="relative">
               <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/60" />
               <input
+                id="login-password"
                 type="password"
                 required
                 value={password}

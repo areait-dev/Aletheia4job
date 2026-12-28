@@ -95,10 +95,11 @@ export function CompanySignUpForm() {
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-1.5">
-                <label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Nome azienda</label>
+                <label htmlFor="azienda-nome" className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Nome azienda</label>
                 <div className="relative">
                   <Building2 className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/60" />
                   <input
+                    id="azienda-nome"
                     type="text"
                     required
                     value={companyName}
@@ -110,10 +111,11 @@ export function CompanySignUpForm() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Partita IVA</label>
+                <label htmlFor="azienda-piva" className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Partita IVA</label>
                 <div className="relative">
                   <FileDigit className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/60" />
                   <input
+                    id="azienda-piva"
                     type="text"
                     required
                     inputMode="numeric"
@@ -128,10 +130,11 @@ export function CompanySignUpForm() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Telefono</label>
+                <label htmlFor="azienda-telefono" className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Telefono</label>
                 <div className="relative">
                   <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/60" />
                   <input
+                    id="azienda-telefono"
                     type="tel"
                     required
                     value={phone}
@@ -143,11 +146,11 @@ export function CompanySignUpForm() {
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="company-sector" className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Settore (opzionale)</label>
+                <label htmlFor="azienda-settore" className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Settore (opzionale)</label>
                 <div className="relative">
                   <Briefcase className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/60 pointer-events-none" />
                   <select
-                    id="company-sector"
+                    id="azienda-settore"
                     value={sector}
                     onChange={(e) => setSector(e.target.value)}
                     className="w-full h-12 pl-11 pr-4 rounded-2xl border-2 border-border bg-background/50 focus:border-primary focus:ring-0 outline-none transition-all text-sm appearance-none"
@@ -161,10 +164,11 @@ export function CompanySignUpForm() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Email</label>
+                <label htmlFor="azienda-email" className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Email</label>
                 <div className="relative">
                   <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/60" />
                   <input
+                    id="azienda-email"
                     type="email"
                     required
                     value={email}
@@ -176,10 +180,11 @@ export function CompanySignUpForm() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Password</label>
+                <label htmlFor="azienda-password" className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Password</label>
                 <div className="relative">
                   <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/60" />
                   <input
+                    id="azienda-password"
                     type="password"
                     required
                     minLength={6}
