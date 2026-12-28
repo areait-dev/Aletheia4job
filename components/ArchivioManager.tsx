@@ -117,14 +117,14 @@ export default function ArchivioManager() {
             value={localSearch}
             onChange={(e) => setLocalSearch(e.target.value)}
             placeholder="Cerca per nome, email, telefono o mansione..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+            className="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-border bg-white dark:bg-background dark:text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary"
           />
         </div>
-        <select value={cityFilter} onChange={(e) => setCityFilter(e.target.value)} className="px-4 py-2.5 rounded-2xl border border-border bg-white text-sm shrink-0">
+        <select value={cityFilter} onChange={(e) => setCityFilter(e.target.value)} className="px-4 py-2.5 rounded-2xl border border-border bg-white dark:bg-background dark:text-foreground text-sm shrink-0">
           <option value="tutte">Tutte le sedi</option>
           {cities.map(c => <option key={c} value={c}>{c}</option>)}
         </select>
-        <select value={sortBy} onChange={(e) => setSortBy(e.target.value as any)} className="px-4 py-2.5 rounded-2xl border border-border bg-white text-sm shrink-0">
+        <select value={sortBy} onChange={(e) => setSortBy(e.target.value as any)} className="px-4 py-2.5 rounded-2xl border border-border bg-white dark:bg-background dark:text-foreground text-sm shrink-0">
           <option value="recenti">Più recenti</option>
           <option value="alfabetico">Alfabetico A-Z</option>
         </select>
@@ -139,7 +139,7 @@ export default function ArchivioManager() {
             onClick={() => setTab(t.id)}
             className={cn(
               "flex items-center gap-2 px-4 py-2 rounded-2xl border text-sm font-bold whitespace-nowrap transition-colors",
-              tab === t.id ? "bg-primary text-primary-foreground border-primary" : "bg-white border-border text-muted-foreground hover:bg-muted/50"
+              tab === t.id ? "bg-primary text-primary-foreground border-primary" : "bg-white dark:bg-background border-border text-muted-foreground hover:bg-muted/50 dark:hover:bg-muted"
             )}
           >
             <t.icon className="w-4 h-4" />
