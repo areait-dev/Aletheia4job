@@ -143,10 +143,11 @@ export function CompanySignUpForm() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Settore (opzionale)</label>
+                <label htmlFor="company-sector" className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Settore (opzionale)</label>
                 <div className="relative">
                   <Briefcase className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/60 pointer-events-none" />
                   <select
+                    id="company-sector"
                     value={sector}
                     onChange={(e) => setSector(e.target.value)}
                     className="w-full h-12 pl-11 pr-4 rounded-2xl border-2 border-border bg-background/50 focus:border-primary focus:ring-0 outline-none transition-all text-sm appearance-none"
