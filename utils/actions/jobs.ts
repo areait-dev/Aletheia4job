@@ -6,7 +6,8 @@ import {
   JobType, 
   CreateAndEditJobType,
   JobStatus,
-  JobMode
+  JobMode,
+  createAndEditJobSchema
 } from "../types";
 import { AuditAction, Prisma } from "@prisma/client";
 import { canWrite, createAuditLogEntry } from "../authz";
@@ -52,11 +53,17 @@ function getGroqClient() {
 export async function createJobAction(values: CreateAndEditJobType): Promise<JobType | null> {
   const { userId, organizationId, role } = await authenticateAndRedirect();
   if (!canWrite(role)) return null;
+  // Una Server Action riceve qualsiasi cosa: si salvano solo i campi dello schema, validati.
+  const parsed = createAndEditJobSchema.safeParse(values);
+  if (!parsed.success) {
+    logger.warn("Creazione job rifiutata: dati non validi", { organizationId, fields: parsed.error.issues.map((i) => i.path.join(".")) });
+    return null;
+  }
   try {
     const job = await prisma.$transaction(async (tx) => {
       const created = await tx.job.create({
         data: {
-          ...values,
+          ...(parsed.data as CreateAndEditJobType),
           userId,
           organizationId,
         },
@@ -111,11 +118,16 @@ export async function getSingleJobAction(id: string) {
 export async function updateJobAction(jobId: string, values: Partial<CreateAndEditJobType>): Promise<JobType | null> {
   const { userId, organizationId, role } = await authenticateAndRedirect();
   if (!canWrite(role)) return null;
+  const parsed = createAndEditJobSchema.partial().safeParse(values);
+  if (!parsed.success) {
+    logger.warn("Modifica job rifiutata: dati non validi", { jobId, fields: parsed.error.issues.map((i) => i.path.join(".")) });
+    return null;
+  }
   try {
     const updatedJob = await prisma.$transaction(async (tx) => {
       const result = await tx.job.updateMany({
         where: { id: jobId, organizationId },
-        data: values,
+        data: parsed.data,
       });
       if (result.count === 0) return null;
       await createAuditLogEntry({ userId, organizationId, action: AuditAction.UPDATE, entity: "job", entityId: jobId }, tx);
@@ -266,13 +278,18 @@ export async function applyToJobAction(values: {
     // Nessuna sessione utente qui (form pubblico di candidatura): l'organizzazione
     // viene derivata dal Job target con una lettura non scoped, poi il tenant
     // context viene popolato esplicitamente per la transazione che segue.
-    const job = await dbUnscoped.job.findUnique({
-      where: { id: values.jobId },
-      select: { organizationId: true, sector: true, title: true, userId: true, category: true }
-    });
+    // Stessa regola di visibilità del sito: un annuncio chiuso o non pubblicato non
+    // accetta candidature. Il controllo sul tipo evita che un id mancante faccia
+    // saltare il filtro di Prisma e scelga un annuncio qualsiasi.
+    const job = typeof values.jobId === "string"
+      ? await dbUnscoped.job.findFirst({
+          where: { id: values.jobId, ...PUBLIC_JOB_WHERE },
+          select: { organizationId: true, sector: true, title: true, userId: true, category: true }
+        })
+      : null;
 
     if (!job) {
-      return { ok: false, error: "Posizione non trovata" };
+      return { ok: false, error: "Posizione non trovata o non più aperta" };
     }
 
     const { organizationId, userId: jobCreatorId } = job;
