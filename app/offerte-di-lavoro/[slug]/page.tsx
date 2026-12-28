@@ -16,9 +16,9 @@ import ApplyClickCta from '@/components/ApplyClickCta';
 import { logFunnelEvent } from '@/utils/actions/funnelEvents';
 
 const modeColor: Record<string, string> = {
-  'Full-time': 'bg-blue-500/15 text-blue-600',
-  'Part-time': 'bg-purple-500/15 text-purple-600',
-  'Freelance': 'bg-orange-500/15 text-orange-600',
+  'Full-time': 'bg-blue-500/15 text-blue-700 dark:text-blue-300',
+  'Part-time': 'bg-purple-500/15 text-purple-700 dark:text-purple-300',
+  'Freelance': 'bg-orange-500/15 text-orange-800 dark:text-orange-300',
 };
 
 export async function generateMetadata({ params }: { params: { slug: string } }) {
