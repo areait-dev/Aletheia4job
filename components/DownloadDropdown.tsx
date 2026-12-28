@@ -90,16 +90,16 @@ function DownloadDropdown() {
       <DropdownMenuContent align="end" className="rounded-xl p-2">
         <DropdownMenuItem
           onClick={handleDownloadCSV}
-          className="flex items-center gap-2 cursor-pointer rounded-lg focus:bg-primary/10"
+          className="group flex items-center gap-2 cursor-pointer rounded-lg"
         >
-          <FileText className="h-4 w-4 text-muted-foreground" />
+          <FileText className="h-4 w-4 text-muted-foreground group-focus:text-primary-foreground" />
           Esporta in CSV
         </DropdownMenuItem>
         <DropdownMenuItem
           onClick={handleDownloadExcel}
-          className="flex items-center gap-2 cursor-pointer rounded-lg focus:bg-primary/10"
+          className="group flex items-center gap-2 cursor-pointer rounded-lg"
         >
-          <Table className="h-4 w-4 text-muted-foreground" />
+          <Table className="h-4 w-4 text-muted-foreground group-focus:text-primary-foreground" />
           Esporta in Excel
         </DropdownMenuItem>
       </DropdownMenuContent>

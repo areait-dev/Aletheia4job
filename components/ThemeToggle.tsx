@@ -31,21 +31,21 @@ export default function ModeToggle() {
       <DropdownMenuContent align='end' className='rounded-2xl p-1.5 min-w-[130px]'>
         <DropdownMenuItem
           onClick={() => setTheme('light')}
-          className='group rounded-xl cursor-pointer focus:bg-primary-hover focus:text-primary-foreground'
+          className='group rounded-xl cursor-pointer'
         >
           <Sun className='w-4 h-4 mr-2 text-amber-500' />
           Chiaro
         </DropdownMenuItem>
         <DropdownMenuItem
           onClick={() => setTheme('dark')}
-          className='group rounded-xl cursor-pointer focus:bg-primary-hover focus:text-primary-foreground'
+          className='group rounded-xl cursor-pointer'
         >
           <Moon className='w-4 h-4 mr-2 text-blue-400' />
           Scuro
         </DropdownMenuItem>
         <DropdownMenuItem
           onClick={() => setTheme('system')}
-          className='group rounded-xl cursor-pointer focus:bg-primary-hover focus:text-primary-foreground'
+          className='group rounded-xl cursor-pointer'
         >
           <span className='w-4 h-4 mr-2 flex items-center justify-center text-xs font-bold text-muted-foreground group-focus:text-primary-foreground'>A</span>
           Sistema

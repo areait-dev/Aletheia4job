@@ -51,7 +51,7 @@ export default function UserProfileDropdown() {
         </DropdownMenuLabel>
         <DropdownMenuSeparator className="my-1" />
         <DropdownMenuItem
-          className="cursor-pointer text-red-600 focus:text-red-600 focus:bg-red-50 dark:focus:bg-red-950/30 rounded-xl"
+          className="cursor-pointer text-red-600 focus:text-red-700 dark:focus:text-red-400 focus:bg-red-50 dark:focus:bg-red-950/30 rounded-xl"
           onClick={handleSignOut}
         >
           <LogOut className="mr-2 h-4 w-4" />
