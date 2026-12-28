@@ -346,7 +346,7 @@ export default function JobApplicationForm({ jobId, jobTitle, locationInputType,
                     <div className="flex flex-col items-center gap-2">
                       <Upload className="w-6 h-6 text-muted-foreground" />
                       <span className="text-sm text-muted-foreground">Trascina qui il file o clicca per sfogliare</span>
-                      <span className="text-xs text-muted-foreground/60">Massimo {MAX_UPLOAD_LABEL}</span>
+                      <span className="text-xs text-muted-foreground">Massimo {MAX_UPLOAD_LABEL}</span>
                     </div>
                   )}
                 </div>
