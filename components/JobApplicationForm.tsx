@@ -37,7 +37,8 @@ export default function JobApplicationForm({ jobId, jobTitle, locationInputType,
   const [submitError, setSubmitError] = useState<string | null>(null);
   const { toast } = useToast();
 
-  const requiresAppliedLocation = locationInputType === "select" || locationInputType === "free_text";
+  const requiresAppliedLocation =
+    locationInputType === "free_text" || (locationInputType === "select" && !!locationOptions?.length);
   const schema = useMemo(() => buildJobApplicationSchema(requiresAppliedLocation), [requiresAppliedLocation]);
 
   const [privacyOpen, setPrivacyOpen] = useState(false);

@@ -77,6 +77,12 @@ export default function PositionApplicationsList({
                     <span className="whitespace-nowrap">
                       {new Date(app.createdAt).toLocaleDateString("it-IT")}
                     </span>
+                    {app.appliedLocation && (
+                      <>
+                        <span>•</span>
+                        <span className="font-medium text-foreground">Sede: {app.appliedLocation}</span>
+                      </>
+                    )}
                     {(() => {
                       const ps = app.parsingStatus;
                       if (ps === "PENDING" || ps === "PROCESSING") {

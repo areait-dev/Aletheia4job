@@ -237,8 +237,7 @@ export type JobType = {
   postToJooble: boolean;
 };
 
-export const createAndEditJobSchema = z.object({
-  // ... (existing fields)
+const jobFieldsSchema = z.object({
   title: z.string().min(2, {
     message: 'Il titolo deve essere di almeno 2 caratteri.',
   }),
@@ -292,6 +291,35 @@ export const createAndEditJobSchema = z.object({
   postToLinkedIn: z.boolean().default(false),
   postToIndeed: z.boolean().default(false),
   postToJooble: z.boolean().default(false),
+  // "free_text" resta solo sugli annunci creati prima della scelta nel modulo:
+  // alla prima modifica vanno indicate le città.
+  locationInputType: z.enum(['single', 'select']).optional(),
+  locationOptions: z
+    .array(z.string().trim())
+    .transform((list) => Array.from(new Set(list.filter(Boolean))))
+    .optional(),
 });
+
+// Un annuncio con più sedi deve avere l'elenco delle città, altrimenti il
+// candidato non ha nulla da scegliere.
+function checkJobLocations(
+  data: { locationInputType?: 'single' | 'select'; locationOptions?: string[] },
+  ctx: z.RefinementCtx,
+) {
+  const count = data.locationOptions?.length ?? 0;
+  const needsCities =
+    data.locationInputType === 'select' ||
+    (data.locationInputType === undefined && data.locationOptions !== undefined);
+  if (needsCities && count < 2) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: 'Indica almeno due città.',
+      path: ['locationOptions'],
+    });
+  }
+}
+
+export const createAndEditJobSchema = jobFieldsSchema.superRefine(checkJobLocations);
+export const updateJobSchema = jobFieldsSchema.partial().superRefine(checkJobLocations);
 
 export type CreateAndEditJobType = z.infer<typeof createAndEditJobSchema>;

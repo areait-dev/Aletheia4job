@@ -97,3 +97,28 @@ describe("candidature su annunci non aperti", () => {
     expect(prismaMock.$transaction).not.toHaveBeenCalled();
   });
 });
+
+describe("sedi dell'annuncio", () => {
+  const application = { jobId: "job-1", firstName: "A", lastName: "B", email: "prova@example.invalid", city: "Ragusa" };
+
+  it("più sedi senza almeno due città: nessuna scrittura", async () => {
+    expect(await createJobAction({ ...valid, locationInputType: "select", locationOptions: ["Ragusa", " ", "Ragusa"] })).toBeNull();
+    expect(await updateJobAction("job-1", { locationInputType: "select" } as any)).toBeNull();
+    expect(await updateJobAction("job-1", { locationOptions: [] } as any)).toBeNull();
+    expect(prismaMock.job.create).not.toHaveBeenCalled();
+    expect(prismaMock.job.updateMany).not.toHaveBeenCalled();
+  });
+
+  it("sede unica: l'elenco delle città viene svuotato", async () => {
+    prismaMock.job.updateMany.mockResolvedValue({ count: 0 });
+    await updateJobAction("job-1", { locationInputType: "single", locationOptions: ["Ragusa"] } as any);
+    expect(prismaMock.job.updateMany.mock.calls[0][0].data).toEqual({ locationInputType: "single", locationOptions: [] });
+  });
+
+  it.each([undefined, "Peru"])("candidatura con sede %s: rifiutata", async (appliedLocation) => {
+    prismaMock.job.findFirst.mockResolvedValue({ locationInputType: "select", locationOptions: ["Ragusa", "Vittoria"] });
+    const result = await applyToJobAction({ ...application, appliedLocation });
+    expect(result).toEqual({ ok: false, error: "Scegli la sede per cui ti candidi." });
+    expect(prismaMock.$transaction).not.toHaveBeenCalled();
+  });
+});
