@@ -99,16 +99,16 @@ async function OnboardingPage() {
         </h2>
         <form action={createTask} className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <select name="employeeId" required
-            className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30">
+            className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary/30">
             <option value="">Seleziona dipendente</option>
             {employees.map(e => (
               <option key={e.id} value={e.id}>{e.firstName} {e.lastName}</option>
             ))}
           </select>
           <input name="title" placeholder="Titolo attività *" required
-            className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
+            className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary/30" />
           <input name="dueDate" type="date"
-            className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
+            className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary/30" />
           <button type="submit"
             className="h-10 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary-hover transition-colors shadow-sm shadow-primary/20">
             Aggiungi Attività
@@ -161,7 +161,7 @@ async function OnboardingPage() {
                     )}
                   </div>
                   <select name="status" defaultValue={task.status}
-                    className="h-8 rounded-lg border border-border bg-background/50 px-2 text-xs focus:outline-none focus:ring-2 focus:ring-primary/30">
+                    className="h-8 rounded-lg border border-border bg-background/50 px-2 text-xs focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary/30">
                     {statuses.map(s => <option key={s} value={s}>{statusConfig[s]?.label}</option>)}
                   </select>
                   <button type="submit"

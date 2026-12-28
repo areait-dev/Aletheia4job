@@ -81,13 +81,13 @@ async function EmployeesPage() {
           <UserPlus className="w-4 h-4" /> Aggiungi Dipendente
         </h2>
         <form action={createEmployee} className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <input name="firstName"   placeholder="Nome *"         required className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
-          <input name="lastName"    placeholder="Cognome *"      required className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
-          <input name="email"       type="email" placeholder="Email *" required className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
-          <input name="roleTitle"   placeholder="Ruolo *"        required className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
-          <input name="department"  placeholder="Dipartimento"            className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
-          <input name="managerName" placeholder="Manager diretto"         className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
-          <input name="hiredAt"     type="date"                           className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
+          <input name="firstName"   placeholder="Nome *"         required className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary/30" />
+          <input name="lastName"    placeholder="Cognome *"      required className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary/30" />
+          <input name="email"       type="email" placeholder="Email *" required className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary/30" />
+          <input name="roleTitle"   placeholder="Ruolo *"        required className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary/30" />
+          <input name="department"  placeholder="Dipartimento"            className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary/30" />
+          <input name="managerName" placeholder="Manager diretto"         className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary/30" />
+          <input name="hiredAt"     type="date"                           className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary/30" />
           <button type="submit" className="h-10 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary-hover transition-colors shadow-sm shadow-primary/20">
             Aggiungi
           </button>

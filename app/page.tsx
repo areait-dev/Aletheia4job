@@ -79,7 +79,7 @@ export default async function CareersPage({
           </p>
 
           <form method="GET" className="max-w-2xl mx-auto">
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-2 bg-white/70 dark:bg-background/70 backdrop-blur-md rounded-2xl sm:rounded-full border border-white/40 dark:border-white/10 shadow-sm shadow-black/5 focus-within:ring-2 focus-within:ring-primary/30 transition-shadow">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-2 bg-white/70 dark:bg-background/70 backdrop-blur-md rounded-2xl sm:rounded-full border border-white/40 dark:border-white/10 shadow-sm shadow-black/5 focus-within:ring-2 focus-within:ring-primary dark:focus-within:ring-primary/30 transition-shadow">
               <div className="flex items-center gap-2.5 flex-1 px-4">
                 <Search className="w-4 h-4 text-muted-foreground shrink-0" />
                 <input

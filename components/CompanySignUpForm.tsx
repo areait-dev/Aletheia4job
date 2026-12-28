@@ -104,7 +104,7 @@ export function CompanySignUpForm() {
                     value={companyName}
                     onChange={(e) => setCompanyName(e.target.value)}
                     placeholder="Ragione sociale"
-                    className="w-full h-12 pl-11 pr-4 rounded-2xl border-2 border-border bg-background/50 focus:border-primary/40 focus:ring-0 outline-none transition-all text-sm"
+                    className="w-full h-12 pl-11 pr-4 rounded-2xl border-2 border-border bg-background/50 focus:border-primary dark:focus:border-primary/40 focus:ring-0 outline-none transition-all text-sm"
                   />
                 </div>
               </div>
@@ -122,7 +122,7 @@ export function CompanySignUpForm() {
                     value={vatNumber}
                     onChange={(e) => setVatNumber(e.target.value)}
                     placeholder="12345678901"
-                    className="w-full h-12 pl-11 pr-4 rounded-2xl border-2 border-border bg-background/50 focus:border-primary/40 focus:ring-0 outline-none transition-all text-sm"
+                    className="w-full h-12 pl-11 pr-4 rounded-2xl border-2 border-border bg-background/50 focus:border-primary dark:focus:border-primary/40 focus:ring-0 outline-none transition-all text-sm"
                   />
                 </div>
               </div>
@@ -137,7 +137,7 @@ export function CompanySignUpForm() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+39 02 1234567"
-                    className="w-full h-12 pl-11 pr-4 rounded-2xl border-2 border-border bg-background/50 focus:border-primary/40 focus:ring-0 outline-none transition-all text-sm"
+                    className="w-full h-12 pl-11 pr-4 rounded-2xl border-2 border-border bg-background/50 focus:border-primary dark:focus:border-primary/40 focus:ring-0 outline-none transition-all text-sm"
                   />
                 </div>
               </div>
@@ -149,7 +149,7 @@ export function CompanySignUpForm() {
                   <select
                     value={sector}
                     onChange={(e) => setSector(e.target.value)}
-                    className="w-full h-12 pl-11 pr-4 rounded-2xl border-2 border-border bg-background/50 focus:border-primary/40 focus:ring-0 outline-none transition-all text-sm appearance-none"
+                    className="w-full h-12 pl-11 pr-4 rounded-2xl border-2 border-border bg-background/50 focus:border-primary dark:focus:border-primary/40 focus:ring-0 outline-none transition-all text-sm appearance-none"
                   >
                     <option value="">Preferisco non specificare</option>
                     {SECTOR_OPTIONS.map((option) => (
@@ -169,7 +169,7 @@ export function CompanySignUpForm() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="nome@azienda.it"
-                    className="w-full h-12 pl-11 pr-4 rounded-2xl border-2 border-border bg-background/50 focus:border-primary/40 focus:ring-0 outline-none transition-all text-sm"
+                    className="w-full h-12 pl-11 pr-4 rounded-2xl border-2 border-border bg-background/50 focus:border-primary dark:focus:border-primary/40 focus:ring-0 outline-none transition-all text-sm"
                   />
                 </div>
               </div>
@@ -185,7 +185,7 @@ export function CompanySignUpForm() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full h-12 pl-11 pr-4 rounded-2xl border-2 border-border bg-background/50 focus:border-primary/40 focus:ring-0 outline-none transition-all text-sm"
+                    className="w-full h-12 pl-11 pr-4 rounded-2xl border-2 border-border bg-background/50 focus:border-primary dark:focus:border-primary/40 focus:ring-0 outline-none transition-all text-sm"
                   />
                 </div>
               </div>

@@ -331,7 +331,7 @@ export default function SpontaneousApplicationForm({ incorporata = false, origin
                   type="checkbox"
                   checked={field.value === true}
                   onChange={e => (e.target.checked ? setPrivacyOpen(true) : field.onChange(false))}
-                  className="mt-0.5 w-4 h-4 shrink-0 rounded border accent-primary outline-none transition-colors"
+                  className="mt-0.5 w-4 h-4 shrink-0 rounded border accent-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background transition-colors"
                 />
               </FormControl>
               <div className="space-y-1">

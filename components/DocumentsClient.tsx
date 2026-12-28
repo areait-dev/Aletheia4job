@@ -75,15 +75,15 @@ export default function DocumentsClient({ documents, employees }: DocumentsClien
         <form action={handleCreateDocument} className="space-y-4">
           <div className="space-y-2">
             <label className="text-xs font-bold uppercase text-muted-foreground ml-1">Titolo Documento</label>
-            <input name="title" required placeholder="Contratto di assunzione..." className="w-full h-11 rounded-xl border bg-background/50 px-3 text-sm focus:ring-2 focus:ring-primary/20 outline-none" />
+            <input name="title" required placeholder="Contratto di assunzione..." className="w-full h-11 rounded-xl border bg-background/50 px-3 text-sm focus:ring-2 focus:ring-primary dark:focus:ring-primary/20 outline-none" />
           </div>
           <div className="space-y-2">
             <label className="text-xs font-bold uppercase text-muted-foreground ml-1">URL File</label>
-            <input name="fileUrl" required placeholder="https://cloud.storage.com/file.pdf" className="w-full h-11 rounded-xl border bg-background/50 px-3 text-sm focus:ring-2 focus:ring-primary/20 outline-none" />
+            <input name="fileUrl" required placeholder="https://cloud.storage.com/file.pdf" className="w-full h-11 rounded-xl border bg-background/50 px-3 text-sm focus:ring-2 focus:ring-primary dark:focus:ring-primary/20 outline-none" />
           </div>
           <div className="space-y-2">
             <label className="text-xs font-bold uppercase text-muted-foreground ml-1">Associa a Dipendente (Opzionale)</label>
-            <select name="employeeId" className="w-full h-11 rounded-xl border bg-background/50 px-3 text-sm focus:ring-2 focus:ring-primary/20 outline-none">
+            <select name="employeeId" className="w-full h-11 rounded-xl border bg-background/50 px-3 text-sm focus:ring-2 focus:ring-primary dark:focus:ring-primary/20 outline-none">
               <option value="">Nessun dipendente</option>
               {employees.map(e => (
                 <option key={e.id} value={e.id}>{e.firstName} {e.lastName}</option>

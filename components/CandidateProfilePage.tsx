@@ -508,7 +508,7 @@ export default function CandidateProfilePage({ candidate, canDelete = false }: {
               ))}
             </div>
             <textarea
-              className="w-full min-h-[100px] rounded-2xl border border-border bg-background/50 p-3 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-primary/30"
+              className="w-full min-h-[100px] rounded-2xl border border-border bg-background/50 p-3 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary/30"
               placeholder="Scrivi una nota…"
               value={noteContent}
               onChange={e => setNoteContent(e.target.value)}
@@ -661,7 +661,7 @@ export default function CandidateProfilePage({ candidate, canDelete = false }: {
           <div className="space-y-2">
             <label className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Note Recruiter</label>
             <textarea
-              className="w-full min-h-[140px] rounded-2xl border border-border bg-background/50 p-3 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-primary/30"
+              className="w-full min-h-[140px] rounded-2xl border border-border bg-background/50 p-3 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary/30"
               value={editNotes}
               onChange={e => setEditNotes(e.target.value)}
             />
