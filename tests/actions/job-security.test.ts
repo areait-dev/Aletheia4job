@@ -13,6 +13,8 @@ vi.mock("@/utils/authz", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/utils/authz")>()),
   createAuditLogEntry: vi.fn(),
 }));
+vi.mock("@/utils/email", () => ({ sendEmail: vi.fn() }));
+vi.mock("@/utils/actions/funnelEvents", () => ({ logFunnelEvent: vi.fn() }));
 vi.mock("@/utils/rate-limiter", () => ({
   checkRateLimit: () => ({ allowed: true }),
   getClientIp: () => "127.0.0.1",
@@ -22,6 +24,7 @@ import { authenticateAndRedirect } from "@/utils/actions/shared";
 import { applyToJobAction, createJobAction, updateJobAction } from "@/utils/actions/jobs";
 import { serializeJsonLd } from "@/utils/jsonLd";
 import { PUBLIC_JOB_WHERE } from "@/utils/publicJobs";
+import { createAndEditJobSchema, editJobSchema } from "@/utils/types";
 
 const valid = {
   title: "Magazziniere",
@@ -120,5 +123,59 @@ describe("sedi dell'annuncio", () => {
     const result = await applyToJobAction({ ...application, appliedLocation });
     expect(result).toEqual({ ok: false, error: "Scegli la sede per cui ti candidi." });
     expect(prismaMock.$transaction).not.toHaveBeenCalled();
+  });
+});
+
+describe("chiusura di un annuncio a testo libero", () => {
+  // Quello che invia il modulo aprendo un annuncio a testo libero: "Più sedi" senza città.
+  const fromForm = { ...valid, locationInputType: "select", locationOptions: [] };
+
+  it("si chiude senza città e le sedi salvate restano com'erano", async () => {
+    expect(editJobSchema.safeParse({ ...fromForm, status: "Chiuso" }).success).toBe(true);
+    prismaMock.job.updateMany.mockResolvedValue({ count: 0 });
+    await updateJobAction("job-1", { ...fromForm, status: "Chiuso" } as any);
+    const data = prismaMock.job.updateMany.mock.calls[0][0].data;
+    expect(data).toMatchObject({ status: "Chiuso" });
+    expect(data).not.toHaveProperty("locationInputType");
+    expect(data).not.toHaveProperty("locationOptions");
+  });
+
+  it("se resta aperto o viene riaperto chiede le città", async () => {
+    expect(editJobSchema.safeParse(fromForm).success).toBe(false);
+    expect(await updateJobAction("job-1", fromForm as any)).toBeNull();
+    expect(prismaMock.job.updateMany).not.toHaveBeenCalled();
+  });
+
+  it("chiuso con una sola città: errore, non si perde quanto scritto", async () => {
+    expect(editJobSchema.safeParse({ ...fromForm, status: "Chiuso", locationOptions: ["Ragusa"] }).success).toBe(false);
+  });
+
+  it("un annuncio nuovo con più sedi richiede sempre le città", () => {
+    expect(createAndEditJobSchema.safeParse({ ...fromForm, status: "Chiuso" }).success).toBe(false);
+  });
+});
+
+describe("il controllo sulla sede non blocca le candidature valide", () => {
+  const application = { jobId: "job-1", firstName: "A", lastName: "B", email: "prova@example.invalid", city: "Ragusa" };
+
+  it.each([
+    ["sede unica", { locationInputType: "single", locationOptions: [] }, undefined, undefined],
+    ["annuncio senza il campo", {}, undefined, undefined],
+    ["sede unica, valore inviato ignorato", { locationInputType: "single", locationOptions: [] }, "Peru", undefined],
+    ["testo libero", { locationInputType: "free_text", locationOptions: [] }, " Tortolì ", "Tortolì"],
+    ["tendina", { locationInputType: "select", locationOptions: ["Ragusa", "Vittoria "] }, "Vittoria", "Vittoria"],
+    ["tendina senza elenco", { locationInputType: "select", locationOptions: [] }, undefined, undefined],
+  ])("%s", async (_name, job, sent, saved) => {
+    const tx = {
+      candidate: { findFirst: vi.fn().mockResolvedValue(null), create: vi.fn().mockResolvedValue({ id: "c-1" }) },
+      application: { findUnique: vi.fn().mockResolvedValue(null), create: vi.fn().mockResolvedValue({ id: "a-1" }) },
+    };
+    prismaMock.job.findFirst.mockResolvedValue({ organizationId: "org-1", userId: "user-1", title: "Docente", sector: "IT", ...job });
+    prismaMock.$transaction.mockImplementation(async (cb: any) => cb(tx));
+
+    const result = await applyToJobAction({ ...application, appliedLocation: sent });
+
+    expect(result.ok).toBe(true);
+    expect(tx.application.create.mock.calls[0][0].data.appliedLocation).toBe(saved);
   });
 });

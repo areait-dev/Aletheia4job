@@ -125,14 +125,18 @@ export async function updateJobAction(jobId: string, values: Partial<CreateAndEd
     logger.warn("Modifica job rifiutata: dati non validi", { jobId, fields: parsed.error.issues.map((i) => i.path.join(".")) });
     return null;
   }
+  const data = { ...parsed.data };
+  if (data.locationInputType === "single") data.locationOptions = [];
+  // Chiusura senza città (ammessa solo se non aperto): le sedi salvate restano com'erano.
+  if (data.locationInputType === "select" && !data.locationOptions?.length) {
+    delete data.locationInputType;
+    delete data.locationOptions;
+  }
   try {
     const updatedJob = await prisma.$transaction(async (tx) => {
       const result = await tx.job.updateMany({
         where: { id: jobId, organizationId },
-        data: {
-          ...parsed.data,
-          ...(parsed.data.locationInputType === "single" ? { locationOptions: [] } : {}),
-        },
+        data,
       });
       if (result.count === 0) return null;
       await createAuditLogEntry({ userId, organizationId, action: AuditAction.UPDATE, entity: "job", entityId: jobId }, tx);
@@ -300,7 +304,7 @@ export async function applyToJobAction(values: {
     // La sede si controlla anche qui: per gli annunci con elenco vale solo una delle
     // città previste, per quelli a sede unica non si salva nulla.
     const sede = typeof values.appliedLocation === "string" ? values.appliedLocation.trim() : "";
-    const sedi = job.locationInputType === "select" ? job.locationOptions ?? [] : [];
+    const sedi = job.locationInputType === "select" ? (job.locationOptions ?? []).map((c) => c.trim()) : [];
     const sedeRichiesta = sedi.length > 0 || job.locationInputType === "free_text";
     if (sedeRichiesta && (!sede || (sedi.length > 0 && !sedi.includes(sede)))) {
       return { ok: false, error: "Scegli la sede per cui ti candidi." };

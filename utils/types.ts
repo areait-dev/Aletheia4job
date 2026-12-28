@@ -300,12 +300,15 @@ const jobFieldsSchema = z.object({
     .optional(),
 });
 
+type JobLocationFields = {
+  status?: JobStatus;
+  locationInputType?: 'single' | 'select';
+  locationOptions?: string[];
+};
+
 // Un annuncio con più sedi deve avere l'elenco delle città, altrimenti il
 // candidato non ha nulla da scegliere.
-function checkJobLocations(
-  data: { locationInputType?: 'single' | 'select'; locationOptions?: string[] },
-  ctx: z.RefinementCtx,
-) {
+function checkJobLocations(data: JobLocationFields, ctx: z.RefinementCtx) {
   const count = data.locationOptions?.length ?? 0;
   const needsCities =
     data.locationInputType === 'select' ||
@@ -319,7 +322,16 @@ function checkJobLocations(
   }
 }
 
+// In modifica un annuncio non aperto sul sito (per esempio chiuso) si salva anche
+// senza città: le si chiede solo se resta aperto o viene riaperto.
+function checkEditedJobLocations(data: JobLocationFields, ctx: z.RefinementCtx) {
+  const closedWithoutCities =
+    data.status !== undefined && data.status !== JobStatus.Aperto && !data.locationOptions?.length;
+  if (!closedWithoutCities) checkJobLocations(data, ctx);
+}
+
 export const createAndEditJobSchema = jobFieldsSchema.superRefine(checkJobLocations);
-export const updateJobSchema = jobFieldsSchema.partial().superRefine(checkJobLocations);
+export const editJobSchema = jobFieldsSchema.superRefine(checkEditedJobLocations);
+export const updateJobSchema = jobFieldsSchema.partial().superRefine(checkEditedJobLocations);
 
 export type CreateAndEditJobType = z.infer<typeof createAndEditJobSchema>;

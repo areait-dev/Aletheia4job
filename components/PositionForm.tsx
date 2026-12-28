@@ -28,6 +28,7 @@ import {
   JobStatus,
   JobMode,
   createAndEditJobSchema,
+  editJobSchema,
   CreateAndEditJobType,
 } from '@/utils/types';
 
@@ -102,7 +103,7 @@ function PositionForm({ jobId, multipostingEnabled = false }: { jobId?: string; 
   });
 
   const form = useForm<CreateAndEditJobType>({
-    resolver: zodResolver(createAndEditJobSchema),
+    resolver: zodResolver(jobId ? editJobSchema : createAndEditJobSchema),
     defaultValues: {
       title: '',
       company: '',
