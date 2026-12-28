@@ -46,7 +46,8 @@ html:has([data-incorpora]) body {
   border: 1px solid rgb(var(--testo-rgb) / 0.55);
 }
 
-[data-incorpora] input::placeholder {
+/* Il secondo selettore serve a prevalere sulle classi "dark:" quando il visitatore ha il tema scuro. */
+[data-incorpora] input:not([type='file'])::placeholder {
   color: rgb(var(--testo-rgb) / 0.65);
 }
 
