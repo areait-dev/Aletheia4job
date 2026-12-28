@@ -11,6 +11,7 @@ import { cn } from '@/lib/utils';
 import SectorFilterDropdown from '@/components/SectorFilterDropdown';
 import Logo from '@/components/Logo';
 import Reveal from '@/components/Reveal';
+import SkipLink from '@/components/SkipLink';
 
 const modeColor: Record<string, string> = {
   'Full-time': 'bg-blue-500/15 text-blue-700 dark:text-blue-300',
@@ -53,6 +54,8 @@ export default async function CareersPage({
 
   return (
     <div className="min-h-screen bg-background">
+      <SkipLink />
+      <main id="contenuto" tabIndex={-1} className="focus:outline-none">
       {/* Hero */}
       <div className="relative overflow-hidden bg-gradient-to-br from-primary/15 via-muted/40 to-background border-b border-border/50 min-h-[70vh] flex items-center">
         <div className="absolute inset-0 pointer-events-none">
@@ -84,6 +87,7 @@ export default async function CareersPage({
                 <Search className="w-4 h-4 text-muted-foreground shrink-0" />
                 <input
                   name="q"
+                  aria-label="Cerca per titolo, azienda o settore"
                   defaultValue={searchParams.q}
                   placeholder="Cerca per titolo, azienda o settore…"
                   className="flex-1 min-w-0 bg-transparent text-sm py-2 outline-none placeholder:text-muted-foreground/80"
@@ -225,6 +229,8 @@ export default async function CareersPage({
           </div>
         )}
       </div>
+
+      </main>
 
       {/* Footer */}
       <footer className="bg-white/40 dark:bg-background/40 backdrop-blur-sm border-t border-white/20 dark:border-white/10">

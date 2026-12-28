@@ -237,8 +237,7 @@ export type JobType = {
   postToJooble: boolean;
 };
 
-export const createAndEditJobSchema = z.object({
-  // ... (existing fields)
+const jobFieldsSchema = z.object({
   title: z.string().min(2, {
     message: 'Il titolo deve essere di almeno 2 caratteri.',
   }),
@@ -292,6 +291,47 @@ export const createAndEditJobSchema = z.object({
   postToLinkedIn: z.boolean().default(false),
   postToIndeed: z.boolean().default(false),
   postToJooble: z.boolean().default(false),
+  // "free_text" resta solo sugli annunci creati prima della scelta nel modulo:
+  // alla prima modifica vanno indicate le città.
+  locationInputType: z.enum(['single', 'select']).optional(),
+  locationOptions: z
+    .array(z.string().trim())
+    .transform((list) => Array.from(new Set(list.filter(Boolean))))
+    .optional(),
 });
+
+type JobLocationFields = {
+  status?: JobStatus;
+  locationInputType?: 'single' | 'select';
+  locationOptions?: string[];
+};
+
+// Un annuncio con più sedi deve avere l'elenco delle città, altrimenti il
+// candidato non ha nulla da scegliere.
+function checkJobLocations(data: JobLocationFields, ctx: z.RefinementCtx) {
+  const count = data.locationOptions?.length ?? 0;
+  const needsCities =
+    data.locationInputType === 'select' ||
+    (data.locationInputType === undefined && data.locationOptions !== undefined);
+  if (needsCities && count < 2) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: 'Indica almeno due città.',
+      path: ['locationOptions'],
+    });
+  }
+}
+
+// In modifica un annuncio non aperto sul sito (per esempio chiuso) si salva anche
+// senza città: le si chiede solo se resta aperto o viene riaperto.
+function checkEditedJobLocations(data: JobLocationFields, ctx: z.RefinementCtx) {
+  const closedWithoutCities =
+    data.status !== undefined && data.status !== JobStatus.Aperto && !data.locationOptions?.length;
+  if (!closedWithoutCities) checkJobLocations(data, ctx);
+}
+
+export const createAndEditJobSchema = jobFieldsSchema.superRefine(checkJobLocations);
+export const editJobSchema = jobFieldsSchema.superRefine(checkEditedJobLocations);
+export const updateJobSchema = jobFieldsSchema.partial().superRefine(checkEditedJobLocations);
 
 export type CreateAndEditJobType = z.infer<typeof createAndEditJobSchema>;

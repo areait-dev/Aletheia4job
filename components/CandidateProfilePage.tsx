@@ -408,6 +408,12 @@ export default function CandidateProfilePage({ candidate, canDelete = false }: {
                           <span>{app.job?.company}</span>
                           <span>•</span>
                           <span>Inviata il {new Date(app.createdAt).toLocaleDateString('it-IT')}</span>
+                          {app.appliedLocation && (
+                            <>
+                              <span>•</span>
+                              <span className="font-medium text-foreground">Sede: {app.appliedLocation}</span>
+                            </>
+                          )}
                         </div>
                       </div>
                     </div>

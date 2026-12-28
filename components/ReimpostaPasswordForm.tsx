@@ -32,7 +32,7 @@ function Shell({ title, subtitle, children }: { title: string; subtitle: string;
 
 function ErrorBox({ message }: { message: string }) {
   return (
-    <div className="mb-6 p-4 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-600 text-sm font-semibold">
+    <div className="mb-6 p-4 rounded-2xl bg-red-500/10 border border-red-500/20 text-destructive text-sm font-semibold">
       {message}
     </div>
   );

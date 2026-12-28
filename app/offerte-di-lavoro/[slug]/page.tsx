@@ -15,6 +15,7 @@ import { serializeJsonLd } from '@/utils/jsonLd';
 import { SOCIAL_LINKS } from '@/utils/socialLinks';
 import ApplyClickCta from '@/components/ApplyClickCta';
 import { logFunnelEvent } from '@/utils/actions/funnelEvents';
+import SkipLink from '@/components/SkipLink';
 
 const modeColor: Record<string, string> = {
   'Full-time': 'bg-blue-500/15 text-blue-700 dark:text-blue-300',
@@ -212,6 +213,7 @@ export default async function CareerJobPage({ params }: { params: { slug: string
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jobPostingJsonLd(job, siteUrl, resolved.canonicalSlug)) }}
       />
+      <SkipLink />
       {/* Top bar */}
       <div className="border-b border-border/50 bg-background/80 backdrop-blur-sm sticky top-0 z-10">
         <div className="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
@@ -236,7 +238,7 @@ export default async function CareerJobPage({ params }: { params: { slug: string
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto px-4 py-10 space-y-8">
+      <main id="contenuto" tabIndex={-1} className="max-w-4xl mx-auto px-4 py-10 space-y-8 focus:outline-none">
         {/* Immagine annuncio */}
         {job.imageUrl && (
           <div className="relative w-full aspect-[16/9] rounded-2xl sm:rounded-3xl bg-muted/40 overflow-hidden">
@@ -409,7 +411,7 @@ export default async function CareerJobPage({ params }: { params: { slug: string
             locationOptions={job.locationOptions}
           />
         </Reveal>
-      </div>
+      </main>
 
       {/* Footer minimale — la CTA "Candidati" resta l'elemento con più peso visivo */}
       <footer className="bg-white/40 dark:bg-background/40 backdrop-blur-sm border-t border-white/20 dark:border-white/10">
