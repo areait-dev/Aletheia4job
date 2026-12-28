@@ -106,3 +106,10 @@ html:has([data-incorpora]) body {
 [data-incorpora] [role='alert'] {
   border: 1px solid var(--errore);
 }
+
+/* Il pulsante "Privacy Policy" segue il colore del testo, come i link: il primario dipende dal tema
+   del visitatore e non da quello del modulo. */
+[data-incorpora] label button {
+  color: var(--testo);
+  text-decoration: underline;
+}
