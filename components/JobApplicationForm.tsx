@@ -276,7 +276,7 @@ export default function JobApplicationForm({ jobId, jobTitle, locationInputType,
                   </FormLabel>
                   <Select onValueChange={field.onChange} value={field.value || undefined}>
                     <FormControl>
-                      <SelectTrigger aria-required="true">
+                      <SelectTrigger ref={field.ref} aria-required="true">
                         <SelectValue placeholder="Seleziona una sede…" />
                       </SelectTrigger>
                     </FormControl>
@@ -316,12 +316,13 @@ export default function JobApplicationForm({ jobId, jobTitle, locationInputType,
         <FormField
           control={form.control}
           name="cvUrl"
-          render={() => (
+          render={({ field }) => (
             <FormItem>
               <FormLabel>Carica CV (PDF, DOC, DOCX)<RequiredMark /></FormLabel>
               <div className="relative rounded-2xl focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 ring-offset-background">
                 <FormControl>
                   <input
+                    ref={field.ref}
                     type="file"
                     aria-required="true"
                     accept=".pdf,.doc,.docx"
@@ -370,6 +371,7 @@ export default function JobApplicationForm({ jobId, jobTitle, locationInputType,
               <FormItem className="flex items-start gap-3 space-y-0">
                 <FormControl>
                   <input
+                    ref={field.ref}
                     type="checkbox"
                     aria-required="true"
                     checked={field.value === true}
@@ -394,6 +396,7 @@ export default function JobApplicationForm({ jobId, jobTitle, locationInputType,
               <FormItem className="flex items-start gap-3 space-y-0">
                 <FormControl>
                   <input
+                    ref={field.ref}
                     type="checkbox"
                     aria-required="true"
                     checked={field.value === true}
@@ -418,6 +421,7 @@ export default function JobApplicationForm({ jobId, jobTitle, locationInputType,
               <FormItem className="flex items-start gap-3 space-y-0">
                 <FormControl>
                   <input
+                    ref={field.ref}
                     type="checkbox"
                     aria-required="true"
                     checked={field.value === true}

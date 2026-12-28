@@ -276,13 +276,14 @@ export default function SpontaneousApplicationForm({ incorporata = false, origin
         <FormField
           control={form.control}
           name="cvUrl"
-          render={() => (
+          render={({ field }) => (
             <FormItem>
               <FormLabel>Carica CV (PDF, DOC, DOCX)<RequiredMark /></FormLabel>
               {/* Nella pagina incorporata il focus è già disegnato da incorpora.css. */}
               <div className={`relative rounded-2xl ${incorporata ? '' : 'focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 ring-offset-background'}`}>
                 <FormControl>
                   <input
+                    ref={field.ref}
                     type="file"
                     aria-required="true"
                     accept=".pdf,.doc,.docx"
@@ -332,6 +333,7 @@ export default function SpontaneousApplicationForm({ incorporata = false, origin
             <FormItem className="flex items-start gap-2.5 space-y-0">
               <FormControl>
                 <input
+                  ref={field.ref}
                   type="checkbox"
                   aria-required="true"
                   checked={field.value === true}

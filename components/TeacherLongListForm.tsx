@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
+import { useForm, type FieldErrors } from 'react-hook-form';
 import { Loader2, Upload, CheckCircle2 } from 'lucide-react';
 import { applyTeacherLongListAction } from '@/utils/actions/teachers';
 import { useToast } from '@/components/ui/use-toast';
@@ -122,6 +122,14 @@ export default function TeacherLongListForm() {
     }
   };
 
+  // Il focus sul primo errore segue l'ordine in cui i campi sono comparsi: i due
+  // "specificare" dipendono da quale opzione è stata scelta prima.
+  const onInvalid = (errors: FieldErrors<TeacherLongListInput>) => {
+    if (errors.areasOther && errors.deliveryOtherLocation) {
+      setTimeout(() => form.setFocus('areasOther'), 50);
+    }
+  };
+
   if (isSuccess) {
     return (
       <div className="space-y-4">
@@ -141,7 +149,7 @@ export default function TeacherLongListForm() {
   return (
     <Form {...form}>
       <form
-        onSubmit={form.handleSubmit(onSubmit)}
+        onSubmit={form.handleSubmit(onSubmit, onInvalid)}
         noValidate
         className="space-y-10"
       >
@@ -213,13 +221,15 @@ export default function TeacherLongListForm() {
         <FormField
           control={form.control}
           name="profile"
-          render={({ field }) => (
+          render={({ field, fieldState }) => (
             <FormItem>
               <FormLabel id="docente-profilo" htmlFor={undefined}>Profilo professionale *</FormLabel>
-              <div className="grid sm:grid-cols-2 gap-2.5" role="radiogroup" aria-required="true" aria-labelledby="docente-profilo">
-                {TEACHER_PROFILES.map((p) => (
+              <div className="grid sm:grid-cols-2 gap-2.5" role="radiogroup" aria-required="true" aria-labelledby="docente-profilo" aria-invalid={!!fieldState.error} aria-describedby={fieldState.error ? 'docente-profilo-errore' : undefined}>
+                {TEACHER_PROFILES.map((p, i) => (
                   <label key={p} className={optionClass(field.value === p)}>
                     <input
+                      ref={i === 0 ? field.ref : undefined}
+                      aria-describedby={fieldState.error ? 'docente-profilo-errore' : undefined}
                       type="radio"
                       name="profile"
                       value={p}
@@ -231,7 +241,7 @@ export default function TeacherLongListForm() {
                   </label>
                 ))}
               </div>
-              <FormMessage />
+              <FormMessage id="docente-profilo-errore" />
             </FormItem>
           )}
         />
@@ -240,16 +250,19 @@ export default function TeacherLongListForm() {
         <FormField
           control={form.control}
           name="areas"
-          render={({ field }) => (
+          render={({ field, fieldState }) => (
             <FormItem>
               <FormLabel id="docente-aree" htmlFor={undefined}>Aree di competenza *</FormLabel>
               <p className="text-xs text-muted-foreground">Seleziona una o più aree.</p>
-              <div className="grid sm:grid-cols-2 gap-2.5" role="group" aria-labelledby="docente-aree">
-                {TEACHER_AREAS.map((a) => {
+              <div className="grid sm:grid-cols-2 gap-2.5" role="group" aria-labelledby="docente-aree" aria-describedby={fieldState.error ? 'docente-aree-errore' : undefined}>
+                {TEACHER_AREAS.map((a, i) => {
                   const checked = areas.includes(a);
                   return (
                     <label key={a} className={optionClass(checked)}>
                       <input
+                        ref={i === 0 ? field.ref : undefined}
+                        aria-invalid={!!fieldState.error}
+                        aria-describedby={fieldState.error ? 'docente-aree-errore' : undefined}
                         type="checkbox"
                         checked={checked}
                         onChange={() => field.onChange(toggleIn(areas, a))}
@@ -260,7 +273,7 @@ export default function TeacherLongListForm() {
                   );
                 })}
               </div>
-              <FormMessage />
+              <FormMessage id="docente-aree-errore" />
             </FormItem>
           )}
         />
@@ -284,15 +297,18 @@ export default function TeacherLongListForm() {
         <FormField
           control={form.control}
           name="deliveryModes"
-          render={({ field }) => (
+          render={({ field, fieldState }) => (
             <FormItem>
               <FormLabel id="docente-modalita" htmlFor={undefined}>Modalità di erogazione disponibile *</FormLabel>
-              <div className="grid sm:grid-cols-2 gap-2.5" role="group" aria-labelledby="docente-modalita">
-                {TEACHER_DELIVERY_MODES.map((m) => {
+              <div className="grid sm:grid-cols-2 gap-2.5" role="group" aria-labelledby="docente-modalita" aria-describedby={fieldState.error ? 'docente-modalita-errore' : undefined}>
+                {TEACHER_DELIVERY_MODES.map((m, i) => {
                   const checked = deliveryModes.includes(m);
                   return (
                     <label key={m} className={optionClass(checked)}>
                       <input
+                        ref={i === 0 ? field.ref : undefined}
+                        aria-invalid={!!fieldState.error}
+                        aria-describedby={fieldState.error ? 'docente-modalita-errore' : undefined}
                         type="checkbox"
                         checked={checked}
                         onChange={() => field.onChange(toggleIn(deliveryModes, m))}
@@ -303,7 +319,7 @@ export default function TeacherLongListForm() {
                   );
                 })}
               </div>
-              <FormMessage />
+              <FormMessage id="docente-modalita-errore" />
             </FormItem>
           )}
         />
@@ -346,12 +362,13 @@ export default function TeacherLongListForm() {
         <FormField
           control={form.control}
           name="cvUrl"
-          render={() => (
+          render={({ field }) => (
             <FormItem>
               <FormLabel>Curriculum vitae * <span className="font-normal text-muted-foreground">(PDF, DOC, DOCX, max {MAX_UPLOAD_LABEL})</span></FormLabel>
               <div className="relative rounded-md focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 ring-offset-background">
                 <FormControl>
                   <input
+                    ref={field.ref}
                     type="file"
                     aria-required="true"
                     accept=".pdf,.doc,.docx"
@@ -399,6 +416,7 @@ export default function TeacherLongListForm() {
               <FormItem className="flex items-start gap-2.5 space-y-0">
                 <FormControl>
                   <input
+                    ref={field.ref}
                     type="checkbox"
                     aria-required="true"
                     checked={field.value === true}
