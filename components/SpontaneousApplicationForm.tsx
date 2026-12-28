@@ -276,7 +276,8 @@ export default function SpontaneousApplicationForm({ incorporata = false, origin
           render={() => (
             <FormItem>
               <FormLabel>Carica CV (PDF, DOCX)</FormLabel>
-              <div className="relative">
+              {/* Nella pagina incorporata il focus è già disegnato da incorpora.css. */}
+              <div className={`relative rounded-2xl ${incorporata ? '' : 'focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 ring-offset-background'}`}>
                 <FormControl>
                   <input
                     type="file"
