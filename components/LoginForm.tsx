@@ -70,7 +70,7 @@ export function LoginForm() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="nome@azienda.it"
-                className="w-full h-12 pl-11 pr-4 rounded-2xl border-2 border-border bg-background/50 focus:border-primary dark:focus:border-primary/40 focus:ring-0 outline-none transition-all text-sm"
+                className="w-full h-12 pl-11 pr-4 rounded-2xl border-2 border-border bg-background/50 focus:border-primary focus:ring-0 outline-none transition-all text-sm"
               />
             </div>
           </div>
@@ -85,7 +85,7 @@ export function LoginForm() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full h-12 pl-11 pr-4 rounded-2xl border-2 border-border bg-background/50 focus:border-primary dark:focus:border-primary/40 focus:ring-0 outline-none transition-all text-sm"
+                className="w-full h-12 pl-11 pr-4 rounded-2xl border-2 border-border bg-background/50 focus:border-primary focus:ring-0 outline-none transition-all text-sm"
               />
             </div>
           </div>
