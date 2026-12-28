@@ -19,8 +19,9 @@ vi.mock("@/utils/rate-limiter", () => ({
 }));
 
 import { authenticateAndRedirect } from "@/utils/actions/shared";
-import { createJobAction, updateJobAction } from "@/utils/actions/jobs";
+import { applyToJobAction, createJobAction, updateJobAction } from "@/utils/actions/jobs";
 import { serializeJsonLd } from "@/utils/jsonLd";
+import { PUBLIC_JOB_WHERE } from "@/utils/publicJobs";
 
 const valid = {
   title: "Magazziniere",
@@ -75,5 +76,24 @@ describe("validazione lato server degli annunci", () => {
   it("modifica: stato inesistente, nessuna scrittura", async () => {
     expect(await updateJobAction("job-1", { status: "Qualsiasi" } as any)).toBeNull();
     expect(prismaMock.job.updateMany).not.toHaveBeenCalled();
+  });
+});
+
+describe("candidature su annunci non aperti", () => {
+  const application = { jobId: "job-1", firstName: "A", lastName: "B", email: "prova@example.invalid", city: "Ragusa" };
+
+  it("rifiutata, cercando solo tra gli annunci visibili sul sito", async () => {
+    prismaMock.job.findFirst.mockResolvedValue(null);
+    const result = await applyToJobAction(application);
+    expect(result.ok).toBe(false);
+    expect(prismaMock.job.findFirst.mock.calls[0][0].where).toEqual({ id: "job-1", ...PUBLIC_JOB_WHERE });
+    expect(prismaMock.$transaction).not.toHaveBeenCalled();
+  });
+
+  it("id mancante: nessuna ricerca e nessuna scrittura", async () => {
+    const result = await applyToJobAction({ ...application, jobId: undefined } as any);
+    expect(result.ok).toBe(false);
+    expect(prismaMock.job.findFirst).not.toHaveBeenCalled();
+    expect(prismaMock.$transaction).not.toHaveBeenCalled();
   });
 });

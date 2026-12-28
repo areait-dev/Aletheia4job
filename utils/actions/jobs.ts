@@ -278,13 +278,18 @@ export async function applyToJobAction(values: {
     // Nessuna sessione utente qui (form pubblico di candidatura): l'organizzazione
     // viene derivata dal Job target con una lettura non scoped, poi il tenant
     // context viene popolato esplicitamente per la transazione che segue.
-    const job = await dbUnscoped.job.findUnique({
-      where: { id: values.jobId },
-      select: { organizationId: true, sector: true, title: true, userId: true, category: true }
-    });
+    // Stessa regola di visibilità del sito: un annuncio chiuso o non pubblicato non
+    // accetta candidature. Il controllo sul tipo evita che un id mancante faccia
+    // saltare il filtro di Prisma e scelga un annuncio qualsiasi.
+    const job = typeof values.jobId === "string"
+      ? await dbUnscoped.job.findFirst({
+          where: { id: values.jobId, ...PUBLIC_JOB_WHERE },
+          select: { organizationId: true, sector: true, title: true, userId: true, category: true }
+        })
+      : null;
 
     if (!job) {
-      return { ok: false, error: "Posizione non trovata" };
+      return { ok: false, error: "Posizione non trovata o non più aperta" };
     }
 
     const { organizationId, userId: jobCreatorId } = job;
