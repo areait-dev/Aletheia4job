@@ -11,6 +11,7 @@ import Reveal from '@/components/Reveal';
 import ThemeToggle from '@/components/ThemeToggle';
 import { truncateAtWordBoundary } from '@/utils/text';
 import { toEmploymentType } from '@/utils/publicJobs';
+import { serializeJsonLd } from '@/utils/jsonLd';
 import { SOCIAL_LINKS } from '@/utils/socialLinks';
 import ApplyClickCta from '@/components/ApplyClickCta';
 import { logFunnelEvent } from '@/utils/actions/funnelEvents';
@@ -209,7 +210,7 @@ export default async function CareerJobPage({ params }: { params: { slug: string
     <div className="min-h-screen bg-background">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jobPostingJsonLd(job, siteUrl, resolved.canonicalSlug)) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jobPostingJsonLd(job, siteUrl, resolved.canonicalSlug)) }}
       />
       {/* Top bar */}
       <div className="border-b border-border/50 bg-background/80 backdrop-blur-sm sticky top-0 z-10">
