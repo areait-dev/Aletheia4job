@@ -12,7 +12,7 @@ function Navbar({ role }: { role: MembershipRole }) {
         </div>
         {/* Wordmark testuale: la dashboard ospita organizzazioni diverse, niente logo Aletheia APL specifico */}
         <span className="text-lg sm:text-xl font-black tracking-tight text-white">
-          Aletheia<span className="text-primary-strong">4Job</span>
+          Aletheia<span className="text-[#10bac6]">4Job</span>
         </span>
       </div>
       <div className='flex items-center gap-3'>
