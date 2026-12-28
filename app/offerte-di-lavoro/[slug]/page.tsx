@@ -1,5 +1,5 @@
 import { getPublicJobByIdAction, resolvePublicJobSlugAction } from '@/utils/actions';
-import { notFound, redirect } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { SITE_URL } from '@/utils/site';
 import { MapPin, Briefcase, Clock, Euro, ArrowLeft, Star, MapPinned, ListChecks } from 'lucide-react';
 import Link from 'next/link';
@@ -16,6 +16,7 @@ import { SOCIAL_LINKS } from '@/utils/socialLinks';
 import ApplyClickCta from '@/components/ApplyClickCta';
 import { logFunnelEvent } from '@/utils/actions/funnelEvents';
 import SkipLink from '@/components/SkipLink';
+import ClosedPosition from '@/components/ClosedPosition';
 
 const modeColor: Record<string, string> = {
   'Full-time': 'bg-blue-500/15 text-blue-700 dark:text-blue-300',
@@ -26,6 +27,9 @@ const modeColor: Record<string, string> = {
 export async function generateMetadata({ params }: { params: { slug: string } }) {
   const resolved = await resolvePublicJobSlugAction(params.slug);
   if (!resolved) return { title: 'Posizione non trovata' };
+  if (resolved.closed) {
+    return { title: `Posizione chiusa - ${resolved.title}`, robots: { index: false, follow: true } };
+  }
   const job = await getPublicJobByIdAction(resolved.id);
   if (!job) return { title: 'Posizione non trovata' };
 
@@ -179,7 +183,8 @@ function splitToBulletLines(text: string | null | undefined): string[] {
 export default async function CareerJobPage({ params }: { params: { slug: string } }) {
   const resolved = await resolvePublicJobSlugAction(params.slug);
   if (!resolved) notFound();
-  if (params.slug !== resolved.canonicalSlug) redirect(`/offerte-di-lavoro/${resolved.canonicalSlug}`);
+  if (params.slug !== resolved.canonicalSlug) permanentRedirect(`/offerte-di-lavoro/${resolved.canonicalSlug}`);
+  if (resolved.closed) return <ClosedPosition title={resolved.title} />;
 
   const job = await getPublicJobByIdAction(resolved.id);
   if (!job) notFound();

@@ -1,0 +1,266 @@
+[
+  {
+    "id": "6fbbedce-87cf-4680-919a-e2749afabca6",
+    "title": "ADDETTA/O SEGRETERIA BACK OFFICE E RECEPTION",
+    "location": "Vittoria (RG)",
+    "slug": "addetta-o-segreteria-back-office-e-reception"
+  },
+  {
+    "id": "3c4feb0f-e671-485e-ab22-ee0fad8adc1f",
+    "title": "ADDETTO/A ALLA CONTABILITÀ",
+    "location": "Scoglitti",
+    "slug": "addetto-a-alla-contabilita"
+  },
+  {
+    "id": "d6247804-fa73-4247-a7b4-999031b8a835",
+    "title": "ADDETTO/A SEGRETERIA MEDICINA DEL LAVORO ",
+    "location": "Vittoria",
+    "slug": "addetto-a-segreteria-medicina-del-lavoro"
+  },
+  {
+    "id": "f96f624d-5531-44c7-8b68-72221feaf97a",
+    "title": "Agronomo o Perito Agrario - Docenza",
+    "location": "Vittoria (RG)",
+    "slug": "agronomo-o-perito-agrario-docenza"
+  },
+  {
+    "id": "85cc39b4-dab7-4c76-a6dd-6f60d95d9ad8",
+    "title": "Agronomo o Perito Agrario - Ruolo Commerciale",
+    "location": "Ragusa",
+    "slug": "agronomo-o-perito-agrario-ruolo-commerciale"
+  },
+  {
+    "id": "9becaa88-8763-4fdc-8743-bfd697804510",
+    "title": "ASSISTANT MANAGER (SEGRETERIA COMMERCIALE)",
+    "location": "Vittoria (RG)",
+    "slug": "assistant-manager-segreteria-commerciale"
+  },
+  {
+    "id": "20cba584-ed70-45c6-9015-686af1d84f52",
+    "title": "CONSULENTE COMMERCIALE",
+    "location": "Vittoria (RG)",
+    "slug": "consulente-commerciale"
+  },
+  {
+    "id": "41d3bb56-bde2-42ab-9649-e3d0aeaae124",
+    "title": "DIRETTORE GENERALE",
+    "location": "Vittoria (RG)",
+    "slug": "direttore-generale"
+  },
+  {
+    "id": "4bdad9fe-0db8-40ba-8b1a-0727d158bc6e",
+    "title": "DOCENTE CORSO PRIMO SOCCORSO",
+    "location": "Nuoro (NU) / Udine (UD)",
+    "slug": "docente-corso-primo-soccorso-nuoro-nu-udine-ud"
+  },
+  {
+    "id": "b7ec2be2-d11a-4212-bcdb-f7c5c17798fb",
+    "title": "DOCENTE CORSO PRIMO SOCCORSO",
+    "location": "Ragusa",
+    "slug": "docente-corso-primo-soccorso-ragusa"
+  },
+  {
+    "id": "9b31b9d5-6d55-49db-b7ce-3fa9ff78ac3e",
+    "title": "DOCENTE ICT – ORGANIZZAZIONE DEI PROCESSI & CYBER SECURITY",
+    "location": "Carlentini (SR)",
+    "slug": "docente-ict-organizzazione-dei-processi-cyber-security"
+  },
+  {
+    "id": "c3d5cb22-44e9-4ab5-af9f-cb5b08339b73",
+    "title": "DOCENTE MODULO SOSTENIBILITA' ED IMPATTO AMBIENTALE",
+    "location": "Italia",
+    "slug": "docente-modulo-sostenibilita-ed-impatto-ambientale"
+  },
+  {
+    "id": "4364dea8-df82-46e9-8669-a815bff8eeeb",
+    "title": "DOCENTE MODULO SOSTENIBILITA' ED IMPATTO AMBIENTALE – Gestione Sostenibile",
+    "location": "Tortolì (NU)",
+    "slug": "docente-modulo-sostenibilita-ed-impatto-ambientale-gestione-sostenibile"
+  },
+  {
+    "id": "00848c80-610e-48e6-a255-e9ad93ed4e25",
+    "title": "DOCENTE MODULO SOSTENIBILITA' ED IMPATTO AMBIENTALE – GORIZIA",
+    "location": "Grado (GO)",
+    "slug": "docente-modulo-sostenibilita-ed-impatto-ambientale-gorizia"
+  },
+  {
+    "id": "28a6002c-68db-48fb-8c43-3ff69436fbf6",
+    "title": "DOCENTE PER IL MODULO TECNICHE DI PULIZIA PROFESSIONALE DI ULTIMA GENERAZIONE",
+    "location": "Palermo (PA)",
+    "slug": "docente-per-il-modulo-tecniche-di-pulizia-professionale-di-ultima-generazione"
+  },
+  {
+    "id": "bdbdb160-7738-448a-bd7e-8022f91f0a6f",
+    "title": "DOCENTE PER MODULO COMPETENZE INFORMATICHE E DIGITALI IN FAD",
+    "location": "Italia",
+    "slug": "docente-per-modulo-competenze-informatiche-e-digitali-in-fad"
+  },
+  {
+    "id": "b44251e9-50c2-44a5-9a67-abf08dfbfd01",
+    "title": "DOCENTE PER MODULO DI OPERATORE AMBIENTALE SPECIALIZZATO IN PULIZIA E SANIFICAZIONE",
+    "location": "Palermo (PA)",
+    "slug": "docente-per-modulo-di-operatore-ambientale-specializzato-in-pulizia-e-sanificazi"
+  },
+  {
+    "id": "0761df1a-7f42-4bb9-b484-88416774f970",
+    "title": "DOCENTE PER MODULO ORGANIZZAZIONE DEI PROCESSI IN AMBITO ICT",
+    "location": "Paese (TV)",
+    "slug": "docente-per-modulo-organizzazione-dei-processi-in-ambito-ict"
+  },
+  {
+    "id": "15532a4a-0e62-45ff-8e5b-e57babf4a789",
+    "title": "DOCENTE WELFARE AZIENDALE E BENESSERE ORGANIZZATIVO",
+    "location": "Castelfiorentino (FI)",
+    "slug": "docente-welfare-aziendale-e-benessere-organizzativo-castelfiorentino-fi"
+  },
+  {
+    "id": "6b84fc2f-4a9e-4663-ae36-f1af5e93e8df",
+    "title": "DOCENTE WELFARE AZIENDALE E BENESSERE ORGANIZZATIVO",
+    "location": "Italia",
+    "slug": "docente-welfare-aziendale-e-benessere-organizzativo-italia"
+  },
+  {
+    "id": "b3ab6428-73aa-43f2-aa53-91049d564d21",
+    "title": "DOCENTI AREA SOSTENIBILITÀ AMBIENTALE E WELFARE AZIENDALE",
+    "location": "Castelfiorentino (FI)",
+    "slug": "docenti-area-sostenibilita-ambientale-e-welfare-aziendale"
+  },
+  {
+    "id": "277f8b9b-d508-4845-a66b-e6d1ebd35553",
+    "title": "DOCENTI – AREA TECNICA, ICT E UMANISTICA (VENETO/LOMBARDIA)",
+    "location": "Liscate (MI)",
+    "slug": "docenti-area-tecnica-ict-e-umanistica-veneto-lombardia"
+  },
+  {
+    "id": "c5e61ae1-996f-4b94-afb8-6057311c2851",
+    "title": "DOCENTI MODULO SOSTENIBILITÀ AMBIENTALE",
+    "location": "Ragusa",
+    "slug": "docenti-modulo-sostenibilita-ambientale"
+  },
+  {
+    "id": "6ee24611-ab09-4b77-aa0f-0628e1d2bfce",
+    "title": "DOCENTI PER CORSI ANTINCENDIO",
+    "location": "Nuoro (NU) / Udine (UD)",
+    "slug": "docenti-per-corsi-antincendio"
+  },
+  {
+    "id": "e8ed23a9-9fa4-499c-b138-36a95cd9d32a",
+    "title": "DOCENTI PER MODULI IT, INTELLIGENZA EMOTIVA E SOSTENIBILITÀ",
+    "location": "Palazzo San Gervasio (PZ)",
+    "slug": "docenti-per-moduli-it-intelligenza-emotiva-e-sostenibilita"
+  },
+  {
+    "id": "1e3b7a7c-ac3b-464b-a2f1-c59be5403c89",
+    "title": "DOCENTI PER MODULI RELAZIONI EFFICACI, INTELLIGENZA EMOTIVA E GESTIONE DELLO STRESS",
+    "location": "Oderzo (TV)",
+    "slug": "docenti-per-moduli-relazioni-efficaci-intelligenza-emotiva-e-gestione-dello-stre"
+  },
+  {
+    "id": "fb8fa0e6-ea33-4d74-bd73-bdc6f45af9ce",
+    "title": "DOTTORE COMMERCIALISTA",
+    "location": "Vittoria (RG)",
+    "slug": "dottore-commercialista"
+  },
+  {
+    "id": "b0c57baa-7265-45dc-9980-d8ff56073210",
+    "title": "DOTTORE COMMERCIALISTA / ESPERTO CONTABILE",
+    "location": "Vittoria (RG)",
+    "slug": "dottore-commercialista-esperto-contabile"
+  },
+  {
+    "id": "3961ef4e-d9ed-47ca-b11e-c06d740802ce",
+    "title": "Geometra - Operativo in Cantiere",
+    "location": "Acate (RG)",
+    "slug": "geometra-operativo-in-cantiere"
+  },
+  {
+    "id": "cb2e8ac4-42b1-4447-818c-a2b21759fce8",
+    "title": "Geometra - Ufficio Tecnico",
+    "location": "Acate (RG)",
+    "slug": "geometra-ufficio-tecnico"
+  },
+  {
+    "id": "c212ef86-df3e-47ed-908b-8ccc6507859d",
+    "title": "HR MANAGER – RESPONSABILE DELLE RISORSE UMANE",
+    "location": "Vittoria (RG)",
+    "slug": "hr-manager-responsabile-delle-risorse-umane"
+  },
+  {
+    "id": "7e2fb9fd-6f22-4c12-bbb2-ee3732e0ef85",
+    "title": "IT SPECIALIST",
+    "location": "Vittoria (RG)",
+    "slug": "it-specialist"
+  },
+  {
+    "id": "7ee47e38-2d65-4cae-ba95-45120d9f932e",
+    "title": "MECCATRONICO",
+    "location": "Vittoria (RG)",
+    "slug": "meccatronico"
+  },
+  {
+    "id": "f3eddeb2-1fed-45e2-837b-18c93228f871",
+    "title": "PERSONALE PER SERVIZI DI PULIZIE CHALET",
+    "location": "Cervinia",
+    "slug": "personale-per-servizi-di-pulizie-chalet"
+  },
+  {
+    "id": "686ac307-a450-4a44-b113-1ce418f17360",
+    "title": "PIZZAIOLO",
+    "location": "Scoglitti (RG)",
+    "slug": "pizzaiolo"
+  },
+  {
+    "id": "c0498d0f-a1ee-4575-83e2-fe8d5551414e",
+    "title": "PROFESSIONISTA ESPERTO MACCHINARI INDUSTRIALI / RICICLO PLASTICA PER ATTIVITÀ DI DOCENZA",
+    "location": "Ragusa",
+    "slug": "professionista-esperto-macchinari-industriali-riciclo-plastica-per-attivita-di-d"
+  },
+  {
+    "id": "b8e4a92d-75df-4184-915a-72d4d18e8b2b",
+    "title": "PROGETTAZIONE E GESTIONE FORMAZIONE PROFESSIONALE",
+    "location": "Vittoria (RG)",
+    "slug": "progettazione-e-gestione-formazione-professionale"
+  },
+  {
+    "id": "7e9e6162-1fdd-4cfa-8312-2aa6b6cac11d",
+    "title": "PROGETTISTA FORMAZIONE PROFESSIONALE",
+    "location": "Vittoria (RG)",
+    "slug": "progettista-formazione-professionale"
+  },
+  {
+    "id": "baca74cd-2863-484b-933e-72aba593d2e3",
+    "title": "RAGIONIERE",
+    "location": "Acate (RG)",
+    "slug": "ragioniere"
+  },
+  {
+    "id": "620428cd-fdfe-489d-8742-ea2182f0b9c7",
+    "title": "RAGIONIERE/A ADDETTO/A ALLA CONTABILITÀ",
+    "location": "Ragusa",
+    "slug": "ragioniere-a-addetto-a-alla-contabilita"
+  },
+  {
+    "id": "ca36db16-4a96-4c90-95f0-ad657d75fea2",
+    "title": "RESPONSABILE DEL SERVIZIO DI PREVENZIONE E PROTEZIONE (RSPP)",
+    "location": "Roma",
+    "slug": "responsabile-del-servizio-di-prevenzione-e-protezione-rspp"
+  },
+  {
+    "id": "0384908a-fae4-463c-9a10-d2b917d4d760",
+    "title": "SEGRETARIO/A AMMINISTRATIVO/A",
+    "location": "Acate (RG)",
+    "slug": "segretario-a-amministrativo-a"
+  },
+  {
+    "id": "ad732784-7bca-48d3-9a5f-fe75a9137af6",
+    "title": "SPECIALIST IN CONTROLLO DI GESTIONE E AMMINISTRAZIONE",
+    "location": "Vittoria (RG)",
+    "slug": "specialist-in-controllo-di-gestione-e-amministrazione"
+  },
+  {
+    "id": "d8312a99-767b-4b6d-a476-a92c88194018",
+    "title": "TERMOIDRAULICO",
+    "location": "Acate (RG)",
+    "slug": "termoidraulico"
+  }
+]

@@ -49,9 +49,9 @@ async function fetchLogoDataUrl(url: string | null | undefined): Promise<string 
 
 export default async function Image({ params }: { params: { slug: string } }) {
   const resolved = await resolvePublicJobSlugAction(params.slug);
-  const job = resolved ? await getPublicJobByIdAction(resolved.id) : null;
+  const job = resolved && !resolved.closed ? await getPublicJobByIdAction(resolved.id) : null;
 
-  const title = job?.title ?? 'Offerta di Lavoro';
+  const title = job?.title ?? (resolved?.closed ? 'Posizione chiusa' : 'Offerta di Lavoro');
   const company = job?.company ?? 'Aletheia4Job';
   const location = job?.location ?? '';
   const [logoDataUrl, interFontData] = await Promise.all([
