@@ -96,7 +96,7 @@ describe("GET /api/public/annunci", () => {
         {
           titolo: "Impiegato Amministrativo",
           societa: "Società Prova S.p.A.",
-          url: "https://aletheia4job.it/offerte-di-lavoro/impiegato-amministrativo",
+          url: "https://aletheia4job.it/offerte-di-lavoro/impiegato-amministrativo-a",
           data: "2026-12-01", // le 23:30 UTC sono già il giorno dopo in Italia
           scadenza: "2099-12-31",
           sede: "Ragusa",
@@ -158,7 +158,7 @@ describe("GET /api/public/annunci", () => {
       job("b", { title: "Autista", location: "Milano", postedAt: new Date("2026-02-01T00:00:00Z") }),
     ];
     const { body } = await call();
-    expect(body.annunci.map((a: any) => a.url.split("/").pop())).toEqual(["autista-milano", "autista-roma"]);
+    expect(body.annunci.map((a: any) => a.url.split("/").pop())).toEqual(["autista-b", "autista-a"]);
   });
 
   it.each(["limite=0", "limite=51", "limite=-1", "limite=2.5", "limite=abc", "limite=", "societa=", "societa=%20", `societa=${"x".repeat(201)}`])(

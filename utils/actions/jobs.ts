@@ -14,13 +14,13 @@ import { AuditAction, Prisma } from "@prisma/client";
 import { canWrite, createAuditLogEntry } from "../authz";
 import { authenticateAndRedirect } from "./shared";
 import { inngest } from "@/inngest/client";
-import { buildJobSlugMap, extractJobIdFromSlug } from "@/utils/jobSlug";
+import { buildJobSlugMap, findSlugEntry } from "@/utils/jobSlug";
 import { logger } from "../logger";
 import { checkRateLimit, getClientIp } from "../rate-limiter";
 import { unstable_cache } from "next/cache";
 import { logFunnelEvent } from "./funnelEvents";
 import { validateCvForOrganization } from "../cvStorage";
-import { PUBLIC_JOB_WHERE } from "../publicJobs";
+import { PUBLIC_JOB_WHERE, jobVisibility } from "../publicJobs";
 
 // Libreria OpenAI (compatibile con Groq)
 import OpenAI from 'openai';
@@ -219,14 +219,15 @@ export async function getPublicJobsAction(params?: { sector?: string; location?:
 // Stessa motivazione di cache di getPublicJobsAction sopra.
 const getCachedPublicJobSlugMap = unstable_cache(
   async () => {
+    // Tutti gli annunci, anche chiusi: i loro indirizzi devono continuare a rispondere.
     const jobs = await dbUnscoped.job.findMany({
-      where: PUBLIC_JOB_WHERE,
-      orderBy: [{ postedAt: "asc" }, { id: "asc" }],
-      select: { id: true, title: true, location: true },
+      where: {},
+      orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+      select: { id: true, title: true },
     });
     return buildJobSlugMap(jobs);
   },
-  ["public-job-slug-map"],
+  ["public-job-slug-map-v2"],
   { revalidate: 60, tags: ["public-jobs"] }
 );
 
@@ -239,21 +240,24 @@ export async function getPublicJobSlugMapAction() {
   }
 }
 
-// Risolve lo slug pubblico (basato sul solo titolo) all'id del job.
-// Supporta anche i vecchi formati di link (id nudo o "titolo-<uuid>")
-// cosi' i link gia' condivisi non si rompono: vengono reindirizzati
-// allo slug canonico corrente. Condivisa tra la pagina annuncio e la
-// generazione dell'immagine Open Graph, cosi' restano sempre in sync.
-export async function resolvePublicJobSlugAction(slug: string): Promise<{ id: string; canonicalSlug: string } | null> {
-  const slugMap = await getPublicJobSlugMapAction();
-  const bySlug = slugMap.find(e => e.slug === slug);
-  if (bySlug) return { id: bySlug.id, canonicalSlug: bySlug.slug };
+// Dall'indirizzo all'annuncio. Un indirizzo non più attuale (titolo cambiato, vecchi
+// link con l'id) porta all'annuncio giusto, con `canonicalSlug` diverso da quello chiesto.
+// null per indirizzi sconosciuti e per annunci mai pubblicati o in attesa.
+export async function resolvePublicJobSlugAction(
+  slug: string,
+): Promise<{ id: string; canonicalSlug: string; title: string; closed: boolean } | null> {
+  const entry = findSlugEntry(await getPublicJobSlugMapAction(), slug);
+  if (!entry) return null;
 
-  const legacyId = extractJobIdFromSlug(slug);
-  const byId = slugMap.find(e => e.id === legacyId);
-  if (byId) return { id: byId.id, canonicalSlug: byId.slug };
+  // Lo stato si legge sempre aggiornato, fuori dalla cache degli indirizzi.
+  const job = await dbUnscoped.job.findFirst({
+    where: { id: entry.id },
+    select: { title: true, status: true, isActive: true, postToCareerPage: true },
+  });
+  const visibility = job ? jobVisibility(job) : "hidden";
+  if (!job || visibility === "hidden") return null;
 
-  return null;
+  return { id: entry.id, canonicalSlug: entry.slug, title: job.title, closed: visibility === "closed" };
 }
 
 export async function getPublicJobByIdAction(id: string) {

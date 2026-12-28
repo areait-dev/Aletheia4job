@@ -1,5 +1,5 @@
 import { getPublicJobByIdAction, resolvePublicJobSlugAction } from '@/utils/actions';
-import { notFound, redirect } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { SITE_URL } from '@/utils/site';
 import { MapPin, Briefcase, Clock, Euro, ArrowLeft, Star, MapPinned, ListChecks } from 'lucide-react';
 import Link from 'next/link';
@@ -179,7 +179,7 @@ function splitToBulletLines(text: string | null | undefined): string[] {
 export default async function CareerJobPage({ params }: { params: { slug: string } }) {
   const resolved = await resolvePublicJobSlugAction(params.slug);
   if (!resolved) notFound();
-  if (params.slug !== resolved.canonicalSlug) redirect(`/offerte-di-lavoro/${resolved.canonicalSlug}`);
+  if (params.slug !== resolved.canonicalSlug) permanentRedirect(`/offerte-di-lavoro/${resolved.canonicalSlug}`);
 
   const job = await getPublicJobByIdAction(resolved.id);
   if (!job) notFound();

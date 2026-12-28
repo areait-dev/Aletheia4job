@@ -1,3 +1,5 @@
+import FROZEN_SLUGS from './frozenSlugs.json';
+
 export function slugify(text: string): string {
   return text
     .normalize('NFD')
@@ -18,37 +20,31 @@ export function extractJobIdFromSlug(slug: string): string {
   return match ? match[0] : slug;
 }
 
-export type JobSlugEntry = { id: string; slug: string };
+export type JobSlugEntry = { id: string; slug: string; code?: string };
 
-// jobs deve arrivare gia' ordinato in modo stabile (es. per data di pubblicazione)
-// cosi' che, a parita' di titolo, lo stesso annuncio riceva sempre lo stesso slug.
-// Se due annunci hanno lo stesso titolo, si disambigua con la sede
-// (es. "pizzaiolo-milano"); se anche titolo+sede coincidono, si aggiunge
-// infine un numero progressivo per garantire comunque l'unicita'.
-export function buildJobSlugMap(jobs: { id: string; title: string; location?: string | null }[]): JobSlugEntry[] {
-  const titleCount = new Map<string, number>();
-  for (const job of jobs) {
-    const base = slugify(job.title);
-    titleCount.set(base, (titleCount.get(base) ?? 0) + 1);
-  }
+// Indirizzi già pubblicati, legati all'id: restano tali anche se cambia il titolo.
+// Prima di una pubblicazione si controllano con scripts/check-frozen-slugs.mjs.
+const frozen: Record<string, string> = FROZEN_SLUGS;
 
-  const usedSlugs = new Set<string>();
-  return jobs.map((job) => {
-    const base = slugify(job.title);
-    let slug = base;
-
-    if ((titleCount.get(base) ?? 0) > 1) {
-      const location = job.location ? slugify(job.location) : '';
-      slug = location ? `${base}-${location}` : base;
-    }
-
-    if (usedSlugs.has(slug)) {
-      let n = 2;
-      while (usedSlugs.has(`${slug}-${n}`)) n++;
-      slug = `${slug}-${n}`;
-    }
-
-    usedSlugs.add(slug);
-    return { id: job.id, slug };
+// L'indirizzo di un annuncio dipende solo da lui: mai dagli altri annunci aperti o
+// chiusi. Quelli nuovi hanno il titolo seguito da un codice preso dall'id.
+export function buildJobSlugMap(jobs: { id: string; title: string }[]): JobSlugEntry[] {
+  return jobs.map(({ id, title }) => {
+    if (frozen[id]) return { id, slug: frozen[id] };
+    const code = id.replace(/-/g, '').slice(0, 8).toLowerCase();
+    return { id, slug: `${slugify(title)}-${code}`, code };
   });
+}
+
+// Indirizzo esatto; poi vecchi link con l'id intero; poi il codice, se il titolo è cambiato.
+export function findSlugEntry(map: JobSlugEntry[], slug: string): JobSlugEntry | undefined {
+  const exact = map.find((e) => e.slug === slug);
+  if (exact) return exact;
+
+  const legacyId = extractJobIdFromSlug(slug);
+  const byId = map.find((e) => e.id === legacyId);
+  if (byId) return byId;
+
+  const code = slug.match(/-([0-9a-f]{8,32})$/)?.[1];
+  return code ? map.find((e) => e.code === code) : undefined;
 }

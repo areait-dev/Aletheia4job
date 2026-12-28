@@ -13,7 +13,6 @@ import {
 import { cn } from "@/lib/utils";
 import DeleteJobButton from "@/components/DeleteJobButton";
 import PositionApplicationsList from "@/components/PositionApplicationsList";
-import { slugify } from "@/utils/jobSlug";
 import JobMatchingCandidates from "@/components/JobMatchingCandidates";
 
 export default async function JobDetailPage({ params }: { params: { id: string } }) {
@@ -22,7 +21,7 @@ export default async function JobDetailPage({ params }: { params: { id: string }
 
   const applications = job.applications || [];
   const slugMap = await getPublicJobSlugMapAction();
-  const publicSlug = slugMap.find(e => e.id === job.id)?.slug ?? slugify(job.title);
+  const publicSlug = slugMap.find(e => e.id === job.id)?.slug ?? job.id;
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">

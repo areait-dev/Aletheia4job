@@ -2,6 +2,8 @@ import { defineConfig } from "vitest/config";
 import path from "node:path";
 
 export default defineConfig({
+  // Le pagine .tsx importate dai test usano il JSX automatico, come in Next.js.
+  esbuild: { jsx: "automatic" },
   test: {
     environment: "node",
     // Solo l'audit statico: il test di integrazione (tests/integration/) scrive
