@@ -174,8 +174,7 @@ function PositionForm({ jobId, multipostingEnabled = false }: { jobId?: string; 
         postToLinkedIn: jobData.postToLinkedIn || false,
         postToIndeed: jobData.postToIndeed || false,
         postToJooble: jobData.postToJooble || false,
-        // Gli annunci a testo libero si aprono su "Più sedi" con le città da indicare.
-        locationInputType: jobData.locationInputType === 'select' || jobData.locationInputType === 'free_text' ? 'select' : 'single',
+        locationInputType: jobData.locationInputType === 'select' ? 'select' : 'single',
         locationOptions: jobData.locationOptions || [],
       });
       setCitiesList(jobData.locationOptions?.length ? jobData.locationOptions : ['', '']);

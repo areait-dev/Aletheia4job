@@ -37,8 +37,7 @@ export default function JobApplicationForm({ jobId, jobTitle, locationInputType,
   const [submitError, setSubmitError] = useState<string | null>(null);
   const { toast } = useToast();
 
-  const requiresAppliedLocation =
-    locationInputType === "free_text" || (locationInputType === "select" && !!locationOptions?.length);
+  const requiresAppliedLocation = locationInputType === "select" && !!locationOptions?.length;
   const schema = useMemo(() => buildJobApplicationSchema(requiresAppliedLocation), [requiresAppliedLocation]);
 
   const [privacyOpen, setPrivacyOpen] = useState(false);
@@ -287,26 +286,6 @@ export default function JobApplicationForm({ jobId, jobTitle, locationInputType,
                       ))}
                     </SelectContent>
                   </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-          </div>
-        )}
-
-        {locationInputType === "free_text" && (
-          <div className="p-4 rounded-2xl border-2 border-primary/30 bg-primary/5">
-            <FormField
-              control={form.control}
-              name="appliedLocation"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="text-primary-strong font-bold flex items-center gap-1.5">
-                    <MapPinned className="w-4 h-4" /> Per quale sede ti candidi?<RequiredMark />
-                  </FormLabel>
-                  <FormControl>
-                    <Input placeholder="Indica per quale sede tra quelle elencate nell'annuncio ti candidi" aria-required="true" {...field} />
-                  </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
