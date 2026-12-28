@@ -160,7 +160,7 @@ export default function TeacherLongListForm() {
               <FormItem>
                 <FormLabel>Nome e cognome *</FormLabel>
                 <FormControl>
-                  <Input autoComplete="name" placeholder="Mario Rossi" {...field} />
+                  <Input autoComplete="name" placeholder="Mario Rossi" aria-required="true" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -174,7 +174,7 @@ export default function TeacherLongListForm() {
                 <FormItem>
                   <FormLabel>Email *</FormLabel>
                   <FormControl>
-                    <Input type="email" autoComplete="email" placeholder="mario.rossi@esempio.it" {...field} />
+                    <Input type="email" autoComplete="email" placeholder="mario.rossi@esempio.it" aria-required="true" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -187,7 +187,7 @@ export default function TeacherLongListForm() {
                 <FormItem>
                   <FormLabel>Telefono *</FormLabel>
                   <FormControl>
-                    <Input type="tel" autoComplete="tel" placeholder="+39 333 1234567" {...field} />
+                    <Input type="tel" autoComplete="tel" placeholder="+39 333 1234567" aria-required="true" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -201,7 +201,7 @@ export default function TeacherLongListForm() {
               <FormItem>
                 <FormLabel>Città *</FormLabel>
                 <FormControl>
-                  <Input autoComplete="address-level2" placeholder="Vittoria" {...field} />
+                  <Input autoComplete="address-level2" placeholder="Vittoria" aria-required="true" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -216,7 +216,7 @@ export default function TeacherLongListForm() {
           render={({ field }) => (
             <FormItem>
               <FormLabel>Profilo professionale *</FormLabel>
-              <div className="grid sm:grid-cols-2 gap-2.5" role="radiogroup">
+              <div className="grid sm:grid-cols-2 gap-2.5" role="radiogroup" aria-required="true">
                 {TEACHER_PROFILES.map((p) => (
                   <label key={p} className={optionClass(field.value === p)}>
                     <input
@@ -270,8 +270,9 @@ export default function TeacherLongListForm() {
             name="areasOther"
             render={({ field }) => (
               <FormItem className="-mt-4">
+                <FormLabel>Altra area di competenza *</FormLabel>
                 <FormControl>
-                  <Input placeholder="Specifica l'area di competenza" {...field} />
+                  <Input placeholder="Specifica l'area di competenza" aria-required="true" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -312,8 +313,9 @@ export default function TeacherLongListForm() {
             name="deliveryOtherLocation"
             render={({ field }) => (
               <FormItem className="-mt-4">
+                <FormLabel>Altra sede *</FormLabel>
                 <FormControl>
-                  <Input placeholder="Specifica la sede (es. Catania, Siracusa…)" {...field} />
+                  <Input placeholder="Specifica la sede (es. Catania, Siracusa…)" aria-required="true" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -333,7 +335,7 @@ export default function TeacherLongListForm() {
                 materie su cui hai maturato esperienza formativa.
               </p>
               <FormControl>
-                <Textarea rows={6} maxLength={3000} {...field} />
+                <Textarea rows={6} maxLength={3000} aria-required="true" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -351,6 +353,7 @@ export default function TeacherLongListForm() {
                 <FormControl>
                   <input
                     type="file"
+                    aria-required="true"
                     accept=".pdf,.doc,.docx"
                     onChange={handleFileUpload}
                     className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
@@ -397,6 +400,7 @@ export default function TeacherLongListForm() {
                 <FormControl>
                   <input
                     type="checkbox"
+                    aria-required="true"
                     checked={field.value === true}
                     onChange={(e) => (e.target.checked ? setPrivacyOpen(true) : field.onChange(undefined))}
                     className="mt-0.5 w-4 h-4 shrink-0 rounded accent-primary"

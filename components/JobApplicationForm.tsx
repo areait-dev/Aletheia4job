@@ -14,6 +14,7 @@ import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, For
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import PrivacyConsentDialog from "@/components/PrivacyConsentDialog";
+import RequiredMark from "@/components/RequiredMark";
 import {
   Select,
   SelectContent,
@@ -182,7 +183,7 @@ export default function JobApplicationForm({ jobId, jobTitle, locationInputType,
       <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="glass rounded-3xl p-6 sm:p-8 space-y-6">
         <div className="space-y-2">
           <h3 className="text-xl font-bold">Candidati per: <span className="text-primary-strong">{jobTitle}</span></h3>
-          <p className="text-sm text-muted-foreground">Completa i campi sottostanti per inviare il tuo profilo.</p>
+          <p className="text-sm text-muted-foreground">Completa i campi sottostanti per inviare il tuo profilo. I campi contrassegnati con * sono obbligatori.</p>
         </div>
 
         {submitError && (
@@ -197,9 +198,9 @@ export default function JobApplicationForm({ jobId, jobTitle, locationInputType,
             name="firstName"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Nome</FormLabel>
+                <FormLabel>Nome<RequiredMark /></FormLabel>
                 <FormControl>
-                  <Input placeholder="Mario" {...field} />
+                  <Input placeholder="Mario" aria-required="true" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -210,9 +211,9 @@ export default function JobApplicationForm({ jobId, jobTitle, locationInputType,
             name="lastName"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Cognome</FormLabel>
+                <FormLabel>Cognome<RequiredMark /></FormLabel>
                 <FormControl>
-                  <Input placeholder="Rossi" {...field} />
+                  <Input placeholder="Rossi" aria-required="true" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -225,9 +226,9 @@ export default function JobApplicationForm({ jobId, jobTitle, locationInputType,
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email</FormLabel>
+              <FormLabel>Email<RequiredMark /></FormLabel>
               <FormControl>
-                <Input type="email" placeholder="mario.rossi@esempio.it" {...field} />
+                <Input type="email" placeholder="mario.rossi@esempio.it" aria-required="true" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -253,9 +254,9 @@ export default function JobApplicationForm({ jobId, jobTitle, locationInputType,
             name="city"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Città</FormLabel>
+                <FormLabel>Città<RequiredMark /></FormLabel>
                 <FormControl>
-                  <Input placeholder="Milano" {...field} />
+                  <Input placeholder="Milano" aria-required="true" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -271,11 +272,11 @@ export default function JobApplicationForm({ jobId, jobTitle, locationInputType,
               render={({ field }) => (
                 <FormItem>
                   <FormLabel className="text-primary-strong font-bold flex items-center gap-1.5">
-                    <MapPinned className="w-4 h-4" /> Per quale sede ti candidi?
+                    <MapPinned className="w-4 h-4" /> Per quale sede ti candidi?<RequiredMark />
                   </FormLabel>
                   <Select onValueChange={field.onChange} value={field.value || undefined}>
                     <FormControl>
-                      <SelectTrigger>
+                      <SelectTrigger aria-required="true">
                         <SelectValue placeholder="Seleziona una sede…" />
                       </SelectTrigger>
                     </FormControl>
@@ -300,10 +301,10 @@ export default function JobApplicationForm({ jobId, jobTitle, locationInputType,
               render={({ field }) => (
                 <FormItem>
                   <FormLabel className="text-primary-strong font-bold flex items-center gap-1.5">
-                    <MapPinned className="w-4 h-4" /> Per quale sede ti candidi?
+                    <MapPinned className="w-4 h-4" /> Per quale sede ti candidi?<RequiredMark />
                   </FormLabel>
                   <FormControl>
-                    <Input placeholder="Indica per quale sede tra quelle elencate nell'annuncio ti candidi" {...field} />
+                    <Input placeholder="Indica per quale sede tra quelle elencate nell'annuncio ti candidi" aria-required="true" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -317,11 +318,12 @@ export default function JobApplicationForm({ jobId, jobTitle, locationInputType,
           name="cvUrl"
           render={() => (
             <FormItem>
-              <FormLabel>Carica CV (PDF, DOC, DOCX)</FormLabel>
+              <FormLabel>Carica CV (PDF, DOC, DOCX)<RequiredMark /></FormLabel>
               <div className="relative rounded-2xl focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 ring-offset-background">
                 <FormControl>
                   <input
                     type="file"
+                    aria-required="true"
                     accept=".pdf,.doc,.docx"
                     onChange={handleFileUpload}
                     className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
@@ -369,6 +371,7 @@ export default function JobApplicationForm({ jobId, jobTitle, locationInputType,
                 <FormControl>
                   <input
                     type="checkbox"
+                    aria-required="true"
                     checked={field.value === true}
                     onChange={e => field.onChange(e.target.checked)}
                     className="mt-0.5 w-5 h-5 accent-primary shrink-0 cursor-pointer"
@@ -392,6 +395,7 @@ export default function JobApplicationForm({ jobId, jobTitle, locationInputType,
                 <FormControl>
                   <input
                     type="checkbox"
+                    aria-required="true"
                     checked={field.value === true}
                     onChange={e => field.onChange(e.target.checked)}
                     className="mt-0.5 w-5 h-5 accent-primary shrink-0 cursor-pointer"
@@ -415,6 +419,7 @@ export default function JobApplicationForm({ jobId, jobTitle, locationInputType,
                 <FormControl>
                   <input
                     type="checkbox"
+                    aria-required="true"
                     checked={field.value === true}
                     onChange={e => (e.target.checked ? setPrivacyOpen(true) : field.onChange(false))}
                     className="mt-0.5 w-5 h-5 accent-primary shrink-0 cursor-pointer"
