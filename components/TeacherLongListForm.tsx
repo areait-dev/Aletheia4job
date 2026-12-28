@@ -347,42 +347,41 @@ export default function TeacherLongListForm() {
           render={() => (
             <FormItem>
               <FormLabel>Curriculum vitae * <span className="font-normal text-muted-foreground">(PDF o DOC, max {MAX_UPLOAD_LABEL})</span></FormLabel>
-              <FormControl>
-                <div className="relative">
+              <div className="relative rounded-md focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 ring-offset-background">
+                <FormControl>
                   <input
                     type="file"
                     accept=".pdf,.doc,.docx"
                     onChange={handleFileUpload}
-                    aria-label="Carica il curriculum vitae"
                     className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
                     disabled={uploading}
                   />
-                  <div
-                    className={cn(
-                      'border border-dashed rounded-md p-6 text-center transition-colors',
-                      cvUrl ? 'border-primary bg-primary/5' : 'border-foreground/30 hover:border-primary',
-                    )}
-                  >
-                    {uploading ? (
-                      <div className="flex flex-col items-center gap-2">
-                        <Loader2 className="w-6 h-6 animate-spin text-primary" />
-                        <span className="text-sm text-muted-foreground">Caricamento in corso...</span>
-                      </div>
-                    ) : cvUrl ? (
-                      <div className="flex flex-col items-center gap-1">
-                        <CheckCircle2 className="w-6 h-6 text-primary" />
-                        <span className="text-sm font-medium text-primary-strong break-all">{fileName ?? 'CV caricato'}</span>
-                        <span className="text-xs text-muted-foreground">Clicca per cambiare file</span>
-                      </div>
-                    ) : (
-                      <div className="flex flex-col items-center gap-2">
-                        <Upload className="w-6 h-6 text-muted-foreground" />
-                        <span className="text-sm text-muted-foreground">Trascina qui il file o clicca per sfogliare</span>
-                      </div>
-                    )}
-                  </div>
+                </FormControl>
+                <div
+                  className={cn(
+                    'border border-dashed rounded-md p-6 text-center transition-colors',
+                    cvUrl ? 'border-primary bg-primary/5' : 'border-foreground/30 hover:border-primary',
+                  )}
+                >
+                  {uploading ? (
+                    <div className="flex flex-col items-center gap-2">
+                      <Loader2 className="w-6 h-6 animate-spin text-primary" />
+                      <span className="text-sm text-muted-foreground">Caricamento in corso...</span>
+                    </div>
+                  ) : cvUrl ? (
+                    <div className="flex flex-col items-center gap-1">
+                      <CheckCircle2 className="w-6 h-6 text-primary" />
+                      <span className="text-sm font-medium text-primary-strong break-all">{fileName ?? 'CV caricato'}</span>
+                      <span className="text-xs text-muted-foreground">Clicca per cambiare file</span>
+                    </div>
+                  ) : (
+                    <div className="flex flex-col items-center gap-2">
+                      <Upload className="w-6 h-6 text-muted-foreground" />
+                      <span className="text-sm text-muted-foreground">Trascina qui il file o clicca per sfogliare</span>
+                    </div>
+                  )}
                 </div>
-              </FormControl>
+              </div>
               <FormMessage />
             </FormItem>
           )}
