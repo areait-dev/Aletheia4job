@@ -376,7 +376,7 @@ export default function JobApplicationForm({ jobId, jobTitle, locationInputType,
                 </FormControl>
                 <div className="space-y-1">
                   <FormLabel className="font-normal leading-relaxed text-sm text-muted-foreground">
-                    <span className="text-red-500">*</span> Di essere consapevole che l&apos;Agenzia non si assume alcuna responsabilità circa la selezione, l&apos;andamento del rapporto di lavoro instauratosi tra impresa e candidato e di qualsiasi rapporto contrattuale ne scaturisca.
+                    <span className="text-red-700 dark:text-red-500">*</span> Di essere consapevole che l&apos;Agenzia non si assume alcuna responsabilità circa la selezione, l&apos;andamento del rapporto di lavoro instauratosi tra impresa e candidato e di qualsiasi rapporto contrattuale ne scaturisca.
                   </FormLabel>
                   <FormMessage />
                 </div>
@@ -399,7 +399,7 @@ export default function JobApplicationForm({ jobId, jobTitle, locationInputType,
                 </FormControl>
                 <div className="space-y-1">
                   <FormLabel className="font-normal leading-relaxed text-sm text-muted-foreground">
-                    <span className="text-red-500">*</span> Di osservare rigorosamente le indicazioni fornite a proposito di fatti, informazioni, documenti o altro di cui avrà comunicazione o prenderà conoscenza nello svolgimento delle funzionalità dell&apos;Agenzia e che tali informazioni non potranno in nessun modo essere cedute a terzi o utilizzate direttamente nel rispetto della vigente normativa in materia.
+                    <span className="text-red-700 dark:text-red-500">*</span> Di osservare rigorosamente le indicazioni fornite a proposito di fatti, informazioni, documenti o altro di cui avrà comunicazione o prenderà conoscenza nello svolgimento delle funzionalità dell&apos;Agenzia e che tali informazioni non potranno in nessun modo essere cedute a terzi o utilizzate direttamente nel rispetto della vigente normativa in materia.
                   </FormLabel>
                   <FormMessage />
                 </div>
@@ -422,7 +422,7 @@ export default function JobApplicationForm({ jobId, jobTitle, locationInputType,
                 </FormControl>
                 <div className="space-y-1">
                   <FormLabel className="font-normal leading-relaxed text-sm text-muted-foreground">
-                    <span className="text-red-500">*</span> Autorizzazione trattamento dei dati personali ai sensi del D.L.gs. 196/2003 e del regolamento G.D.P.R. N 679/2016. Informativa sulla privacy Alètheia srl
+                    <span className="text-red-700 dark:text-red-500">*</span> Autorizzazione trattamento dei dati personali ai sensi del D.L.gs. 196/2003 e del regolamento G.D.P.R. N 679/2016. Informativa sulla privacy Alètheia srl
                   </FormLabel>
                   <FormMessage />
                 </div>
