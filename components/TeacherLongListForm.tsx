@@ -215,8 +215,8 @@ export default function TeacherLongListForm() {
           name="profile"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Profilo professionale *</FormLabel>
-              <div className="grid sm:grid-cols-2 gap-2.5" role="radiogroup" aria-required="true">
+              <FormLabel id="docente-profilo" htmlFor={undefined}>Profilo professionale *</FormLabel>
+              <div className="grid sm:grid-cols-2 gap-2.5" role="radiogroup" aria-required="true" aria-labelledby="docente-profilo">
                 {TEACHER_PROFILES.map((p) => (
                   <label key={p} className={optionClass(field.value === p)}>
                     <input
@@ -242,9 +242,9 @@ export default function TeacherLongListForm() {
           name="areas"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Aree di competenza *</FormLabel>
+              <FormLabel id="docente-aree" htmlFor={undefined}>Aree di competenza *</FormLabel>
               <p className="text-xs text-muted-foreground">Seleziona una o più aree.</p>
-              <div className="grid sm:grid-cols-2 gap-2.5">
+              <div className="grid sm:grid-cols-2 gap-2.5" role="group" aria-labelledby="docente-aree">
                 {TEACHER_AREAS.map((a) => {
                   const checked = areas.includes(a);
                   return (
@@ -286,8 +286,8 @@ export default function TeacherLongListForm() {
           name="deliveryModes"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Modalità di erogazione disponibile *</FormLabel>
-              <div className="grid sm:grid-cols-2 gap-2.5">
+              <FormLabel id="docente-modalita" htmlFor={undefined}>Modalità di erogazione disponibile *</FormLabel>
+              <div className="grid sm:grid-cols-2 gap-2.5" role="group" aria-labelledby="docente-modalita">
                 {TEACHER_DELIVERY_MODES.map((m) => {
                   const checked = deliveryModes.includes(m);
                   return (
