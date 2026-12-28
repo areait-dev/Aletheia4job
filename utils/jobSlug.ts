@@ -26,12 +26,21 @@ export type JobSlugEntry = { id: string; slug: string; code?: string };
 // Prima di una pubblicazione si controllano con scripts/check-frozen-slugs.mjs.
 const frozen: Record<string, string> = FROZEN_SLUGS;
 
-// L'indirizzo di un annuncio dipende solo da lui: mai dagli altri annunci aperti o
-// chiusi. Quelli nuovi hanno il titolo seguito da un codice preso dall'id.
+const compactId = (id: string) => id.replace(/-/g, '').toLowerCase();
+
+// L'indirizzo di un annuncio non dipende da quali annunci sono aperti o chiusi.
+// Quelli nuovi hanno il titolo seguito da un codice preso dall'id: 8 caratteri, di
+// più solo se un annuncio precedente ha lo stesso inizio. Per questo `jobs` deve
+// arrivare dal più vecchio al più recente: chi c'era già non cambia mai codice.
 export function buildJobSlugMap(jobs: { id: string; title: string }[]): JobSlugEntry[] {
+  const earlier: string[] = [];
   return jobs.map(({ id, title }) => {
+    const compact = compactId(id);
+    let length = 8;
+    while (length < compact.length && earlier.some((other) => other.startsWith(compact.slice(0, length)))) length++;
+    earlier.push(compact);
     if (frozen[id]) return { id, slug: frozen[id] };
-    const code = id.replace(/-/g, '').slice(0, 8).toLowerCase();
+    const code = compact.slice(0, length);
     return { id, slug: `${slugify(title)}-${code}`, code };
   });
 }

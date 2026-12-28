@@ -53,6 +53,23 @@ describe("indirizzi degli annunci", () => {
     expect(slugOf(nuovo.id)).toMatch(/-3f9a2c1b$/);
   });
 
+  it("stesso codice breve: il secondo si allunga e il primo non cambia", async () => {
+    const gemello = { id: "3f9a2c1b-7777-4000-8000-000000000002", title: "Magazziniere" };
+    jobs.push(nuovo, gemello);
+    expect(slugOf(nuovo.id)).toBe("magazziniere-3f9a2c1b");
+    expect(slugOf(gemello.id)).toBe("magazziniere-3f9a2c1b7");
+    expect(await resolvePublicJobSlugAction("magazziniere-3f9a2c1b")).toMatchObject({ id: nuovo.id });
+    expect(await resolvePublicJobSlugAction("magazziniere-3f9a2c1b7")).toMatchObject({ id: gemello.id });
+  });
+
+  it.each(["magazziniere-deadbeef", "magazziniere-3f9a2c1b0", "magazziniere", "annuncio-inesistente"])(
+    "indirizzo sconosciuto %s: nessun annuncio",
+    async (slug) => {
+      jobs.push(nuovo);
+      expect(await resolvePublicJobSlugAction(slug)).toBeNull();
+    },
+  );
+
   it.each([
     ["Chiuso", true],
     ["In corso", true],
