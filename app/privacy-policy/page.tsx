@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import PrivacyPolicyContent from '@/components/PrivacyPolicyContent';
+import SkipLink from '@/components/SkipLink';
 
 export const metadata = {
   title: 'Privacy Policy - Candidati e Lavoratori | Alètheia S.r.l.',
@@ -10,7 +11,9 @@ export const metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="min-h-screen bg-background">
+    <>
+    <SkipLink />
+    <main id="contenuto" tabIndex={-1} className="min-h-screen bg-background focus:outline-none">
       <div className="relative overflow-hidden bg-gradient-to-br from-primary/15 via-muted/40 to-background border-b border-border/50">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-0 left-1/4 w-96 h-96 rounded-full bg-primary/10 blur-3xl" />
@@ -35,6 +38,7 @@ export default function PrivacyPolicyPage() {
           <PrivacyPolicyContent />
         </article>
       </div>
-    </div>
+    </main>
+    </>
   );
 }

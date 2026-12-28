@@ -31,7 +31,7 @@ export default function CandidaturaIncorporata({
   // Il tema vive solo in questo stato: non passa da next-themes e non viene salvato.
   const [tema, setTema] = useState<Tema>(temaIniziale);
   const [dentroIframe, setDentroIframe] = useState<boolean | null>(null);
-  const [contenitore, setContenitore] = useState<HTMLDivElement | null>(null);
+  const [contenitore, setContenitore] = useState<HTMLElement | null>(null);
 
   // Riserva per i browser che non inviano Sec-Fetch-Dest.
   useEffect(() => {
@@ -82,8 +82,8 @@ export default function CandidaturaIncorporata({
   if (!dentroIframe) return null;
 
   return (
-    <div ref={setContenitore} data-incorpora={tema} className={fontClassName}>
+    <main ref={setContenitore} data-incorpora={tema} className={fontClassName}>
       <SpontaneousApplicationForm incorporata origine={incorpora.origineCandidatura} />
-    </div>
+    </main>
   );
 }

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { acceptMemberInviteAction } from "@/utils/actions";
 import { createClient } from "@/utils/supabase/server";
+import SkipLink from '@/components/SkipLink';
 
 export const dynamic = "force-dynamic";
 export const metadata = { robots: { index: false, follow: false } };
@@ -38,7 +39,9 @@ async function InviteAcceptPage({
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center px-6">
+    <>
+    <SkipLink />
+    <main id="contenuto" tabIndex={-1} className="min-h-screen flex items-center justify-center px-6 focus:outline-none">
       <section className="w-full max-w-xl rounded-xl border p-6 space-y-4 glass">
         <h1 className="text-2xl font-bold">Accetta invito organizzazione</h1>
         {searchParams?.error ? (
@@ -69,6 +72,7 @@ async function InviteAcceptPage({
         )}
       </section>
     </main>
+    </>
   );
 }
 
