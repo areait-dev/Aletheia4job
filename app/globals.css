@@ -61,6 +61,11 @@
   * {
     @apply border-border;
   }
+  /* Tema chiaro: i campi senza un colore proprio userebbero il grigio di Tailwind (2,4:1). */
+  :where(html:not(.dark)) input::placeholder,
+  :where(html:not(.dark)) textarea::placeholder {
+    color: hsl(var(--muted-foreground) / 0.8);
+  }
   body {
     @apply bg-background text-foreground antialiased selection:bg-primary/20;
     background-color: hsl(220 20% 97%);
