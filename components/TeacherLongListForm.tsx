@@ -154,7 +154,7 @@ export default function TeacherLongListForm() {
         className="space-y-10"
       >
         {submitError && (
-          <div className="rounded-md border border-red-500/30 bg-red-500/5 px-4 py-3 text-sm text-red-600">
+          <div className="rounded-md border border-red-500/30 bg-red-500/5 px-4 py-3 text-sm text-destructive">
             {submitError}
           </div>
         )}

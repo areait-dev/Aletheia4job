@@ -54,7 +54,7 @@ export function LoginForm() {
         </div>
 
         {error && (
-          <div className="mb-6 p-4 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-600 text-sm font-semibold">
+          <div className="mb-6 p-4 rounded-2xl bg-red-500/10 border border-red-500/20 text-destructive text-sm font-semibold">
             {error}
           </div>
         )}
