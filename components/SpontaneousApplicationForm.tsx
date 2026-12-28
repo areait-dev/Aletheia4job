@@ -10,7 +10,7 @@ import { uploadCV } from '@/utils/supabase';
 import { MAX_UPLOAD_LABEL, fileTooLargeMessage, isFileTooLarge } from '@/utils/uploadLimits';
 import { spontaneousApplicationSchema, SpontaneousApplicationType } from '@/utils/types';
 
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import PrivacyConsentDialog from '@/components/PrivacyConsentDialog';
@@ -276,8 +276,8 @@ export default function SpontaneousApplicationForm({ incorporata = false, origin
           render={() => (
             <FormItem>
               <FormLabel>Carica CV (PDF, DOCX)</FormLabel>
-              <FormControl>
-                <div className="relative">
+              <div className="relative">
+                <FormControl>
                   <input
                     type="file"
                     accept=".pdf,.doc,.docx"
@@ -285,30 +285,33 @@ export default function SpontaneousApplicationForm({ incorporata = false, origin
                     className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
                     disabled={uploading}
                   />
-                  <div className={`${incorporata ? 'zona-cv ' : ''}border-2 border-dashed rounded-2xl p-6 text-center transition-colors ${
-                    cvUrl ? 'border-green-500/30 bg-green-500/5' : 'border-border hover:border-primary/30'
-                  }`}>
-                    {uploading ? (
-                      <div className="flex flex-col items-center gap-2">
-                        <Loader2 className="w-6 h-6 animate-spin text-primary" />
-                        <span className="text-sm text-muted-foreground">Caricamento in corso...</span>
-                      </div>
-                    ) : cvUrl ? (
-                      <div className="flex flex-col items-center gap-1">
-                        <CheckCircle2 className="w-6 h-6 text-green-500" />
-                        <span className="text-sm font-medium text-green-600">CV caricato correttamente</span>
-                        <span className="text-xs text-muted-foreground">Clicca per cambiare file</span>
-                      </div>
-                    ) : (
-                      <div className="flex flex-col items-center gap-2">
-                        <Upload className="w-6 h-6 text-muted-foreground" />
-                        <span className="text-sm text-muted-foreground">Trascina qui il file o clicca per sfogliare</span>
-                        <span className="text-xs text-muted-foreground/60">Massimo {MAX_UPLOAD_LABEL}</span>
-                      </div>
-                    )}
-                  </div>
+                </FormControl>
+                <div className={`${incorporata ? 'zona-cv ' : ''}border-2 border-dashed rounded-2xl p-6 text-center transition-colors ${
+                  cvUrl ? 'border-green-500/30 bg-green-500/5' : 'border-border hover:border-primary/30'
+                }`}>
+                  {uploading ? (
+                    <div className="flex flex-col items-center gap-2">
+                      <Loader2 className="w-6 h-6 animate-spin text-primary" />
+                      <span className="text-sm text-muted-foreground">Caricamento in corso...</span>
+                    </div>
+                  ) : cvUrl ? (
+                    <div className="flex flex-col items-center gap-1">
+                      <CheckCircle2 className="w-6 h-6 text-green-500" />
+                      <span className="text-sm font-medium text-green-600">CV caricato correttamente</span>
+                      <span className="text-xs text-muted-foreground">Clicca per cambiare file</span>
+                    </div>
+                  ) : (
+                    <div className="flex flex-col items-center gap-2">
+                      <Upload className="w-6 h-6 text-muted-foreground" />
+                      <span className="text-sm text-muted-foreground">Trascina qui il file o clicca per sfogliare</span>
+                      <span className="text-xs text-muted-foreground/60">Massimo {MAX_UPLOAD_LABEL}</span>
+                    </div>
+                  )}
                 </div>
-              </FormControl>
+              </div>
+              <FormDescription className="sr-only">
+                Formati accettati: PDF, DOC, DOCX. Dimensione massima: {MAX_UPLOAD_LABEL}.
+              </FormDescription>
               <FormMessage />
               {incorporata && uploadError && (
                 <p role="alert" className="rounded-xl px-4 py-3 text-sm">{uploadError}</p>
