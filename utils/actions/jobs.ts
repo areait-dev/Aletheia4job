@@ -7,7 +7,8 @@ import {
   CreateAndEditJobType,
   JobStatus,
   JobMode,
-  createAndEditJobSchema
+  createAndEditJobSchema,
+  updateJobSchema
 } from "../types";
 import { AuditAction, Prisma } from "@prisma/client";
 import { canWrite, createAuditLogEntry } from "../authz";
@@ -64,6 +65,7 @@ export async function createJobAction(values: CreateAndEditJobType): Promise<Job
       const created = await tx.job.create({
         data: {
           ...(parsed.data as CreateAndEditJobType),
+          ...(parsed.data.locationInputType === "single" ? { locationOptions: [] } : {}),
           userId,
           organizationId,
         },
@@ -118,7 +120,7 @@ export async function getSingleJobAction(id: string) {
 export async function updateJobAction(jobId: string, values: Partial<CreateAndEditJobType>): Promise<JobType | null> {
   const { userId, organizationId, role } = await authenticateAndRedirect();
   if (!canWrite(role)) return null;
-  const parsed = createAndEditJobSchema.partial().safeParse(values);
+  const parsed = updateJobSchema.safeParse(values);
   if (!parsed.success) {
     logger.warn("Modifica job rifiutata: dati non validi", { jobId, fields: parsed.error.issues.map((i) => i.path.join(".")) });
     return null;
@@ -127,7 +129,10 @@ export async function updateJobAction(jobId: string, values: Partial<CreateAndEd
     const updatedJob = await prisma.$transaction(async (tx) => {
       const result = await tx.job.updateMany({
         where: { id: jobId, organizationId },
-        data: parsed.data,
+        data: {
+          ...parsed.data,
+          ...(parsed.data.locationInputType === "single" ? { locationOptions: [] } : {}),
+        },
       });
       if (result.count === 0) return null;
       await createAuditLogEntry({ userId, organizationId, action: AuditAction.UPDATE, entity: "job", entityId: jobId }, tx);
@@ -284,12 +289,21 @@ export async function applyToJobAction(values: {
     const job = typeof values.jobId === "string"
       ? await dbUnscoped.job.findFirst({
           where: { id: values.jobId, ...PUBLIC_JOB_WHERE },
-          select: { organizationId: true, sector: true, title: true, userId: true, category: true }
+          select: { organizationId: true, sector: true, title: true, userId: true, category: true, locationInputType: true, locationOptions: true }
         })
       : null;
 
     if (!job) {
       return { ok: false, error: "Posizione non trovata o non più aperta" };
+    }
+
+    // La sede si controlla anche qui: per gli annunci con elenco vale solo una delle
+    // città previste, per quelli a sede unica non si salva nulla.
+    const sede = typeof values.appliedLocation === "string" ? values.appliedLocation.trim() : "";
+    const sedi = job.locationInputType === "select" ? job.locationOptions ?? [] : [];
+    const sedeRichiesta = sedi.length > 0 || job.locationInputType === "free_text";
+    if (sedeRichiesta && (!sede || (sedi.length > 0 && !sedi.includes(sede)))) {
+      return { ok: false, error: "Scegli la sede per cui ti candidi." };
     }
 
     const { organizationId, userId: jobCreatorId } = job;
@@ -364,7 +378,7 @@ export async function applyToJobAction(values: {
           organizationId,
           status: "Nuovo",
           parsingStatus: cvValue ? "PENDING" : undefined,
-          appliedLocation: values.appliedLocation || undefined,
+          appliedLocation: sedeRichiesta ? sede : undefined,
         }
       });
 

@@ -92,6 +92,9 @@ function PositionForm({ jobId, multipostingEnabled = false }: { jobId?: string; 
   // Salvate nel campo `requirements` unite da '\n', compatibile col rendering esistente in pagina.
   const [requirementsList, setRequirementsList] = useState<string[]>(['']);
 
+  // Città proposte al candidato quando l'annuncio ha più sedi.
+  const [citiesList, setCitiesList] = useState<string[]>(['', '']);
+
   const { data: jobData, isPending: isLoadingJob } = useQuery({
     queryKey: ['job', jobId],
     queryFn: () => getSingleJobAction(jobId!),
@@ -130,6 +133,8 @@ function PositionForm({ jobId, multipostingEnabled = false }: { jobId?: string; 
       mode: JobMode.FullTime,
       sector: 'Information Technology',
       postToCareerPage: true,
+      locationInputType: 'single',
+      locationOptions: [],
     },
   });
 
@@ -168,7 +173,11 @@ function PositionForm({ jobId, multipostingEnabled = false }: { jobId?: string; 
         postToLinkedIn: jobData.postToLinkedIn || false,
         postToIndeed: jobData.postToIndeed || false,
         postToJooble: jobData.postToJooble || false,
+        // Gli annunci a testo libero si aprono su "Più sedi" con le città da indicare.
+        locationInputType: jobData.locationInputType === 'select' || jobData.locationInputType === 'free_text' ? 'select' : 'single',
+        locationOptions: jobData.locationOptions || [],
       });
+      setCitiesList(jobData.locationOptions?.length ? jobData.locationOptions : ['', '']);
 
       const existingRequirements = (jobData.requirements || '')
         .split(/\r?\n/)
@@ -184,6 +193,15 @@ function PositionForm({ jobId, multipostingEnabled = false }: { jobId?: string; 
       shouldValidate: form.formState.isSubmitted,
     });
   }, [requirementsList, form]);
+
+  useEffect(() => {
+    form.setValue('locationOptions', citiesList.map(c => c.trim()).filter(Boolean), {
+      shouldValidate: form.formState.isSubmitted,
+    });
+  }, [citiesList, form]);
+
+  const multiSede = form.watch('locationInputType') === 'select';
+  const citiesError = form.formState.errors.locationOptions?.message as string | undefined;
 
   const queryClient = useQueryClient();
   const { toast } = useToast();
@@ -450,6 +468,54 @@ function PositionForm({ jobId, multipostingEnabled = false }: { jobId?: string; 
             )}
           </div>
           <CustomFormField name='location' control={form.control} labelText='località' />
+          <fieldset
+            className="space-y-3 md:col-span-2 lg:col-span-3"
+            aria-describedby={citiesError ? 'sedi-errore' : undefined}
+          >
+            <legend className="text-sm font-medium mb-2">Sedi di lavoro</legend>
+            <div className="flex flex-wrap gap-6">
+              {[['single', 'Una sede'], ['select', 'Più sedi']].map(([value, label]) => (
+                <label key={value} className="flex items-center gap-2 text-sm">
+                  <input type="radio" value={value} className="w-4 h-4 accent-primary" {...form.register('locationInputType')} />
+                  {label}
+                </label>
+              ))}
+            </div>
+            {multiSede && (
+              <div className="space-y-2">
+                <p className="text-xs text-muted-foreground">
+                  Il candidato sceglie una di queste città dalla tendina. Indicane almeno due.
+                </p>
+                {citiesList.map((value, index) => (
+                  <div key={index} className="flex items-center gap-2">
+                    <input
+                      type="text"
+                      value={value}
+                      placeholder={`Città ${index + 1}`}
+                      aria-label={`Città ${index + 1}`}
+                      aria-invalid={citiesError ? true : undefined}
+                      onChange={(e) => setCitiesList(citiesList.map((c, i) => (i === index ? e.target.value : c)))}
+                      className="flex h-9 w-full max-w-md rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setCitiesList(citiesList.filter((_, i) => i !== index))}
+                      className="shrink-0 rounded-md p-1.5 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
+                      aria-label={`Rimuovi città ${index + 1}`}
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+                ))}
+                <Button type="button" variant="outline" size="sm" onClick={() => setCitiesList([...citiesList, ''])}>
+                  <Plus className="mr-1.5 h-3.5 w-3.5" /> Aggiungi città
+                </Button>
+              </div>
+            )}
+            {multiSede && citiesError && (
+              <p id="sedi-errore" role="alert" className="text-sm font-medium text-destructive">{citiesError}</p>
+            )}
+          </fieldset>
           <CustomFormTextarea
             name='description'
             control={form.control}
