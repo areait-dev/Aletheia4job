@@ -52,7 +52,7 @@ export default async function JobDetailPage({ params }: { params: { id: string }
           </Link>
           <Link
             href={`/posizioni/${job.id}/modifica`}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-all shadow-lg shadow-primary/20"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary-hover transition-all shadow-lg shadow-primary/20"
           >
             Modifica
           </Link>

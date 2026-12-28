@@ -10,7 +10,7 @@ import { createClient } from "@/utils/supabase/client";
 const INPUT =
   "w-full h-12 pl-11 pr-4 rounded-2xl border-2 border-border bg-background/50 focus:border-primary/40 focus:ring-0 outline-none transition-all text-sm";
 const BUTTON =
-  "w-full h-12 bg-gradient-to-br from-primary to-primary/90 text-primary-foreground font-bold text-base rounded-2xl hover:opacity-90 transition-all shadow-xl shadow-primary/30 flex items-center justify-center gap-2 group disabled:opacity-50 active:scale-[0.98]";
+  "w-full h-12 bg-gradient-to-br from-primary to-primary/90 text-primary-foreground font-bold text-base rounded-2xl hover:from-primary-hover hover:to-primary-hover dark:hover:from-primary dark:hover:to-primary/90 dark:hover:opacity-90 transition-all shadow-xl shadow-primary/30 flex items-center justify-center gap-2 group disabled:opacity-50 active:scale-[0.98]";
 
 function Shell({ title, subtitle, children }: { title: string; subtitle: string; children: React.ReactNode }) {
   return (

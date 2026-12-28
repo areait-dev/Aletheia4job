@@ -110,7 +110,7 @@ async function OnboardingPage() {
           <input name="dueDate" type="date"
             className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
           <button type="submit"
-            className="h-10 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors shadow-sm shadow-primary/20">
+            className="h-10 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary-hover transition-colors shadow-sm shadow-primary/20">
             Aggiungi Attività
           </button>
         </form>

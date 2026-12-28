@@ -92,13 +92,13 @@ export default async function CareersPage({
               <div className="flex gap-2">
                 <button
                   type="submit"
-                  className="flex-1 sm:flex-none px-6 py-2.5 rounded-full bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 active:scale-95 transition-all shadow-sm"
+                  className="flex-1 sm:flex-none px-6 py-2.5 rounded-full bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary-hover active:scale-95 transition-all shadow-sm"
                 >
                   Cerca
                 </button>
                 <Link
                   href="/registrazione"
-                  className="flex-1 sm:flex-none inline-flex items-center justify-center h-11 rounded-full bg-primary/10 border border-primary/30 px-5 text-sm font-semibold text-primary-strong hover:bg-primary hover:text-primary-foreground active:scale-95 transition-all duration-200 whitespace-nowrap"
+                  className="flex-1 sm:flex-none inline-flex items-center justify-center h-11 rounded-full bg-primary/10 border border-primary/30 px-5 text-sm font-semibold text-primary-strong hover:bg-primary-strong hover:text-primary-foreground active:scale-95 transition-all duration-200 whitespace-nowrap"
                 >
                   Candidatura spontanea
                 </Link>
@@ -109,7 +109,7 @@ export default async function CareersPage({
           <div className="flex justify-center">
             <Link
               href="/diventa-docente"
-              className="group inline-flex items-center gap-2 h-11 rounded-full border border-primary/30 bg-white/70 dark:bg-background/70 backdrop-blur-md px-6 text-sm font-semibold text-primary-strong hover:bg-primary hover:text-primary-foreground active:scale-95 transition-all duration-200"
+              className="group inline-flex items-center gap-2 h-11 rounded-full border border-primary/30 bg-white/70 dark:bg-background/70 backdrop-blur-md px-6 text-sm font-semibold text-primary-strong hover:bg-primary-strong hover:text-primary-foreground active:scale-95 transition-all duration-200"
             >
               Diventa docente
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />

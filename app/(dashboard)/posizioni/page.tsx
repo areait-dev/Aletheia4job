@@ -19,7 +19,7 @@ export default async function PositionsPage() {
         </div>
         <Link 
           href="/posizioni/nuova" 
-          className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-5 py-3 sm:px-4 sm:py-2 rounded-xl text-sm font-semibold hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 w-full sm:w-auto"
+          className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-5 py-3 sm:px-4 sm:py-2 rounded-xl text-sm font-semibold hover:bg-primary-hover transition-all shadow-lg shadow-primary/20 w-full sm:w-auto"
         >
           <Plus className="w-4 h-4" /> Nuova Posizione
         </Link>

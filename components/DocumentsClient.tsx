@@ -93,7 +93,7 @@ export default function DocumentsClient({ documents, employees }: DocumentsClien
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full h-12 bg-primary text-primary-foreground font-bold rounded-xl hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20 disabled:opacity-50"
+            className="w-full h-12 bg-primary text-primary-foreground font-bold rounded-xl hover:bg-primary-hover transition-colors shadow-lg shadow-primary/20 disabled:opacity-50"
           >
             {isLoading ? "Caricamento..." : "Aggiungi Documento"}
           </button>

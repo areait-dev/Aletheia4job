@@ -263,7 +263,7 @@ const SortableCandidateCard = React.memo(function SortableCandidateCard({ candid
             {candidate.phone && (
               <a 
                 href={`tel:${candidate.phone}`} 
-                className='w-7 h-7 rounded-xl bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all text-primary shadow-sm'
+                className='w-7 h-7 rounded-xl bg-primary/10 flex items-center justify-center text-primary hover:bg-primary-strong hover:text-white transition-all text-primary shadow-sm'
                 title='Chiama Candidato'
                 onClick={(e) => e.stopPropagation()}
               >
@@ -272,7 +272,7 @@ const SortableCandidateCard = React.memo(function SortableCandidateCard({ candid
             )}
             <a 
               href={`mailto:${candidate.email}`} 
-              className='w-7 h-7 rounded-xl bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all shadow-sm'
+              className='w-7 h-7 rounded-xl bg-primary/10 flex items-center justify-center text-primary hover:bg-primary-strong hover:text-white transition-all shadow-sm'
               title='Invia Email'
               onClick={(e) => e.stopPropagation()}
             >

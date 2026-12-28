@@ -227,7 +227,7 @@ export default async function CareerJobPage({ params }: { params: { slug: string
             <ApplyClickCta
               organizationId={job.organizationId}
               jobId={job.id}
-              className="px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-primary text-primary-foreground text-xs sm:text-sm font-semibold hover:bg-primary/90 transition-colors shadow-sm shadow-primary/20"
+              className="px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-primary text-primary-foreground text-xs sm:text-sm font-semibold hover:bg-primary-hover transition-colors shadow-sm shadow-primary/20"
             >
               Candidati ora
             </ApplyClickCta>
@@ -259,7 +259,7 @@ export default async function CareerJobPage({ params }: { params: { slug: string
               target="_blank"
               rel="noopener noreferrer"
               aria-label={label}
-              className="w-9 h-9 flex items-center justify-center rounded-full bg-muted/60 text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-colors"
+              className="w-9 h-9 flex items-center justify-center rounded-full bg-muted/60 text-muted-foreground hover:bg-primary-strong hover:text-primary-foreground transition-colors"
             >
               <Icon className="w-4 h-4" />
             </a>

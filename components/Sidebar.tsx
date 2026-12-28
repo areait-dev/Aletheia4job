@@ -38,9 +38,9 @@ function Sidebar({ role }: { role: MembershipRole }) {
                   href={link.href}
                   className={cn(
                     "flex items-center gap-3 px-4 py-2.5 text-sm border-l-4 border-transparent transition-colors",
-                    "hover:bg-[#2c3338] hover:text-primary [&_svg]:w-[18px] [&_svg]:h-[18px]",
+                    "hover:bg-[#2c3338] hover:text-[#4fc3cc] dark:hover:text-primary [&_svg]:w-[18px] [&_svg]:h-[18px]",
                     isActive &&
-                      "bg-primary text-primary-foreground border-white/40 hover:bg-primary hover:text-primary-foreground font-semibold"
+                      "bg-primary text-primary-foreground border-white/40 hover:bg-primary-strong hover:text-primary-foreground font-semibold"
                   )}
                 >
                   {link.icon}
