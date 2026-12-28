@@ -175,7 +175,7 @@ const KanbanColumn = React.memo(function KanbanColumn({ status, candidates: allC
             )} />
             <h3 className='font-bold text-sm uppercase tracking-wider text-foreground'>{status}</h3>
           </div>
-          <Badge className='rounded-xl px-3 py-0.5 bg-primary/15 text-primary backdrop-blur-sm border border-primary/20 font-bold text-xs shadow-sm'>
+          <Badge className='rounded-xl px-3 py-0.5 bg-primary/15 text-primary-strong backdrop-blur-sm border border-primary/20 font-bold text-xs shadow-sm'>
             {columnCandidates.length}
           </Badge>
         </div>
@@ -234,7 +234,7 @@ const SortableCandidateCard = React.memo(function SortableCandidateCard({ candid
         <div className='flex justify-between items-start mb-2.5'>
           <Link 
             href={`/archivio/${candidate.id}`}
-            className='font-bold text-[13px] hover:text-primary transition-colors line-clamp-1 flex-1 pr-2 leading-tight'
+            className='font-bold text-[13px] hover:text-primary-strong transition-colors line-clamp-1 flex-1 pr-2 leading-tight'
           >
             {candidate.firstName} {candidate.lastName}
           </Link>
@@ -248,7 +248,7 @@ const SortableCandidateCard = React.memo(function SortableCandidateCard({ candid
         </div>
         
         <div className='text-[10px] text-muted-foreground space-y-1.5'>
-          <div className='flex items-center gap-2 font-semibold text-primary/70'>
+          <div className='flex items-center gap-2 font-semibold text-primary-strong dark:text-primary/70'>
             <Briefcase className='w-3 h-3 shrink-0' />
             <span className='truncate'>{candidate.role}</span>
           </div>

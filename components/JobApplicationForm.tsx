@@ -181,7 +181,7 @@ export default function JobApplicationForm({ jobId, jobTitle, locationInputType,
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="glass rounded-3xl p-6 sm:p-8 space-y-6">
         <div className="space-y-2">
-          <h3 className="text-xl font-bold">Candidati per: <span className="text-primary">{jobTitle}</span></h3>
+          <h3 className="text-xl font-bold">Candidati per: <span className="text-primary-strong">{jobTitle}</span></h3>
           <p className="text-sm text-muted-foreground">Completa i campi sottostanti per inviare il tuo profilo.</p>
         </div>
 
@@ -270,7 +270,7 @@ export default function JobApplicationForm({ jobId, jobTitle, locationInputType,
               name="appliedLocation"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-primary font-bold flex items-center gap-1.5">
+                  <FormLabel className="text-primary-strong font-bold flex items-center gap-1.5">
                     <MapPinned className="w-4 h-4" /> Per quale sede ti candidi?
                   </FormLabel>
                   <Select onValueChange={field.onChange} value={field.value || undefined}>
@@ -299,7 +299,7 @@ export default function JobApplicationForm({ jobId, jobTitle, locationInputType,
               name="appliedLocation"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-primary font-bold flex items-center gap-1.5">
+                  <FormLabel className="text-primary-strong font-bold flex items-center gap-1.5">
                     <MapPinned className="w-4 h-4" /> Per quale sede ti candidi?
                   </FormLabel>
                   <FormControl>

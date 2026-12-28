@@ -9,14 +9,14 @@ export function LegalPagePlaceholder({ title }: { title: string }) {
         <h1 className="text-xl font-bold">{title}</h1>
         <p className="text-sm text-muted-foreground leading-relaxed">
           Questa pagina è in preparazione.{" "}
-          <a href="mailto:supporto@aletheia4job.it" className="text-primary font-semibold hover:underline">
+          <a href="mailto:supporto@aletheia4job.it" className="text-primary-strong font-semibold hover:underline">
             Contattaci
           </a>{" "}
           per maggiori informazioni sui termini di utilizzo del servizio.
         </p>
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-primary transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-primary-strong transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           Torna alla home

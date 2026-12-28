@@ -19,7 +19,7 @@ export default function PrivacyPolicyPage() {
         <div className="relative max-w-5xl mx-auto px-4 py-10 space-y-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-primary transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-primary-strong transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Torna alle posizioni

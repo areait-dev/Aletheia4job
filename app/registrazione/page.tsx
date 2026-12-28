@@ -20,7 +20,7 @@ export default function RegistrazionePage() {
         <div className="relative max-w-2xl mx-auto px-4 py-10 flex items-center justify-between gap-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-primary transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-primary-strong transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Torna alle posizioni

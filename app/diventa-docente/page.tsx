@@ -166,7 +166,7 @@ export default async function DiventaDocentePage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground">
           <p>© {new Date().getFullYear()} Alètheia S.r.l. — Promotergroup S.p.A.</p>
           <div className="flex items-center gap-4">
-            <Link href="/privacy-policy" className="hover:text-primary transition-colors">
+            <Link href="/privacy-policy" className="hover:text-primary-strong transition-colors">
               Privacy Policy
             </Link>
             <ThemeToggle />

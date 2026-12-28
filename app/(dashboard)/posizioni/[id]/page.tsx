@@ -31,7 +31,7 @@ export default async function JobDetailPage({ params }: { params: { id: string }
         <div className="space-y-1">
           <Link 
             href="/posizioni" 
-            className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors mb-2"
+            className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary-strong transition-colors mb-2"
           >
             <ArrowLeft className="w-4 h-4" /> Torna alle posizioni
           </Link>
@@ -95,7 +95,7 @@ export default async function JobDetailPage({ params }: { params: { id: string }
             <div className="text-xs text-muted-foreground line-clamp-6 leading-relaxed">
               {job.requirements}
             </div>
-            <Link href={`/posizioni/${job.id}/modifica`} className="text-xs font-bold text-primary hover:underline block">
+            <Link href={`/posizioni/${job.id}/modifica`} className="text-xs font-bold text-primary-strong hover:underline block">
               Modifica requisiti →
             </Link>
           </div>

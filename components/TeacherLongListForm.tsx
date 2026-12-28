@@ -371,7 +371,7 @@ export default function TeacherLongListForm() {
                     ) : cvUrl ? (
                       <div className="flex flex-col items-center gap-1">
                         <CheckCircle2 className="w-6 h-6 text-primary" />
-                        <span className="text-sm font-medium text-primary break-all">{fileName ?? 'CV caricato'}</span>
+                        <span className="text-sm font-medium text-primary-strong break-all">{fileName ?? 'CV caricato'}</span>
                         <span className="text-xs text-muted-foreground">Clicca per cambiare file</span>
                       </div>
                     ) : (
@@ -409,7 +409,7 @@ export default function TeacherLongListForm() {
                     2016/679 (GDPR), come descritto nella{' '}
                     <button
                       type="button"
-                      className="text-primary font-medium hover:underline"
+                      className="text-primary-strong font-medium hover:underline"
                       onClick={(e) => {
                         e.preventDefault();
                         e.stopPropagation();

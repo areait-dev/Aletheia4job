@@ -68,7 +68,7 @@ export function RichiediReimpostazioneForm() {
         <p className="text-sm text-muted-foreground text-center mb-6">
           Il link è valido per un tempo limitato. Controlla anche la cartella spam.
         </p>
-        <Link href="/login" className="block text-center text-sm font-bold text-primary hover:underline">
+        <Link href="/login" className="block text-center text-sm font-bold text-primary-strong hover:underline">
           Torna all&apos;accesso
         </Link>
       </Shell>
@@ -91,7 +91,7 @@ export function RichiediReimpostazioneForm() {
           {!loading && <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />}
         </button>
       </form>
-      <Link href="/login" className="block mt-6 text-center text-sm font-bold text-primary hover:underline">
+      <Link href="/login" className="block mt-6 text-center text-sm font-bold text-primary-strong hover:underline">
         Torna all&apos;accesso
       </Link>
     </Shell>

@@ -34,7 +34,7 @@ export default function CookiePolicyPage() {
         <div className="relative max-w-5xl mx-auto px-4 py-10 space-y-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-primary transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-primary-strong transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Torna alle posizioni
@@ -103,11 +103,11 @@ export default function CookiePolicyPage() {
             <h2 className="text-lg font-bold">Titolare del trattamento</h2>
             <p className="text-muted-foreground">
               Alètheia S.r.l. — Via del Carrubo snc, 97019 Vittoria (RG) — P.IVA 01524530894 — e-mail{' '}
-              <a href="mailto:info@aletheiasrl.it" className="text-primary font-medium hover:underline">
+              <a href="mailto:info@aletheiasrl.it" className="text-primary-strong font-medium hover:underline">
                 info@aletheiasrl.it
               </a>
               . Per informazioni sul trattamento dei dati personali consulta la{' '}
-              <Link href="/privacy-policy" className="text-primary font-medium hover:underline">
+              <Link href="/privacy-policy" className="text-primary-strong font-medium hover:underline">
                 Privacy Policy
               </Link>
               .

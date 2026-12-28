@@ -23,7 +23,7 @@ async function AllCandidatesPage({ searchParams }: { searchParams: GetAllCandida
     <HydrationBoundary state={dehydrate(queryClient)}>
       <div className="space-y-10">
         <div className="flex flex-col gap-2">
-          <h1 className="text-4xl font-black tracking-tight bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
+          <h1 className="text-4xl font-black tracking-tight bg-gradient-to-r from-primary-strong to-primary dark:from-primary dark:to-primary/60 bg-clip-text text-transparent">
             Gestione Candidati & AI
           </h1>
           <p className="text-muted-foreground font-medium">

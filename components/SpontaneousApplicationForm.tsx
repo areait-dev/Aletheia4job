@@ -339,7 +339,7 @@ export default function SpontaneousApplicationForm({ incorporata = false, origin
                   Accetto il trattamento dei dati personali ai sensi della{' '}
                   <button
                     type="button"
-                    className="text-primary font-medium hover:underline"
+                    className="text-primary-strong font-medium hover:underline"
                     onClick={e => {
                       e.preventDefault();
                       e.stopPropagation();

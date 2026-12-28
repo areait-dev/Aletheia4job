@@ -408,7 +408,7 @@ export default function CalendarClient({ interviews, absences, cronofyEvents = [
                                 <Button 
                                   variant="ghost" 
                                   size="icon" 
-                                  className="text-primary hover:text-primary hover:bg-primary/10 rounded-xl"
+                                  className="text-primary-strong hover:text-primary-strong hover:bg-primary/10 rounded-xl"
                                   onClick={() => handleEditClick(event)}
                                 >
                                   <Pencil className="w-4 h-4" />

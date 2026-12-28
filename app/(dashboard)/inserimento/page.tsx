@@ -64,7 +64,7 @@ async function OnboardingPage() {
       {/* Stats + progress */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {[
-          { label: "Totale",     value: stats.total,      color: "text-primary",    bg: "bg-primary/10" },
+          { label: "Totale",     value: stats.total,      color: "text-primary-strong",    bg: "bg-primary/10" },
           { label: "Da fare",    value: stats.todo,       color: "text-gray-500",   bg: "bg-gray-500/10" },
           { label: "In corso",   value: stats.inProgress, color: "text-amber-600",  bg: "bg-amber-500/15" },
           { label: "Completate", value: stats.done,       color: "text-green-600",  bg: "bg-green-500/15" },
@@ -83,7 +83,7 @@ async function OnboardingPage() {
         <div className="glass rounded-2xl p-4 space-y-2">
           <div className="flex justify-between text-sm">
             <span className="font-medium text-muted-foreground">Completamento globale</span>
-            <span className="font-bold text-primary">{completionPct}%</span>
+            <span className="font-bold text-primary-strong">{completionPct}%</span>
           </div>
           <div className="h-2 rounded-full bg-primary/10 overflow-hidden">
             <div className="h-full rounded-full bg-gradient-to-r from-primary to-primary/60 transition-all duration-700"
@@ -133,7 +133,7 @@ async function OnboardingPage() {
                 <div className="font-semibold text-sm">{employee.firstName} {employee.lastName}</div>
                 <div className="text-xs text-muted-foreground">{employee.roleTitle}</div>
               </div>
-              <div className="text-xs font-bold text-primary">{empPct}%</div>
+              <div className="text-xs font-bold text-primary-strong">{empPct}%</div>
             </div>
             {/* Mini progress */}
             <div className="h-1.5 rounded-full bg-primary/10 overflow-hidden">
@@ -165,7 +165,7 @@ async function OnboardingPage() {
                     {statuses.map(s => <option key={s} value={s}>{statusConfig[s]?.label}</option>)}
                   </select>
                   <button type="submit"
-                    className="h-8 px-3 rounded-lg bg-primary/10 text-primary text-xs font-semibold hover:bg-primary/20 transition-colors shrink-0">
+                    className="h-8 px-3 rounded-lg bg-primary/10 text-primary-strong text-xs font-semibold hover:bg-primary/20 transition-colors shrink-0">
                     Salva
                   </button>
                 </form>

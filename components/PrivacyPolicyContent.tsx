@@ -34,7 +34,7 @@ export default function PrivacyPolicyContent() {
         <p>P.IVA: 01524530894</p>
         <p>
           E-mail:{' '}
-          <a href="mailto:info@aletheiasrl.it" className="text-primary font-medium hover:underline">
+          <a href="mailto:info@aletheiasrl.it" className="text-primary-strong font-medium hover:underline">
             info@aletheiasrl.it
           </a>
         </p>
@@ -94,7 +94,7 @@ export default function PrivacyPolicyContent() {
       <p className="text-muted-foreground">
         Il candidato può esercitare in ogni momento il diritto di accesso, rettifica, cancellazione (oblio) del proprio
         CV, limitazione del trattamento o opposizione inviando una comunicazione a{' '}
-        <a href="mailto:info@aletheiasrl.it" className="text-primary font-medium hover:underline">
+        <a href="mailto:info@aletheiasrl.it" className="text-primary-strong font-medium hover:underline">
           info@aletheiasrl.it
         </a>
         . Ha inoltre il diritto di proporre reclamo al Garante per la protezione dei dati personali.

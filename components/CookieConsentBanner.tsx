@@ -52,7 +52,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <p className="flex-1 text-xs sm:text-sm text-muted-foreground leading-relaxed">
           Usiamo cookie tecnici necessari al funzionamento del sito e, solo con il tuo consenso,
           cookie di Google Analytics per le statistiche di visita.{' '}
-          <Link href="/cookie-policy" className="text-primary font-medium hover:underline">
+          <Link href="/cookie-policy" className="text-primary-strong font-medium hover:underline">
             Maggiori informazioni
           </Link>
           .

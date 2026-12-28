@@ -49,7 +49,7 @@ export function LoginForm() {
           <div className="mb-6">
             <Logo size={56} showText={false} />
           </div>
-          <h1 className="text-3xl font-black tracking-tight">Aletheia<span className="text-primary">4Job</span></h1>
+          <h1 className="text-3xl font-black tracking-tight">Aletheia<span className="text-primary-strong">4Job</span></h1>
           <p className="text-muted-foreground mt-1.5 text-sm font-medium">Bentornato! Accedi per gestire i tuoi candidati.</p>
         </div>
 
@@ -91,7 +91,7 @@ export function LoginForm() {
           </div>
 
           <div className="text-right -mt-1">
-            <a href="/reimposta-password" className="text-xs font-bold text-primary hover:underline">Password dimenticata?</a>
+            <a href="/reimposta-password" className="text-xs font-bold text-primary-strong hover:underline">Password dimenticata?</a>
           </div>
 
           <button
@@ -107,7 +107,7 @@ export function LoginForm() {
         {isCompanySignUpEnabled() && (
           <p className="mt-8 text-center text-sm text-muted-foreground">
             Non hai un account?{' '}
-            <a href="/aziende/registrati" className="text-primary font-bold hover:underline">Registra la tua azienda</a>
+            <a href="/aziende/registrati" className="text-primary-strong font-bold hover:underline">Registra la tua azienda</a>
           </p>
         )}
       </div>

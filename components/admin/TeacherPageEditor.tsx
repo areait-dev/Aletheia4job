@@ -136,7 +136,7 @@ export default function TeacherPageEditor({ initial, isCustom }: Props) {
           href="/diventa-docente"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-primary-strong hover:underline"
         >
           Apri la pagina <ExternalLink className="w-3.5 h-3.5" />
         </a>

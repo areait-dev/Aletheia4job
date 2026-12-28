@@ -81,7 +81,7 @@ export default function CandidateCard({ candidate }: CandidateCardProps) {
             onClick={handleAnalyze}
             disabled={isAnalyzing}
             className={`p-1.5 rounded-full transition-colors ${
-              hasScore ? 'text-primary hover:bg-primary/10' : 'text-gray-400 hover:bg-gray-100'
+              hasScore ? 'text-primary-strong hover:bg-primary/10' : 'text-gray-400 hover:bg-gray-100'
             }`}
             title={hasScore ? "Rifai analisi AI" : "Avvia analisi AI"}
           >
@@ -111,7 +111,7 @@ export default function CandidateCard({ candidate }: CandidateCardProps) {
                 href={`/api/candidates/${candidate.id}/cv`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-sm text-primary hover:underline font-medium"
+                className="inline-flex items-center gap-1 text-sm text-primary-strong hover:underline font-medium"
               >
                 <FileText size={14} />
                 Scarica CV
@@ -136,7 +136,7 @@ export default function CandidateCard({ candidate }: CandidateCardProps) {
             {candidate.matchedKeywords.slice(0, 3).map((kw, idx) => (
               <span
                 key={idx}
-                className="px-1.5 py-0.5 bg-primary/10 text-primary text-[10px] rounded border border-primary/20"
+                className="px-1.5 py-0.5 bg-primary/10 text-primary-strong text-[10px] rounded border border-primary/20"
               >
                 {kw}
               </span>

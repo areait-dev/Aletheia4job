@@ -36,7 +36,7 @@ export default async function PositionsPage() {
           </div>
           <Link 
             href="/posizioni/nuova" 
-            className="text-primary text-sm font-semibold hover:underline"
+            className="text-primary-strong text-sm font-semibold hover:underline"
           >
             Crea ora →
           </Link>

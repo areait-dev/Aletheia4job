@@ -121,7 +121,7 @@ export default function DocumentsClient({ documents, employees }: DocumentsClien
                           {doc.employee.firstName} {doc.employee.lastName}
                         </div>
                       )}
-                      <div className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest text-primary/70">
+                      <div className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest text-primary-strong dark:text-primary/70">
                         {statusIcons[doc.signatureStatus]}
                         {statusLabels[doc.signatureStatus]}
                       </div>

@@ -46,7 +46,7 @@ export default function SectorFilterDropdown({
             onClick={() => setOpen(false)}
             className={cn(
               'flex items-center justify-between px-4 py-2 text-xs font-medium hover:bg-primary/5 transition-colors',
-              !activeSector ? 'text-primary' : 'text-muted-foreground'
+              !activeSector ? 'text-primary-strong' : 'text-muted-foreground'
             )}
           >
             Tutti
@@ -59,7 +59,7 @@ export default function SectorFilterDropdown({
               onClick={() => setOpen(false)}
               className={cn(
                 'flex items-center justify-between px-4 py-2 text-xs font-medium hover:bg-primary/5 transition-colors',
-                activeSector === s ? 'text-primary' : 'text-muted-foreground'
+                activeSector === s ? 'text-primary-strong' : 'text-muted-foreground'
               )}
             >
               {s}

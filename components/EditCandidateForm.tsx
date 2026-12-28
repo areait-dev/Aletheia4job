@@ -142,7 +142,7 @@ function EditCandidateForm({ candidateId }: { candidateId: string }) {
       >
         <div className='flex items-center justify-between gap-3 flex-wrap border-b pb-6'>
           <div>
-            <h2 className='text-2xl sm:text-3xl font-bold tracking-tight text-primary'>Modifica Candidato</h2>
+            <h2 className='text-2xl sm:text-3xl font-bold tracking-tight text-primary-strong'>Modifica Candidato</h2>
             <p className='text-muted-foreground mt-1'>Aggiornamento profilo di {data?.firstName} {data?.lastName}</p>
           </div>
           <div className='bg-primary/10 p-3 rounded-2xl'>

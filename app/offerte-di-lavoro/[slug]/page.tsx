@@ -218,7 +218,7 @@ export default async function CareerJobPage({ params }: { params: { slug: string
             <Link href="/" className="shrink-0">
               <Logo size={28} showText={false} />
             </Link>
-            <Link href="/" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors font-medium min-w-0">
+            <Link href="/" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary-strong transition-colors font-medium min-w-0">
               <ArrowLeft className="w-4 h-4 shrink-0" /> <span className="hidden sm:inline truncate">Tutte le posizioni</span>
             </Link>
           </div>
@@ -284,7 +284,7 @@ export default async function CareerJobPage({ params }: { params: { slug: string
                   {job.mode}
                 </span>
                 {job.remoteType && (
-                  <span className="text-xs px-2.5 py-1 rounded-xl bg-primary/10 text-primary font-semibold">
+                  <span className="text-xs px-2.5 py-1 rounded-xl bg-primary/10 text-primary-strong font-semibold">
                     {job.remoteType}
                   </span>
                 )}
@@ -337,7 +337,7 @@ export default async function CareerJobPage({ params }: { params: { slug: string
                 {job.locationOptions.map(loc => (
                   <span
                     key={loc}
-                    className="text-sm font-medium px-3 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20"
+                    className="text-sm font-medium px-3 py-1.5 rounded-full bg-primary/10 text-primary-strong border border-primary/20"
                   >
                     {loc}
                   </span>
@@ -357,8 +357,8 @@ export default async function CareerJobPage({ params }: { params: { slug: string
         <section className="glass rounded-3xl p-6 sm:p-8 space-y-7">
           {/* Introduzione */}
           <p className="text-sm sm:text-base leading-relaxed">
-            <span className="font-semibold text-primary">Aletheia Srl</span>, Agenzia per il Lavoro di{' '}
-            <span className="font-semibold text-primary">Promotergroup S.p.A.</span>, ricerca per azienda cliente
+            <span className="font-semibold text-primary-strong">Aletheia Srl</span>, Agenzia per il Lavoro di{' '}
+            <span className="font-semibold text-primary-strong">Promotergroup S.p.A.</span>, ricerca per azienda cliente
             operante nel settore <span className="font-semibold">{job.sector}</span> per la posizione di{' '}
             <span className="font-semibold">{toSentenceCase(job.title)}</span>:
           </p>
@@ -415,10 +415,10 @@ export default async function CareerJobPage({ params }: { params: { slug: string
         <div className="max-w-4xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground">
           <p>© {new Date().getFullYear()} Alètheia4Job. Tutti i diritti riservati.</p>
           <div className="flex items-center gap-4">
-            <a href="mailto:supporto@aletheia4job.it" className="hover:text-primary transition-colors">
+            <a href="mailto:supporto@aletheia4job.it" className="hover:text-primary-strong transition-colors">
               supporto@aletheia4job.it
             </a>
-            <Link href="/privacy-policy" className="hover:text-primary transition-colors">
+            <Link href="/privacy-policy" className="hover:text-primary-strong transition-colors">
               Privacy Policy
             </Link>
           </div>
@@ -431,7 +431,7 @@ export default async function CareerJobPage({ params }: { params: { slug: string
 function MetaCard({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
     <div className="rounded-2xl bg-primary/5 border border-primary/10 p-3 space-y-1">
-      <div className="flex items-center gap-1.5 text-primary">{icon}
+      <div className="flex items-center gap-1.5 text-primary-strong">{icon}
         <span className="text-xs font-medium text-muted-foreground">{label}</span>
       </div>
       <div className="text-sm font-semibold truncate" title={value}>{value}</div>

@@ -58,14 +58,14 @@ export default function PositionApplicationsList({
               className="py-4 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group"
             >
               <div className="flex items-center gap-4 min-w-0">
-                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-sm shrink-0">
+                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary-strong font-bold text-sm shrink-0">
                   {app.candidate.firstName?.[0] ?? ""}
                   {app.candidate.lastName?.[0] ?? ""}
                 </div>
                 <div className="min-w-0">
                   <Link
                     href={`/archivio/${app.candidateId}`}
-                    className="font-bold hover:text-primary transition-colors block truncate"
+                    className="font-bold hover:text-primary-strong transition-colors block truncate"
                   >
                     {app.candidate.firstName} {app.candidate.lastName}
                   </Link>

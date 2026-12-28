@@ -57,7 +57,7 @@ export default async function DashboardPage() {
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         <div className="min-w-0">
           <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
-            Bentornato su <span className="text-primary italic">Aletheia</span>
+            Bentornato su <span className="text-primary-strong italic">Aletheia</span>
           </h1>
           <p className="text-muted-foreground mt-2 text-base">Ecco cosa sta succedendo nella tua organizzazione oggi.</p>
         </div>
@@ -80,18 +80,18 @@ export default async function DashboardPage() {
         <div className="p-5 grid sm:grid-cols-2 gap-x-8 gap-y-6">
           <ul className="space-y-2 text-sm">
             <li>
-              <Link href="/archivio" className="hover:text-primary">
-                <strong className="text-primary">{stats.totalCandidates}</strong> candidati in archivio
+              <Link href="/archivio" className="hover:text-primary-strong">
+                <strong className="text-primary-strong">{stats.totalCandidates}</strong> candidati in archivio
               </Link>
             </li>
             <li>
-              <Link href="/posizioni" className="hover:text-primary">
-                <strong className="text-primary">{openPositions}</strong> posizioni aperte su {jobs.length}
+              <Link href="/posizioni" className="hover:text-primary-strong">
+                <strong className="text-primary-strong">{openPositions}</strong> posizioni aperte su {jobs.length}
               </Link>
             </li>
             <li>
-              <Link href="/documenti" className="hover:text-primary">
-                <strong className="text-primary">{pendingSignatures}</strong> documenti in attesa di firma
+              <Link href="/documenti" className="hover:text-primary-strong">
+                <strong className="text-primary-strong">{pendingSignatures}</strong> documenti in attesa di firma
               </Link>
             </li>
           </ul>
@@ -154,7 +154,7 @@ export default async function DashboardPage() {
               interviews.map(i => (
                 <div key={i.id} className="glass-card rounded-2xl p-4 sm:p-5 flex items-center justify-between hover:bg-white/50 dark:hover:bg-white/5 transition-all duration-200">
                   <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-primary/15 backdrop-blur-sm flex items-center justify-center text-primary font-bold ring-1 ring-primary/20">
+                    <div className="w-10 h-10 rounded-xl bg-primary/15 backdrop-blur-sm flex items-center justify-center text-primary-strong font-bold ring-1 ring-primary/20">
                       {i.candidate.firstName[0]}{i.candidate.lastName[0]}
                     </div>
                     <div>
@@ -206,7 +206,7 @@ export default async function DashboardPage() {
               <div className="glass-card rounded-[2rem] p-8 text-center space-y-4 bg-primary/10 border-primary/30">
                  <PlusCircle className="w-10 h-10 text-primary mx-auto opacity-60" />
                  <p className="text-sm font-medium text-foreground/80">Vuoi migliorare la tua ricerca? Attiva il multiposting su LinkedIn.</p>
-                 <Link href="/amministrazione" className="block text-xs font-black uppercase tracking-widest text-primary hover:underline">Configura Ora →</Link>
+                 <Link href="/amministrazione" className="block text-xs font-black uppercase tracking-widest text-primary-strong hover:underline">Configura Ora →</Link>
               </div>
             )}
           </div>

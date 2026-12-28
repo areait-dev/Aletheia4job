@@ -33,7 +33,7 @@ const statusColor: Record<string, string> = {
 };
 
 const noteTypeColor: Record<string, string> = {
-  NOTA:       'bg-primary/10 text-primary',
+  NOTA:       'bg-primary/10 text-primary-strong',
   VALUTAZIONE:'bg-amber-500/15 text-amber-600',
   COLLOQUIO:  'bg-purple-500/15 text-purple-600',
   FEEDBACK:   'bg-green-500/15 text-green-600',
@@ -201,7 +201,7 @@ export default function CandidateProfilePage({ candidate, canDelete = false }: {
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
       {/* Back + Header */}
       <div className="flex items-center gap-3">
-        <Link href="/archivio" className="flex items-center gap-1 text-sm text-muted-foreground hover:text-primary transition-colors">
+        <Link href="/archivio" className="flex items-center gap-1 text-sm text-muted-foreground hover:text-primary-strong transition-colors">
           <ArrowLeft className="w-4 h-4" /> Archivio
         </Link>
         <ChevronRight className="w-4 h-4 text-muted-foreground/40" />
@@ -223,8 +223,8 @@ export default function CandidateProfilePage({ candidate, canDelete = false }: {
           <p className="text-muted-foreground mt-1 font-medium">{candidate.role} · {candidate.seniority}</p>
           <div className="flex flex-wrap gap-4 mt-3 text-sm text-muted-foreground">
             <span className="flex items-center gap-1"><MapPin className="w-3.5 h-3.5" />{candidate.city}{candidate.province && ` (${candidate.province.toUpperCase()})`}</span>
-            <a href={`mailto:${candidate.email}`} className="flex items-center gap-1 hover:text-primary transition-colors"><Mail className="w-3.5 h-3.5" />{candidate.email}</a>
-            {candidate.phone && <a href={`tel:${candidate.phone}`} className="flex items-center gap-1 hover:text-primary transition-colors"><Phone className="w-3.5 h-3.5" />{candidate.phone}</a>}
+            <a href={`mailto:${candidate.email}`} className="flex items-center gap-1 hover:text-primary-strong transition-colors"><Mail className="w-3.5 h-3.5" />{candidate.email}</a>
+            {candidate.phone && <a href={`tel:${candidate.phone}`} className="flex items-center gap-1 hover:text-primary-strong transition-colors"><Phone className="w-3.5 h-3.5" />{candidate.phone}</a>}
           </div>
         </div>
         <div className="flex gap-2 shrink-0">
@@ -364,7 +364,7 @@ export default function CandidateProfilePage({ candidate, canDelete = false }: {
             {skills.length > 0 ? (
               <div className="flex flex-wrap gap-2">
                 {skills.map(s => (
-                  <span key={s} className="text-xs px-3 py-1.5 rounded-xl bg-primary/10 text-primary font-medium border border-primary/10">{s}</span>
+                  <span key={s} className="text-xs px-3 py-1.5 rounded-xl bg-primary/10 text-primary-strong font-medium border border-primary/10">{s}</span>
                 ))}
               </div>
             ) : (
@@ -420,7 +420,7 @@ export default function CandidateProfilePage({ candidate, canDelete = false }: {
                       </span>
                       <Link 
                         href={`/posizioni/${app.jobId}`}
-                        className="p-2 rounded-lg hover:bg-primary/10 text-muted-foreground hover:text-primary transition-all"
+                        className="p-2 rounded-lg hover:bg-primary/10 text-muted-foreground hover:text-primary-strong transition-all"
                       >
                         <ChevronRight className="w-5 h-5" />
                       </Link>
@@ -618,7 +618,7 @@ export default function CandidateProfilePage({ candidate, canDelete = false }: {
                 </div>
                 {itv.location && (
                   <a href={itv.location.startsWith('http') ? itv.location : undefined} target="_blank" rel="noreferrer"
-                    className="text-xs text-primary flex items-center gap-1 hover:underline w-fit">
+                    className="text-xs text-primary-strong flex items-center gap-1 hover:underline w-fit">
                     <ExternalLink className="w-3 h-3" />{itv.location}
                   </a>
                 )}

@@ -293,7 +293,7 @@ function PositionForm({ jobId, multipostingEnabled = false }: { jobId?: string; 
             variant="outline"
             onClick={handleGenerateAI}
             disabled={isGeneratingAI}
-            className="border-primary text-primary hover:bg-primary/10 w-full sm:w-auto"
+            className="border-primary text-primary-strong hover:bg-primary/10 w-full sm:w-auto"
           >
             {isGeneratingAI ? (
               <>
@@ -369,7 +369,7 @@ function PositionForm({ jobId, multipostingEnabled = false }: { jobId?: string; 
               <div className="flex items-center gap-3">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={form.watch('companyLogoUrl')} alt="Anteprima logo" className="h-16 w-auto rounded border bg-white" />
-                <label htmlFor="position-logo-input" className="text-xs text-primary hover:underline cursor-pointer">Cambia</label>
+                <label htmlFor="position-logo-input" className="text-xs text-primary-strong hover:underline cursor-pointer">Cambia</label>
                 <button
                   type="button"
                   onClick={() => form.setValue('companyLogoUrl', null)}
@@ -438,7 +438,7 @@ function PositionForm({ jobId, multipostingEnabled = false }: { jobId?: string; 
               <div className="flex items-center gap-3">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={form.watch('imageUrl')} alt="Anteprima immagine annuncio" className="h-16 w-auto rounded border bg-white" />
-                <label htmlFor="position-image-input" className="text-xs text-primary hover:underline cursor-pointer">Cambia</label>
+                <label htmlFor="position-image-input" className="text-xs text-primary-strong hover:underline cursor-pointer">Cambia</label>
                 <button
                   type="button"
                   onClick={() => form.setValue('imageUrl', null)}

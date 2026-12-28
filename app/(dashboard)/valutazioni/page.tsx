@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 const cycleStatusCls: Record<string, string> = {
   DRAFT:  "bg-gray-500/10 text-gray-500 border-gray-200",
   ACTIVE: "bg-green-500/15 text-green-600 border-green-200",
-  CLOSED: "bg-primary/10 text-primary border-primary/20",
+  CLOSED: "bg-primary/10 text-primary-strong border-primary/20",
 };
 const cycleStatusLabel: Record<string, string> = {
   DRAFT: "Bozza", ACTIVE: "Attivo", CLOSED: "Chiuso",
@@ -74,10 +74,10 @@ async function PerformancePage() {
       {/* Stats */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {[
-          { label: "Cicli totali",   value: cycles.length,             icon: <BarChart3 className="w-4 h-4" />,   color: "text-primary",   bg: "bg-primary/10" },
+          { label: "Cicli totali",   value: cycles.length,             icon: <BarChart3 className="w-4 h-4" />,   color: "text-primary-strong",   bg: "bg-primary/10" },
           { label: "Cicli attivi",   value: cycles.filter(c => c.status === "ACTIVE").length, icon: <TrendingUp className="w-4 h-4" />, color: "text-green-600", bg: "bg-green-500/15" },
           { label: "Review totali",  value: reviews.length,            icon: <Star className="w-4 h-4" />,         color: "text-amber-600", bg: "bg-amber-500/15" },
-          { label: "Score medio",    value: avgScore,                  icon: <Users className="w-4 h-4" />,        color: "text-primary",   bg: "bg-primary/10" },
+          { label: "Score medio",    value: avgScore,                  icon: <Users className="w-4 h-4" />,        color: "text-primary-strong",   bg: "bg-primary/10" },
         ].map(s => (
           <div key={s.label} className="glass rounded-2xl p-4 flex items-center gap-3">
             <div className={cn("w-9 h-9 rounded-xl flex items-center justify-center", s.bg, s.color)}>

@@ -220,7 +220,7 @@ async function AdminPage({
               <code className="text-xs flex-1 truncate">/api/integrations/cronofy/connect</code>
               <a
                 href="/api/integrations/cronofy/connect"
-                className="text-xs font-bold text-primary hover:underline"
+                className="text-xs font-bold text-primary-strong hover:underline"
               >
                 Connetti →
               </a>

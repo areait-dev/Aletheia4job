@@ -76,7 +76,7 @@ export default function FolderGrid({ folders, subtitle }: { folders: FolderItem[
             <CandidateRow key={c.id} candidate={c} />
           ))}
           {current.candidates.length > shown && (
-            <button type="button" onClick={() => setShown((s) => s + PER_PAGE)} className="w-full py-2 text-xs font-bold text-primary hover:bg-primary/5 rounded-xl">
+            <button type="button" onClick={() => setShown((s) => s + PER_PAGE)} className="w-full py-2 text-xs font-bold text-primary-strong hover:bg-primary/5 rounded-xl">
               Mostra altri ({current.candidates.length - shown})
             </button>
           )}

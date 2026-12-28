@@ -175,7 +175,7 @@ export default function AttendanceClient({ employees, initialAbsences, initialAt
                       <tr key={entry.id} className="hover:bg-primary/5 transition-colors group">
                         <td className="p-4">
                           <div className="flex items-center gap-3">
-                            <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">
+                            <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary-strong font-bold text-xs">
                               {entry.employee.firstName[0]}{entry.employee.lastName[0]}
                             </div>
                             <span className="font-semibold text-sm">{entry.employee.firstName} {entry.employee.lastName}</span>
@@ -278,7 +278,7 @@ export default function AttendanceClient({ employees, initialAbsences, initialAt
                           </span>
                         </div>
                         <div className="text-sm text-muted-foreground mt-1 flex items-center gap-2">
-                          <span className="font-medium text-primary uppercase text-[10px] tracking-widest">{absence.type}</span>
+                          <span className="font-medium text-primary-strong uppercase text-[10px] tracking-widest">{absence.type}</span>
                           <span>•</span>
                           <span>Dal {new Date(absence.startDate).toLocaleDateString()} al {new Date(absence.endDate).toLocaleDateString()}</span>
                         </div>

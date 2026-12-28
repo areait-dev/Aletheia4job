@@ -225,7 +225,7 @@ function CreateCandidateForm() {
       >
         <div className='flex items-center justify-between gap-3 flex-wrap border-b pb-6'>
           <div>
-            <h2 className='text-2xl sm:text-3xl font-bold tracking-tight text-primary'>Aletheia4Job</h2>
+            <h2 className='text-2xl sm:text-3xl font-bold tracking-tight text-primary-strong'>Aletheia4Job</h2>
             <p className='text-muted-foreground mt-1'>Creazione nuovo profilo candidato</p>
           </div>
           <div className='bg-primary/10 p-3 rounded-2xl'>
@@ -317,7 +317,7 @@ function CreateCandidateForm() {
                 </div>
               </FormControl>
               {isExtracting && (
-                <p className='text-xs text-primary animate-pulse mt-1 flex items-center gap-1 font-medium'>
+                <p className='text-xs text-primary-strong animate-pulse mt-1 flex items-center gap-1 font-medium'>
                   <Sparkles className='w-3 h-3' /> L&apos;intelligenza artificiale sta leggendo il CV...
                 </p>
               )}

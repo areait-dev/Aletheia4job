@@ -71,9 +71,9 @@ export function CompanySignUpForm() {
         <div className="flex flex-col items-center text-center mb-8">
           {/* Wordmark testuale: pagina pubblica multi-agenzia, niente logo Aletheia APL specifico */}
           <p className="text-sm font-black tracking-tight text-muted-foreground mb-6">
-            Aletheia<span className="text-primary">4Job</span>
+            Aletheia<span className="text-primary-strong">4Job</span>
           </p>
-          <h1 className="text-3xl font-black tracking-tight">Registra la tua <span className="text-primary">azienda</span></h1>
+          <h1 className="text-3xl font-black tracking-tight">Registra la tua <span className="text-primary-strong">azienda</span></h1>
           <p className="text-muted-foreground mt-1.5 text-sm font-medium">Crea il tuo spazio dedicato per pubblicare annunci e gestire candidature.</p>
         </div>
 
@@ -200,9 +200,9 @@ export function CompanySignUpForm() {
                 />
                 <span>
                   Dichiaro di aver letto e accettato i{" "}
-                  <a href="/aziende/termini" target="_blank" rel="noopener noreferrer" className="text-primary font-semibold hover:underline">Termini di Servizio</a>
+                  <a href="/aziende/termini" target="_blank" rel="noopener noreferrer" className="text-primary-strong font-semibold hover:underline">Termini di Servizio</a>
                   {" "}e la{" "}
-                  <a href="/aziende/privacy-azienda" target="_blank" rel="noopener noreferrer" className="text-primary font-semibold hover:underline">Privacy Policy</a>
+                  <a href="/aziende/privacy-azienda" target="_blank" rel="noopener noreferrer" className="text-primary-strong font-semibold hover:underline">Privacy Policy</a>
                 </span>
               </label>
 
@@ -232,7 +232,7 @@ export function CompanySignUpForm() {
 
             <p className="mt-4 text-center text-sm text-muted-foreground">
               Hai già un account?{' '}
-              <a href="/login" className="text-primary font-bold hover:underline">Accedi</a>
+              <a href="/login" className="text-primary-strong font-bold hover:underline">Accedi</a>
             </p>
           </>
         )}

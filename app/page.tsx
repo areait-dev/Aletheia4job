@@ -65,13 +65,13 @@ export default async function CareersPage({
             <Logo size={72} showText={false} />
           </div>
           <div className="flex items-center justify-center gap-3">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold text-primary bg-primary/10 px-3 py-1.5 rounded-full border border-primary/20 uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold text-primary-strong bg-primary/10 px-3 py-1.5 rounded-full border border-primary/20 uppercase tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
               Offerte di lavoro
             </div>
           </div>
           <h1 className="text-4xl md:text-5xl font-bold tracking-tight">
-            Smetti di cercare. <span className="text-primary">Inizia a trovare.</span>
+            Smetti di cercare. <span className="text-primary-strong">Inizia a trovare.</span>
           </h1>
 
           <p className="text-base md:text-lg text-muted-foreground font-medium">
@@ -98,7 +98,7 @@ export default async function CareersPage({
                 </button>
                 <Link
                   href="/registrazione"
-                  className="flex-1 sm:flex-none inline-flex items-center justify-center h-11 rounded-full bg-primary/10 border border-primary/30 px-5 text-sm font-semibold text-primary hover:bg-primary hover:text-primary-foreground active:scale-95 transition-all duration-200 whitespace-nowrap"
+                  className="flex-1 sm:flex-none inline-flex items-center justify-center h-11 rounded-full bg-primary/10 border border-primary/30 px-5 text-sm font-semibold text-primary-strong hover:bg-primary hover:text-primary-foreground active:scale-95 transition-all duration-200 whitespace-nowrap"
                 >
                   Candidatura spontanea
                 </Link>
@@ -109,7 +109,7 @@ export default async function CareersPage({
           <div className="flex justify-center">
             <Link
               href="/diventa-docente"
-              className="group inline-flex items-center gap-2 h-11 rounded-full border border-primary/30 bg-white/70 dark:bg-background/70 backdrop-blur-md px-6 text-sm font-semibold text-primary hover:bg-primary hover:text-primary-foreground active:scale-95 transition-all duration-200"
+              className="group inline-flex items-center gap-2 h-11 rounded-full border border-primary/30 bg-white/70 dark:bg-background/70 backdrop-blur-md px-6 text-sm font-semibold text-primary-strong hover:bg-primary hover:text-primary-foreground active:scale-95 transition-all duration-200"
             >
               Diventa docente
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
@@ -173,7 +173,7 @@ export default async function CareersPage({
                       />
                     )}
                     <div className="flex-1 min-w-0">
-                      <h2 className="font-semibold text-base leading-tight line-clamp-2 group-hover:text-primary transition-colors">{job.title}</h2>
+                      <h2 className="font-semibold text-base leading-tight line-clamp-2 group-hover:text-primary-strong transition-colors">{job.title}</h2>
                       <p className="text-sm text-muted-foreground mt-0.5 truncate">{job.company}</p>
                     </div>
                   </div>
@@ -212,7 +212,7 @@ export default async function CareersPage({
                 <div className="mt-auto pt-2 border-t border-border/40">
                   <Link
                     href={`/offerte-di-lavoro/${slugById.get(job.id) ?? job.id}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary group-hover:gap-3 transition-all after:absolute after:inset-0 after:content-['']"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-strong group-hover:gap-3 transition-all after:absolute after:inset-0 after:content-['']"
                     aria-label={`Scopri di più: ${job.title}`}
                   >
                     Scopri di più <ArrowRight className="w-3.5 h-3.5" />
@@ -245,7 +245,7 @@ export default async function CareersPage({
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={label}
-                    className="text-muted-foreground hover:text-primary transition-colors"
+                    className="text-muted-foreground hover:text-primary-strong transition-colors"
                   >
                     <Icon className="w-4 h-4" />
                   </a>
@@ -257,10 +257,10 @@ export default async function CareersPage({
             <div className="space-y-3">
               <h3 className="text-sm font-bold text-foreground">Link utili</h3>
               <ul className="space-y-2 text-xs text-muted-foreground">
-                <li><Link href="/" className="hover:text-primary transition-colors">Candidati</Link></li>
-                <li><Link href="/login" className="hover:text-primary transition-colors">Aziende</Link></li>
+                <li><Link href="/" className="hover:text-primary-strong transition-colors">Candidati</Link></li>
+                <li><Link href="/login" className="hover:text-primary-strong transition-colors">Aziende</Link></li>
                 <li>
-                  <a href="https://www.aletheiasrl.it/chi-siamo" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
+                  <a href="https://www.aletheiasrl.it/chi-siamo" target="_blank" rel="noopener noreferrer" className="hover:text-primary-strong transition-colors">
                     Chi Siamo
                   </a>
                 </li>
@@ -272,15 +272,15 @@ export default async function CareersPage({
               <h3 className="text-sm font-bold text-foreground">Note legali &amp; contatti</h3>
               <ul className="space-y-2 text-xs text-muted-foreground">
                 <li>
-                  <a href="mailto:supporto@aletheia4job.it" className="hover:text-primary transition-colors">supporto@aletheia4job.it</a>
+                  <a href="mailto:supporto@aletheia4job.it" className="hover:text-primary-strong transition-colors">supporto@aletheia4job.it</a>
                 </li>
                 <li>Alètheia S.r.l.</li>
                 <li>Via del Carrubo snc, 97019 Vittoria (RG)</li>
                 <li>P.IVA 01524530894</li>
-                <li><Link href="/privacy-policy" className="hover:text-primary transition-colors">Privacy Policy</Link></li>
-                <li><Link href="/cookie-policy" className="hover:text-primary transition-colors">Cookie Policy</Link></li>
+                <li><Link href="/privacy-policy" className="hover:text-primary-strong transition-colors">Privacy Policy</Link></li>
+                <li><Link href="/cookie-policy" className="hover:text-primary-strong transition-colors">Cookie Policy</Link></li>
                 <li>
-                  <a href="https://anpal.gov.it" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
+                  <a href="https://anpal.gov.it" target="_blank" rel="noopener noreferrer" className="hover:text-primary-strong transition-colors">
                     Autorizzazione ANPAL
                   </a>
                 </li>
