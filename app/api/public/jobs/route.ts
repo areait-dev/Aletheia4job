@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { dbUnscoped } from '@/utils/db';
-import { getPublicJobSlugMapAction } from '@/utils/actions/jobs';
+import { getPublicJobSlugMap } from '@/utils/publicJobSlugs';
 import { SITE_URL } from '@/utils/site';
 
 export const dynamic = 'force-dynamic';
@@ -51,7 +51,7 @@ export async function GET(request: Request) {
       },
     });
 
-    const slugMap = await getPublicJobSlugMapAction();
+    const slugMap = await getPublicJobSlugMap();
     const slugById = new Map(slugMap.map(e => [e.id, e.slug]));
 
     const data = jobs.map(job => ({

@@ -1,4 +1,5 @@
-import { getSingleJobAction, getPublicJobSlugMapAction } from "@/utils/actions";
+import { getSingleJobAction } from "@/utils/actions";
+import { getJobSlugMap } from "@/utils/publicJobSlugs";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import {
@@ -20,7 +21,7 @@ export default async function JobDetailPage({ params }: { params: { id: string }
   if (!job) notFound();
 
   const applications = job.applications || [];
-  const slugMap = await getPublicJobSlugMapAction();
+  const slugMap = await getJobSlugMap();
   const publicSlug = slugMap.find(e => e.id === job.id)?.slug ?? job.id;
 
   return (
