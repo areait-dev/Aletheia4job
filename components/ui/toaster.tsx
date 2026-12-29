@@ -14,7 +14,7 @@ export function Toaster() {
   const { toasts } = useToast()
 
   return (
-    <ToastProvider>
+    <ToastProvider label="Notifica">
       {toasts.map(function ({ id, title, description, action, ...props }) {
         return (
           <Toast key={id} {...props}>
@@ -25,11 +25,11 @@ export function Toaster() {
               )}
             </div>
             {action}
-            <ToastClose />
+            <ToastClose aria-label="Chiudi notifica" />
           </Toast>
         )
       })}
-      <ToastViewport />
+      <ToastViewport label="Notifiche ({hotkey})" />
     </ToastProvider>
   )
 }
