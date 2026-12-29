@@ -1,14 +1,17 @@
 "use server";
 
 import prisma from "@/utils/db";
-import { extractTextFromUrl } from "../cv-extraction";
 import { authenticateAndRedirect } from "./shared";
 import { canWrite } from "../authz";
 import { inngest } from "@/inngest/client";
 import { revalidatePath } from "next/cache";
-import { parseCvWithAI, scoreCandidateWithAI } from "@/lib/aiCv";
+import { parseCvWithAI } from "@/lib/aiCv";
+import { processAICandidateAnalysis } from "../aiAnalysis";
 
 export async function parseCVAction(text: string) {
+  // Fuori dal try: il rimando al login non va intercettato. L'AI si chiama solo dopo i controlli.
+  const { role } = await authenticateAndRedirect();
+  if (!canWrite(role)) return null;
   try {
     return await parseCvWithAI(text);
   } catch (error) {
@@ -67,91 +70,5 @@ export async function retryCvParsingAction(applicationId: string) {
   } catch (error) {
     console.error("[retryCvParsingAction] Errore:", error);
     return { ok: false, error: error instanceof Error ? error.message : "Errore nel retry" };
-  }
-}
-
-/**
- * Funzione interna per processare l'analisi AI senza controlli di sessione (per trigger automatici)
- */
-export async function processAICandidateAnalysis(candidateId: string, jobId: string) {
-  try {
-    console.log('[AI] processAICandidateAnalysis called with:', { candidateId, jobId });
-
-    const candidate = await prisma.candidate.findUnique({
-      where: { id: candidateId },
-      select: { id: true, cvUrl: true, resumeText: true, organizationId: true }
-    });
-
-    if (!candidate) {
-      console.warn('[AI] Candidate not found for ID:', candidateId);
-      return { ok: false, error: "Candidato o Job non trovato" };
-    }
-
-    const job = await prisma.job.findUnique({
-      where: { id: jobId },
-      select: { title: true, requirements: true, description: true }
-    });
-
-    if (!job) {
-      console.warn('[AI] Job not found for ID:', jobId);
-      return { ok: false, error: "Candidato o Job non trovato" };
-    }
-    if (!candidate.cvUrl && !candidate.resumeText) return { ok: false, error: "Il candidato non ha un CV caricato" };
-
-    // 2. Estrai testo se non presente
-    let text = candidate.resumeText;
-    if (!text && candidate.cvUrl) {
-      console.log('🔄 [AI] Estrazione testo dal CV...');
-      const extractionResult = await extractTextFromUrl(candidate.cvUrl);
-      
-      if (extractionResult.success) {
-        text = extractionResult.text;
-        await prisma.candidate.update({
-          where: { id: candidateId },
-          data: { resumeText: text }
-        });
-        console.log('✅ [AI] Testo estratto e salvato');
-      } else {
-        console.warn('⚠️ [AI] Estrazione testo fallita:', extractionResult.error);
-        // Non blocchiamo, ma restituiamo un errore gestito
-        return { ok: false, error: extractionResult.error };
-      }
-    }
-
-    if (!text) {
-      console.warn('⚠️ [AI] Nessun testo disponibile per l\'analisi');
-      return { ok: false, error: "Nessun testo disponibile per l'analisi" };
-    }
-
-    // 3. Calcolo matching score (prompt condiviso in lib/aiCv.ts)
-    const result = await scoreCandidateWithAI(text, job);
-
-    // 4. Aggiorna il record Candidate (score generale)
-    await prisma.candidate.update({
-      where: { id: candidateId },
-      data: {
-        matchingScore: result.matchingScore,
-        matchedKeywords: result.matchedKeywords,
-        missingKeywords: result.missingKeywords,
-        recommendation: result.recommendation
-      }
-    });
-
-    // 5. Aggiorna anche l'Application specifica (score per posizione)
-    await prisma.application.updateMany({
-      where: { candidateId, jobId, organizationId: candidate.organizationId },
-      data: {
-        matchingScore: result.matchingScore,
-        matchedKeywords: result.matchedKeywords,
-        missingKeywords: result.missingKeywords,
-        recommendation: result.recommendation
-      }
-    });
-
-    return { ok: true, data: result };
-
-  } catch (error) {
-    console.error('Error in processAICandidateAnalysis:', error);
-    return { ok: false, error: error instanceof Error ? error.message : "Errore analisi AI" };
   }
 }

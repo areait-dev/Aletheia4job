@@ -1,7 +1,8 @@
 import { MetadataRoute } from "next";
 import { SITE_URL } from "@/utils/site";
 import { isCompanySignUpEnabled } from "@/utils/featureFlags";
-import { getPublicJobsAction, getPublicJobSlugMapAction } from "@/utils/actions";
+import { getPublicJobsAction } from "@/utils/actions";
+import { getPublicJobSlugMap } from '@/utils/publicJobSlugs';
 
 // Annunci sempre aggiornati: la sitemap si rigenera a ogni richiesta.
 export const dynamic = "force-dynamic";
@@ -10,7 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = SITE_URL;
   const [jobs, slugMap] = await Promise.all([
     getPublicJobsAction(),
-    getPublicJobSlugMapAction(),
+    getPublicJobSlugMap(),
   ]);
   const slugById = new Map(slugMap.map((e) => [e.id, e.slug]));
 

@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { dbUnscoped } from '@/utils/db';
-import { getPublicJobSlugMapAction } from '@/utils/actions/jobs';
+import { getPublicJobSlugMap } from '@/utils/publicJobSlugs';
 import { PUBLIC_JOB_WHERE, toEmploymentType } from '@/utils/publicJobs';
 import { logger } from '@/utils/logger';
 import { SITE_URL } from '@/utils/site';
@@ -47,7 +47,7 @@ async function getAnnunci(societa: string | undefined, limite: number): Promise<
   });
   if (jobs.length === 0) return [];
 
-  const slugMap = await getPublicJobSlugMapAction();
+  const slugMap = await getPublicJobSlugMap();
   // La funzione restituisce [] anche in caso di errore: con annunci presenti è un guasto.
   if (slugMap.length === 0) throw new Error('Mappa degli slug non disponibile');
   const slugById = new Map(slugMap.map(e => [e.id, e.slug]));
