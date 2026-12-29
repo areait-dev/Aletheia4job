@@ -2,6 +2,7 @@ import { createServerClient, type CookieOptions } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 import { isMultipostingEnabled, isMultipostingPath } from '@/utils/featureFlags'
 import incorpora from '@/utils/incorpora.json'
+import { isAppRoute } from '@/utils/appRoutes'
 
 export async function updateSession(request: NextRequest) {
   // Modulo incorporato nel sito di Promotergroup: pubblico e senza sessione, quindi nessun cookie.
@@ -99,7 +100,7 @@ export async function updateSession(request: NextRequest) {
                          request.nextUrl.pathname.startsWith('/api/upload-cv') ||
                          request.nextUrl.pathname.startsWith('/api/public/')
 
-  if (!user && !isAuthRoute && !isInviteRoute && !isCareersRoute && !isResetRequestRoute && !isAuthCallback && !isSeoRoute && !isApiRoute && request.nextUrl.pathname !== '/') {
+  if (!user && !isAuthRoute && !isInviteRoute && !isCareersRoute && !isResetRequestRoute && !isAuthCallback && !isSeoRoute && !isApiRoute && request.nextUrl.pathname !== '/' && isAppRoute(request.nextUrl.pathname)) {
     // If not authenticated and not on an auth route, redirect to login
     const url = request.nextUrl.clone()
     url.pathname = '/login'
