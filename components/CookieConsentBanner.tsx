@@ -1,11 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import Script from 'next/script';
 import { Cookie } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useCookieBannerSlot } from '@/components/CookieBannerSlot';
 import { isDashboardRoute, isEmbedRoute } from '@/utils/publicRouteSegments';
 import { readConsent, saveConsent, type ConsentChoice } from '@/utils/cookieConsent';
 
@@ -20,6 +22,8 @@ export default function CookieConsentBanner() {
   // undefined = scelta non ancora letta dal browser, null = nessuna scelta.
   const [choice, setChoice] = useState<ConsentChoice | null | undefined>(undefined);
 
+  const slot = useCookieBannerSlot();
+
   useEffect(() => {
     setChoice(readConsent());
   }, []);
@@ -29,6 +33,9 @@ export default function CookieConsentBanner() {
   function choose(value: ConsentChoice) {
     saveConsent(value);
     setChoice(value);
+    // Il pulsante premuto sparisce con il banner: il focus passa al contenuto
+    // della pagina, senza farla scorrere.
+    document.getElementById('contenuto')?.focus({ preventScroll: true });
   }
 
   if (choice === 'accepted') {
@@ -45,10 +52,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   if (choice === 'rejected') return null;
 
-  return (
-    <div className="fixed inset-x-0 bottom-0 z-[60] p-3 sm:p-4">
+  const banner = (
+    <section aria-label="Consenso ai cookie" className="fixed inset-x-0 bottom-0 z-[60] p-3 sm:p-4">
       <div className="max-w-2xl mx-auto flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 rounded-2xl border border-white/40 dark:border-white/10 bg-white/90 dark:bg-background/90 backdrop-blur-md shadow-lg shadow-black/10 p-4 sm:p-5">
-        <Cookie className="w-5 h-5 text-primary shrink-0 mt-0.5 sm:mt-0" />
+        <Cookie aria-hidden="true" className="w-5 h-5 text-primary shrink-0 mt-0.5 sm:mt-0" />
         <p className="flex-1 text-xs sm:text-sm text-muted-foreground leading-relaxed">
           Usiamo cookie tecnici necessari al funzionamento del sito e, solo con il tuo consenso,
           cookie di Google Analytics per le statistiche di visita.{' '}
@@ -66,6 +73,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </Button>
         </div>
       </div>
-    </div>
+    </section>
   );
+
+  return slot ? createPortal(banner, slot) : banner;
 }
