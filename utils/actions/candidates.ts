@@ -15,7 +15,7 @@ import { checkRateLimit, getClientIp } from "../rate-limiter";
 import { logFunnelEvent } from "./funnelEvents";
 import { validateCvForOrganization } from "../cvStorage";
 import { removeCvFileAfterCandidateDelete } from "../cvFileCleanup";
-import { noteConOrigine } from "../candidaturePromotergroup";
+import { SUBMISSION_AUTHOR, isEmail, normalizeEmail, savePublicSubmission, submissionCvUrls, withMinimumDuration } from "../publicSubmission";
 import { notifyNewCv } from "../newCvNotification";
 
 // Candidatura spontanea pubblica (nessun annuncio associato). L'organizzazione e
@@ -25,6 +25,10 @@ export async function applySpontaneousApplicationAction(values: {
   firstName: string; lastName: string; email: string; phone?: string; city: string;
   sector: string; cvUrl?: string; source?: string;
 }) {
+  return withMinimumDuration(() => saveSpontaneousApplication(values));
+}
+
+async function saveSpontaneousApplication(values: Parameters<typeof applySpontaneousApplicationAction>[0]) {
   const clientIp = getClientIp();
   const rateLimit = checkRateLimit(`spontaneous-application:${clientIp}`, 10, 10 * 60 * 1000);
   if (!rateLimit.allowed) {
@@ -43,68 +47,45 @@ export async function applySpontaneousApplicationAction(values: {
   setTenantContext({ organizationId, userId, source: "system" });
 
   try {
-    const emailLower = values.email.toLowerCase();
-
-    const existing = await prisma.candidate.findFirst({
-      where: { email: { equals: emailLower, mode: "insensitive" }, organizationId },
-    });
+    const emailLower = normalizeEmail(values.email);
+    if (!isEmail(emailLower)) return { ok: false, error: "Controlla l'indirizzo email." };
+    const person = {
+      firstName: String(values.firstName ?? "").trim(),
+      lastName: String(values.lastName ?? "").trim(),
+      phone: values.phone?.trim() || undefined,
+      city: String(values.city ?? "").trim(),
+      sector: String(values.sector ?? "").trim(),
+    };
 
     // Il CV deve essere un file caricato per questa organizzazione (prefisso organizationId).
-    const cvCheck = validateCvForOrganization(values.cvUrl, organizationId, { existingCvUrl: existing?.cvUrl });
+    const cvCheck = validateCvForOrganization(values.cvUrl, organizationId);
     if (!cvCheck.ok) return { ok: false, error: cvCheck.error };
 
-    if (existing) {
-      const notes = noteConOrigine(existing, values.source, new Date());
-      await prisma.candidate.update({
-        where: { id: existing.id },
-        data: {
-          firstName: values.firstName,
-          lastName: values.lastName,
-          phone: values.phone || existing.phone,
-          city: values.city,
-          sector: values.sector,
-          ...(cvCheck.value ? { cvUrl: cvCheck.value } : {}),
-          ...(notes ? { notes } : {}),
-        },
-      });
-      // Solo dopo che la scrittura è andata a buon fine: logFunnelEvent
-      // inghiottisce già i propri errori internamente.
-      await logFunnelEvent({ organizationId, eventType: "spontaneous_submitted" });
-      await notifyNewCv({
-        organizationId,
-        candidateId: existing.id,
-        fullName: `${values.firstName} ${values.lastName}`,
-        position: "Candidatura spontanea",
-        hasCv: Boolean(cvCheck.value),
-      });
-      return { ok: true };
-    }
-
-    const created = await prisma.candidate.create({
-      data: {
-        firstName: values.firstName,
-        lastName: values.lastName,
-        email: emailLower,
-        phone: values.phone,
-        city: values.city,
+    const result = await savePublicSubmission(prisma, {
+      organizationId,
+      email: emailLower,
+      create: {
+        ...person,
         role: "Candidatura spontanea",
         seniority: "Mid",
-        sector: values.sector,
         status: "Nuovo",
         source: values.source || "Candidatura Spontanea",
-        organizationId,
         userId,
         cvUrl: cvCheck.value,
       },
+      submission: { form: "spontanea", data: person, source: values.source, cvUrl: cvCheck.value },
     });
 
+    // Solo dopo che la scrittura è andata a buon fine: logFunnelEvent
+    // inghiottisce già i propri errori internamente.
     await logFunnelEvent({ organizationId, eventType: "spontaneous_submitted" });
     await notifyNewCv({
       organizationId,
-      candidateId: created.id,
-      fullName: `${values.firstName} ${values.lastName}`,
+      candidateId: result.candidateId,
+      fullName: `${person.firstName} ${person.lastName}`,
       position: "Candidatura spontanea",
       hasCv: Boolean(cvCheck.value),
+      toVerify: !result.isNew,
     });
     return { ok: true };
   } catch (error) {
@@ -211,7 +192,7 @@ export async function getSingleCandidateAction(id: string): Promise<CandidateTyp
           include: { job: true },
           orderBy: { createdAt: 'desc' }
         },
-        candidateNotes: { orderBy: { createdAt: 'desc' } },
+        candidateNotes: { where: { authorId: { not: SUBMISSION_AUTHOR } }, orderBy: { createdAt: 'desc' } },
         interviews: { orderBy: { scheduledAt: 'desc' } }
       }
     });
@@ -402,18 +383,23 @@ export async function deleteCandidateAction(candidateId: string): Promise<boolea
   const { userId, organizationId, role } = await authenticateAndRedirect();
   // Eliminazione definitiva: solo OWNER e ADMIN (non tutti quelli che possono scrivere).
   if (!canDeleteCandidate(role)) return false;
-  const removed: { cvUrl: string | null } = { cvUrl: null };
+  const removed: { cvUrls: string[] } = { cvUrls: [] };
   try {
     await prisma.$transaction(async (tx) => {
       const existing = await tx.candidate.findFirst({
         where: { id: candidateId, organizationId },
         select: { cvUrl: true },
       });
+      // Si leggono prima: gli invii si eliminano insieme al candidato.
+      const submissions = await tx.candidateNote.findMany({
+        where: { candidateId, organizationId, authorId: SUBMISSION_AUTHOR },
+        select: { content: true },
+      });
       const result = await tx.candidate.deleteMany({
         where: { id: candidateId, organizationId },
       });
       if (result.count > 0) {
-        removed.cvUrl = existing?.cvUrl ?? null;
+        removed.cvUrls = Array.from(new Set([existing?.cvUrl, ...submissionCvUrls(submissions.map((s) => s.content))].filter((u): u is string => !!u)));
         await createAuditLogEntry({ userId, organizationId, action: AuditAction.DELETE, entity: "candidate", entityId: candidateId }, tx);
       }
     });
@@ -424,8 +410,8 @@ export async function deleteCandidateAction(candidateId: string): Promise<boolea
 
   // Solo dopo il commit: il file del CV si elimina quando il candidato non esiste più nel database.
   // Se l'eliminazione del file fallisce viene registrata e ritentata; per l'utente il candidato resta eliminato.
-  if (removed.cvUrl) {
-    await removeCvFileAfterCandidateDelete(removed.cvUrl, { candidateId, organizationId, userId });
+  for (const cvUrl of removed.cvUrls) {
+    await removeCvFileAfterCandidateDelete(cvUrl, { candidateId, organizationId, userId });
   }
   return true;
 }
@@ -434,7 +420,7 @@ export async function deleteCandidateAction(candidateId: string): Promise<boolea
 export async function getCandidateNotesAction(candidateId: string) {
   const { organizationId } = await authenticateAndRedirect();
   return prisma.candidateNote.findMany({
-    where: { candidateId, organizationId },
+    where: { candidateId, organizationId, authorId: { not: SUBMISSION_AUTHOR } },
     orderBy: { createdAt: "desc" },
   });
 }
@@ -472,6 +458,6 @@ export async function createCandidateNoteAction(values: {
 export async function deleteCandidateNoteAction(noteId: string) {
   const { organizationId, role } = await authenticateAndRedirect();
   if (!canWrite(role)) return { ok: false, error: "Non autorizzato" };
-  await prisma.candidateNote.deleteMany({ where: { id: noteId, organizationId } });
+  await prisma.candidateNote.deleteMany({ where: { id: noteId, organizationId, authorId: { not: SUBMISSION_AUTHOR } } });
   return { ok: true };
 }

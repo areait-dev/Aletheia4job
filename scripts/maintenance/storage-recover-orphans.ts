@@ -14,6 +14,7 @@
  * Se esiste una sola Organization nel DB, --org è opzionale (viene rilevata da sola).
  */
 
+import { SUBMISSION_AUTHOR, submissionCvUrls } from "../../utils/publicSubmission";
 import { PrismaClient } from '@prisma/client';
 import { createClient } from '@supabase/supabase-js';
 import pdfParse from 'pdf-parse';
@@ -247,8 +248,10 @@ async function main() {
     where: { cvUrl: { not: null } },
     select: { cvUrl: true },
   });
+  // I CV inviati dai moduli pubblici e in attesa di verifica non sono orfani.
+  const submissions = await prisma.candidateNote.findMany({ where: { authorId: SUBMISSION_AUTHOR }, select: { content: true } });
   const referencedPaths = new Set(
-    existingCandidates.map((c) => (c.cvUrl ? extractPathFromPublicUrl(c.cvUrl) : null)).filter(Boolean) as string[]
+    [...existingCandidates, ...submissionCvUrls(submissions.map((n) => n.content)).map((cvUrl) => ({ cvUrl }))].map((c) => (c.cvUrl ? extractPathFromPublicUrl(c.cvUrl) : null)).filter(Boolean) as string[]
   );
 
   const allFiles = await listAllFiles(supabase);

@@ -4,10 +4,14 @@ import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 // file: un `const` normale qui sarebbe ancora in temporal dead zone.
 const prismaMock = vi.hoisted(() => ({
   candidate: {
-    findFirst: vi.fn(),
+    findMany: vi.fn(),
     update: vi.fn(),
     create: vi.fn(),
   },
+  candidateNote: {
+    create: vi.fn(),
+  },
+  $transaction: vi.fn(),
   publicFunnelEvent: {
     create: vi.fn(),
   },
@@ -55,6 +59,7 @@ const validPayload = {
 describe("applySpontaneousApplicationAction", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    prismaMock.$transaction.mockImplementation(async (fn: any) => fn(prismaMock));
     ipCounter += 1;
     mockGetClientIp.mockReturnValue(`203.0.113.${ipCounter}`);
     process.env.PUBLIC_SPONTANEOUS_ORG_ID = ORG_ID;
@@ -67,7 +72,7 @@ describe("applySpontaneousApplicationAction", () => {
   });
 
   it("happy path: candidato nuovo, crea il record e ritorna ok:true", async () => {
-    prismaMock.candidate.findFirst.mockResolvedValue(null);
+    prismaMock.candidate.findMany.mockResolvedValue([]);
     prismaMock.candidate.create.mockResolvedValue({ id: "candidate-1" });
 
     const result = await applySpontaneousApplicationAction(validPayload);
@@ -89,7 +94,7 @@ describe("applySpontaneousApplicationAction", () => {
   });
 
   it("salva l'origine indicata (modulo incorporato), altrimenti quella predefinita", async () => {
-    prismaMock.candidate.findFirst.mockResolvedValue(null);
+    prismaMock.candidate.findMany.mockResolvedValue([]);
     prismaMock.candidate.create.mockResolvedValue({ id: "candidate-1" });
 
     await applySpontaneousApplicationAction({ ...validPayload, source: "sito Promotergroup" });
@@ -101,31 +106,15 @@ describe("applySpontaneousApplicationAction", () => {
     ]);
   });
 
-  it("candidato esistente che arriva da Promotergroup: aggiunge il segno nelle note una sola volta", async () => {
-    prismaMock.candidate.update.mockResolvedValue({ id: "c1" });
-    prismaMock.candidate.findFirst.mockResolvedValueOnce({ id: "c1", source: "Diretto", notes: "Nota del recruiter" });
-    await applySpontaneousApplicationAction({ ...validPayload, source: "sito Promotergroup" });
-    const notes = prismaMock.candidate.update.mock.calls[0][0].data.notes;
-    expect(notes).toMatch(/^Nota del recruiter\n\n\[sito Promotergroup — /);
+  it("candidato già esistente (stessa email): nessuna modifica, i dati restano da verificare", async () => {
+    prismaMock.candidate.findMany.mockResolvedValue([{ id: "candidate-existing", email: validPayload.email, phone: "old", notes: null }]);
 
-    prismaMock.candidate.findFirst.mockResolvedValueOnce({ id: "c1", source: "Diretto", notes });
-    await applySpontaneousApplicationAction({ ...validPayload, source: "sito Promotergroup" });
-    prismaMock.candidate.findFirst.mockResolvedValueOnce({ id: "c1", source: "Diretto", notes: null });
-    await applySpontaneousApplicationAction(validPayload);
-    for (const call of prismaMock.candidate.update.mock.calls.slice(1)) {
-      expect(call[0].data).not.toHaveProperty("notes");
-    }
-  });
-
-  it("happy path: candidato già esistente (stessa email), aggiorna invece di duplicare", async () => {
-    prismaMock.candidate.findFirst.mockResolvedValue({ id: "candidate-existing", phone: "old" });
-    prismaMock.candidate.update.mockResolvedValue({ id: "candidate-existing" });
-
-    const result = await applySpontaneousApplicationAction(validPayload);
+    const result = await applySpontaneousApplicationAction({ ...validPayload, source: "sito Promotergroup" });
 
     expect(result).toEqual({ ok: true });
-    expect(prismaMock.candidate.update).toHaveBeenCalledTimes(1);
+    expect(prismaMock.candidate.update).not.toHaveBeenCalled();
     expect(prismaMock.candidate.create).not.toHaveBeenCalled();
+    expect(prismaMock.candidateNote.create).toHaveBeenCalledTimes(1);
   });
 
   it("validazione fallita: variabili d'ambiente org/user mancanti blocca l'azione senza toccare il DB", async () => {
@@ -135,12 +124,12 @@ describe("applySpontaneousApplicationAction", () => {
     const result = await applySpontaneousApplicationAction(validPayload);
 
     expect(result.ok).toBe(false);
-    expect(prismaMock.candidate.findFirst).not.toHaveBeenCalled();
+    expect(prismaMock.candidate.findMany).not.toHaveBeenCalled();
     expect(prismaMock.candidate.create).not.toHaveBeenCalled();
   });
 
   it("rate limit: oltre 10 richieste in 10 minuti dallo stesso IP vengono bloccate", async () => {
-    prismaMock.candidate.findFirst.mockResolvedValue(null);
+    prismaMock.candidate.findMany.mockResolvedValue([]);
     prismaMock.candidate.create.mockResolvedValue({ id: "candidate-x" });
 
     const results = [];
@@ -165,6 +154,7 @@ describe("applySpontaneousApplicationAction", () => {
 describe("applySpontaneousApplicationAction: CV di un'altra organizzazione", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    prismaMock.$transaction.mockImplementation(async (fn: any) => fn(prismaMock));
     ipCounter += 1;
     mockGetClientIp.mockReturnValue(`198.51.100.${ipCounter}`);
     process.env.PUBLIC_SPONTANEOUS_ORG_ID = ORG_ID;
@@ -177,7 +167,7 @@ describe("applySpontaneousApplicationAction: CV di un'altra organizzazione", () 
   });
 
   it("rifiuta un cvUrl con il prefisso di un'altra organizzazione e non scrive nulla", async () => {
-    prismaMock.candidate.findFirst.mockResolvedValue(null);
+    prismaMock.candidate.findMany.mockResolvedValue([]);
     const result = await applySpontaneousApplicationAction({ ...validPayload, cvUrl: "org-di-altri/file.pdf" });
     expect(result.ok).toBe(false);
     expect(prismaMock.candidate.create).not.toHaveBeenCalled();
@@ -185,7 +175,7 @@ describe("applySpontaneousApplicationAction: CV di un'altra organizzazione", () 
   });
 
   it("accetta un cvUrl con il prefisso della propria organizzazione", async () => {
-    prismaMock.candidate.findFirst.mockResolvedValue(null);
+    prismaMock.candidate.findMany.mockResolvedValue([]);
     prismaMock.candidate.create.mockResolvedValue({ id: "c1" });
     const result = await applySpontaneousApplicationAction({ ...validPayload, cvUrl: `${ORG_ID}/file.pdf` });
     expect(result.ok).toBe(true);

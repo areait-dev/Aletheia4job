@@ -6,6 +6,7 @@ import { CV_BUCKET, deleteCvFile } from "@/utils/cvStorage";
 import { CV_FILE_DELETE_EVENT } from "@/utils/cvFileCleanup";
 import { listBucketObjects } from "@/utils/storageList";
 import { parseOrphanMode, runOrphanCleanup } from "@/utils/cvOrphanCleanup";
+import { SUBMISSION_AUTHOR, submissionCvUrls } from "@/utils/publicSubmission";
 
 /** Nuovo tentativo di eliminazione di un CV quando l'eliminazione immediata (dopo la cancellazione del candidato) è fallita. */
 export const retryCvFileDelete = inngest.createFunction(
@@ -35,7 +36,9 @@ export const cleanupAbandonedCvUploads = inngest.createFunction(
         listObjects: async () => (await listBucketObjects(supabase, CV_BUCKET)).map((o) => ({ path: o.path, createdAt: o.createdAt })),
         listReferencedCvUrls: async () => {
           const rows = await dbUnscoped.candidate.findMany({ where: { cvUrl: { not: null } }, select: { cvUrl: true } });
-          return rows.map((x) => x.cvUrl as string);
+          // Anche i CV degli invii in attesa (o già decisi) sono collegati: non vanno ripuliti.
+          const submissions = await dbUnscoped.candidateNote.findMany({ where: { authorId: SUBMISSION_AUTHOR }, select: { content: true } });
+          return [...rows.map((x) => x.cvUrl as string), ...submissionCvUrls(submissions.map((n) => n.content))];
         },
         removePaths: async (paths) => {
           const { error } = await supabase.storage.from(CV_BUCKET).remove(paths);

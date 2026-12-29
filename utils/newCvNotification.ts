@@ -12,6 +12,8 @@ export async function notifyNewCv(params: {
   fullName: string;
   position: string;
   hasCv: boolean;
+  /** Email già in archivio: la scheda non è stata modificata. */
+  toVerify?: boolean;
 }) {
   if (params.organizationId !== process.env.PUBLIC_SPONTANEOUS_ORG_ID) return;
 
@@ -28,6 +30,7 @@ export async function notifyNewCv(params: {
     subject: `Nuova candidatura: ${params.fullName} (${params.position})`,
     html: `<div style="font-family:Arial,sans-serif;font-size:14px;color:#1f2937">
       <p><strong>${escapeHtml(params.fullName)}</strong> si è candidato per: ${escapeHtml(params.position)}.</p>
+      ${params.toVerify ? "<p>Candidato già in archivio: nuovi dati inviati, da verificare.</p>" : ""}
       <p>CV allegato: ${params.hasCv ? "sì" : "no"}.</p>
       <p><a href="${base}/archivio/${params.candidateId}">Apri la scheda del candidato (accesso richiesto)</a></p>
     </div>`,

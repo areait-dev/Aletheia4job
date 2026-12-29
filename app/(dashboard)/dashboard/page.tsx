@@ -7,6 +7,7 @@ import {
   getDocumentsAction,
   getAllJobsAction
 } from "@/utils/actions";
+import { getCandidatesToVerifyAction } from "@/utils/actions/submissions";
 import { 
   Users, 
   Briefcase, 
@@ -38,7 +39,8 @@ export default async function DashboardPage() {
     cycles,
     absences,
     documents,
-    jobs
+    jobs,
+    toVerify
   ] = await Promise.all([
     getCandidateStatsAction(),
     getEmployeesAction(),
@@ -46,7 +48,8 @@ export default async function DashboardPage() {
     getReviewCyclesAction(),
     getAbsencesAction({ from: new Date().toISOString() }),
     getDocumentsAction(),
-    getAllJobsAction()
+    getAllJobsAction(),
+    getCandidatesToVerifyAction()
   ]);
 
   const activeEmployees = employees.filter(e => e.status === "ACTIVE").length;
@@ -182,6 +185,20 @@ export default async function DashboardPage() {
           </h2>
           
           <div className="space-y-4">
+            {toVerify.length > 0 && (
+              <div className="glass-card rounded-[2rem] p-6 space-y-2 border-amber-300/30">
+                <div className="font-bold text-amber-900 dark:text-amber-300">Nuovi dati inviati, da verificare ({toVerify.length})</div>
+                <ul className="text-sm space-y-1">
+                  {toVerify.slice(0, 10).map((c) => (
+                    <li key={c.id}>
+                      <Link href={`/archivio/${c.id}`} className="underline hover:text-primary-strong">{c.name}</Link>
+                    </li>
+                  ))}
+                </ul>
+                {toVerify.length > 10 && <p className="text-xs text-muted-foreground">e altri {toVerify.length - 10}</p>}
+              </div>
+            )}
+
             {pendingAbsences > 0 && (
               <Link href="/presenze" className="glass-card rounded-[2rem] p-6 flex items-center gap-4 border-amber-300/30 hover:bg-amber-50/30 dark:hover:bg-amber-500/10 transition-all duration-200">
                 <div className="w-12 h-12 rounded-2xl bg-amber-500/15 backdrop-blur-sm text-amber-600 flex items-center justify-center shrink-0 ring-1 ring-amber-500/20">

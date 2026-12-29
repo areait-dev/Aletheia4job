@@ -167,7 +167,7 @@ describe("il controllo sulla sede non blocca le candidature valide", () => {
     ["tendina senza elenco", { locationInputType: "select", locationOptions: [] }, undefined, undefined],
   ])("%s", async (_name, job, sent, saved) => {
     const tx = {
-      candidate: { findFirst: vi.fn().mockResolvedValue(null), create: vi.fn().mockResolvedValue({ id: "c-1" }) },
+      candidate: { findMany: vi.fn().mockResolvedValue([]), create: vi.fn().mockResolvedValue({ id: "c-1" }) },
       application: { findUnique: vi.fn().mockResolvedValue(null), create: vi.fn().mockResolvedValue({ id: "a-1" }) },
     };
     prismaMock.job.findFirst.mockResolvedValue({ organizationId: "org-1", userId: "user-1", title: "Docente", sector: "IT", ...job });

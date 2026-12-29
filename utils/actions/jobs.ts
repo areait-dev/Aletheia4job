@@ -17,6 +17,7 @@ import { inngest } from "@/inngest/client";
 import { findSlugEntry } from "@/utils/jobSlug";
 import { getJobSlugMap } from "../publicJobSlugs";
 import { logger } from "../logger";
+import { isEmail, normalizeEmail, savePublicSubmission, withMinimumDuration } from "../publicSubmission";
 import { checkRateLimit, getClientIp } from "../rate-limiter";
 import { unstable_cache } from "next/cache";
 import { logFunnelEvent } from "./funnelEvents";
@@ -265,6 +266,10 @@ export async function getPublicJobByIdAction(id: string) {
 export async function applyToJobAction(values: {
   jobId: string; firstName: string; lastName: string; email: string; phone?: string; city: string; cvUrl?: string; source?: string; appliedLocation?: string;
 }) {
+  return withMinimumDuration(() => saveJobApplication(values));
+}
+
+async function saveJobApplication(values: Parameters<typeof applyToJobAction>[0]) {
   const clientIp = getClientIp();
   const rateLimit = checkRateLimit(`apply-to-job:${clientIp}`, 10, 10 * 60 * 1000);
   if (!rateLimit.allowed) {
@@ -300,97 +305,65 @@ export async function applyToJobAction(values: {
     }
 
     const { organizationId, userId: jobCreatorId } = job;
-    const emailLower = values.email.toLowerCase();
+    const emailLower = normalizeEmail(values.email);
+    if (!isEmail(emailLower)) return { ok: false, error: "Controlla l'indirizzo email." };
+    const person = {
+      firstName: String(values.firstName ?? "").trim(),
+      lastName: String(values.lastName ?? "").trim(),
+      phone: values.phone?.trim() || undefined,
+      city: String(values.city ?? "").trim(),
+    };
 
     setTenantContext({ organizationId, source: "system" });
 
-    // Il CV deve essere un file caricato per l'organizzazione dell'annuncio.
-    const existingForCv = values.cvUrl
-      ? await prisma.candidate.findFirst({
-          where: { email: { equals: emailLower, mode: 'insensitive' }, organizationId },
-          select: { cvUrl: true },
-        })
-      : null;
-    const cvCheck = validateCvForOrganization(values.cvUrl, organizationId, { existingCvUrl: existingForCv?.cvUrl });
+    // Il CV deve essere un file caricato per l'organizzazione dell'annuncio. Il controllo non
+    // dipende da chi è già in archivio, così l'esito non lo rivela.
+    const cvCheck = validateCvForOrganization(values.cvUrl, organizationId);
     if (!cvCheck.ok) return { ok: false, error: cvCheck.error };
     const cvValue = cvCheck.value;
 
-    // Operazioni DB atomiche in transazione
-    const result = await prisma.$transaction(async (tx) => {
-      // Find or create candidate
-      let candidate = await tx.candidate.findFirst({
-        where: { email: { equals: emailLower, mode: 'insensitive' }, organizationId }
-      });
-
-      if (candidate) {
-        candidate = await tx.candidate.update({
-          where: { id: candidate.id },
-          data: {
-            firstName: values.firstName,
-            lastName: values.lastName,
-            phone: values.phone || candidate.phone,
-            city: values.city,
-            role: job.title,
-            ...(cvValue ? { cvUrl: cvValue } : {}),
-          },
-        });
-      } else {
-        candidate = await tx.candidate.create({
-          data: {
-            firstName: values.firstName,
-            lastName: values.lastName,
-            email: emailLower,
-            phone: values.phone,
-            city: values.city,
-            role: job.title,
-            seniority: 'Mid',
-            sector: job.category || job.sector,
-            status: "Nuovo",
-            source: values.source || "Career Page",
-            organizationId,
-            userId: jobCreatorId,
-            cvUrl: cvValue,
-          },
-        });
-      }
-
-      // Check duplicate application
-      const existingApp = await tx.application.findUnique({
-        where: { candidateId_jobId: { candidateId: candidate.id, jobId: values.jobId } }
-      });
-
-      if (existingApp) {
-        throw new Error("DUPLICATE_APPLICATION");
-      }
-
-      // Create application record
-      const application = await tx.application.create({
-        data: {
-          candidateId: candidate.id,
-          jobId: values.jobId,
-          organizationId,
-          status: "Nuovo",
-          parsingStatus: cvValue ? "PENDING" : undefined,
-          appliedLocation: sedeRichiesta ? sede : undefined,
-        }
-      });
-
-      return { candidateId: candidate.id, applicationId: application.id };
+    const result = await savePublicSubmission(prisma, {
+      organizationId,
+      email: emailLower,
+      create: {
+        ...person,
+        role: job.title,
+        seniority: 'Mid',
+        sector: job.category || job.sector,
+        status: "Nuovo",
+        source: values.source || "Career Page",
+        userId: jobCreatorId,
+        cvUrl: cvValue,
+      },
+      submission: {
+        form: "annuncio",
+        data: person,
+        source: values.source,
+        cvUrl: cvValue,
+        jobTitle: job.title,
+        appliedLocation: sedeRichiesta ? sede : undefined,
+      },
+      application: { jobId: values.jobId, appliedLocation: sedeRichiesta ? sede : undefined },
     });
 
-    // CV parsing asincrono via Inngest
+    // CV parsing asincrono via Inngest, solo per un candidato nuovo. Negli altri casi si invia un
+    // evento che nessuno elabora: stesso lavoro, quindi stessi tempi di risposta.
     if (cvValue) {
       try {
-        await inngest.send({
-          name: "cv/process.requested",
-          data: {
-            applicationId: result.applicationId,
-            candidateId: result.candidateId,
-            jobId: values.jobId,
-            organizationId: job.organizationId,
-            cvUrl: cvValue,
-          },
-        });
+        await inngest.send(
+          result.isNew && result.applicationId
+            ? {
+                name: "cv/process.requested",
+                data: {
+                  applicationId: result.applicationId,
+                  candidateId: result.candidateId,
+                  jobId: values.jobId,
+                  organizationId: job.organizationId,
+                  cvUrl: cvValue,
+                },
+              }
+            : { name: "cv/submission.received", data: { candidateId: result.candidateId } },
+        );
       } catch (e) {
         logger.error("[applyToJobAction] Errore invio a Inngest", e);
       }
@@ -417,19 +390,16 @@ export async function applyToJobAction(values: {
     await notifyNewCv({
       organizationId,
       candidateId: result.candidateId,
-      fullName: `${values.firstName} ${values.lastName}`,
+      fullName: `${person.firstName} ${person.lastName}`,
       position: job.title,
       hasCv: Boolean(cvValue),
+      toVerify: !result.isNew,
     });
 
     return { ok: true };
   } catch (error) {
-    if (error instanceof Error && error.message === "DUPLICATE_APPLICATION") {
-      return { ok: false, error: "Hai già inviato una candidatura per questa posizione." };
-    }
     logger.error("[applyToJobAction] Errore critico durante l'invio", error);
-    const errorMessage = error instanceof Error ? error.message : "Errore interno del server";
-    return { ok: false, error: `Impossibile completare l'invio: ${errorMessage}` };
+    return { ok: false, error: "Si è verificato un errore durante l'invio. Riprova." };
   }
 }
 
