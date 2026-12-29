@@ -2,13 +2,14 @@
  * Seed random jobs for test@user.com
  * Run: npx tsx scripts/seed-test-user-jobs.ts <USER_ID>
  *
- * Deletes existing jobs for the user, then creates new ones in the last 2–3 months
+ * Deletes existing jobs for the user that have no applications, then creates new ones in the last 2–3 months
  * with multiple jobs per month (for realistic chart data).
  *
  * Get USER_ID from Clerk Dashboard → Users → test@user.com → User ID
  */
 
 import { PrismaClient } from '@prisma/client';
+import { deleteJobIfNoApplications } from '../utils/jobDeletion';
 
 const prisma = new PrismaClient();
 
@@ -88,9 +89,14 @@ async function main() {
     process.exit(1);
   }
 
-  // 1. Delete all existing jobs for this user
-  const deleted = await prisma.job.deleteMany({ where: { userId: clerkId } });
-  console.log(`\n🗑️  Deleted ${deleted.count} existing job(s) for test@user.com\n`);
+  // 1. Delete existing jobs for this user (those with applications are kept)
+  const existing = await prisma.job.findMany({ where: { userId: clerkId }, select: { id: true, organizationId: true } });
+  let deleted = 0;
+  for (const job of existing) {
+    const outcome = await prisma.$transaction((tx) => deleteJobIfNoApplications(tx, job));
+    if (outcome.status === 'deleted') deleted++;
+  }
+  console.log(`\n🗑️  Deleted ${deleted} existing job(s) for test@user.com, kept ${existing.length - deleted}\n`);
 
   // 2. Generate jobs in last 3 months only, with multiple per month
   const now = new Date();

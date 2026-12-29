@@ -21,6 +21,7 @@ import { unstable_cache } from "next/cache";
 import { logFunnelEvent } from "./funnelEvents";
 import { validateCvForOrganization } from "../cvStorage";
 import { PUBLIC_JOB_WHERE, jobVisibility } from "../publicJobs";
+import { deleteJobIfNoApplications } from "../jobDeletion";
 
 // Libreria OpenAI (compatibile con Groq)
 import OpenAI from 'openai';
@@ -155,7 +156,10 @@ export async function updateJobAction(jobId: string, values: Partial<CreateAndEd
   }
 }
 
-export type DeleteJobResult = { success: true } | { success: false; reason: "forbidden" | "error" };
+export type DeleteJobResult =
+  | { success: true }
+  | { success: false; reason: "forbidden" | "error" }
+  | { success: false; reason: "has_applications"; applications: number };
 
 export async function deleteJobAction(id: string): Promise<DeleteJobResult> {
   const { userId, organizationId, role } = await authenticateAndRedirect();
@@ -164,13 +168,19 @@ export async function deleteJobAction(id: string): Promise<DeleteJobResult> {
     return { success: false, reason: "forbidden" };
   }
   try {
-    await runWithTenantContext({ organizationId, userId, role, source: "session" }, () =>
+    const outcome = await runWithTenantContext({ organizationId, userId, role, source: "session" }, () =>
       prisma.$transaction(async (tx) => {
-        await tx.job.delete({ where: { id, organizationId } });
-        await createAuditLogEntry({ userId, organizationId, action: AuditAction.DELETE, entity: "job", entityId: id }, tx);
+        const result = await deleteJobIfNoApplications(tx, { id, organizationId });
+        if (result.status === "deleted") {
+          await createAuditLogEntry({ userId, organizationId, action: AuditAction.DELETE, entity: "job", entityId: id }, tx);
+        }
+        return result;
       })
     );
-    return { success: true };
+    if (outcome.status === "has_applications") {
+      return { success: false, reason: "has_applications", applications: outcome.applications };
+    }
+    return outcome.status === "deleted" ? { success: true } : { success: false, reason: "error" };
   } catch (error) {
     logger.error("Errore delete job", error, { jobId: id });
     return { success: false, reason: "error" };
