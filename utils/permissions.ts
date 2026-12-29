@@ -28,3 +28,14 @@ export function canApproveAbsence(role: MembershipRole): boolean {
 export function canManageMembers(role: MembershipRole): boolean {
   return role === MembershipRole.OWNER || role === MembershipRole.ADMIN;
 }
+
+
+/** Dipendenti, inserimento, presenze e assenze. */
+export function canViewStaff(role: MembershipRole): boolean {
+  return role === MembershipRole.OWNER || role === MembershipRole.ADMIN || role === MembershipRole.MANAGER;
+}
+
+/** Contatti privati dei dipendenti, motivo e tipo delle assenze che riguardano la salute. */
+export function canViewStaffPrivate(role: MembershipRole): boolean {
+  return role === MembershipRole.OWNER || role === MembershipRole.ADMIN;
+}

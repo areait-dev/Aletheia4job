@@ -6,6 +6,7 @@ import { getAbsencesAction } from "@/utils/actions/attendance";
 import { getCronofyEventsAction } from "@/utils/actions/cronofy";
 import CalendarClient from "@/components/CalendarClient";
 import { canWrite, getAuthContext } from "@/utils/authz";
+import { canViewStaff } from "@/utils/permissions";
 
 export default async function CalendarPage() {
   const auth = await getAuthContext();
@@ -40,7 +41,7 @@ export default async function CalendarPage() {
         </div>
       </div>
 
-      <CalendarClient interviews={interviews} absences={absences} cronofyEvents={cronofyEvents} canEdit={canEdit} />
+      <CalendarClient interviews={interviews} absences={absences} cronofyEvents={cronofyEvents} canEdit={canEdit} canSeeAbsences={!!auth && canViewStaff(auth.role)} />
     </div>
   );
 }

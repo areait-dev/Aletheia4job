@@ -2,21 +2,24 @@
 
 import prisma from "@/utils/db";
 import { AuditAction, OnboardingTaskStatus } from "@prisma/client";
-import { canWrite, createAuditLogEntry } from "@/utils/authz";
+import { createAuditLogEntry } from "@/utils/authz";
+import { canViewStaff } from "@/utils/permissions";
+import { staffSelect } from "@/utils/staffData";
 import { authenticateAndRedirect } from "./shared";
 
 export async function getOnboardingTasksAction() {
-  const { organizationId } = await authenticateAndRedirect();
+  const { organizationId, role } = await authenticateAndRedirect();
+  if (!canViewStaff(role)) return [];
   return prisma.onboardingTask.findMany({
     where: { organizationId },
-    include: { employee: true },
+    include: { employee: { select: staffSelect(role) } },
     orderBy: { createdAt: "desc" }
   });
 }
 
 export async function createOnboardingTaskAction(values: { employeeId: string; title: string; dueDate?: string; }) {
   const { userId, organizationId, role } = await authenticateAndRedirect();
-  if (!canWrite(role)) return { ok: false, error: "Non autorizzato" };
+  if (!canViewStaff(role)) return { ok: false, error: "Non autorizzato" };
 
   const task = await prisma.onboardingTask.create({
     data: {
@@ -34,7 +37,7 @@ export async function createOnboardingTaskAction(values: { employeeId: string; t
 
 export async function updateOnboardingTaskStatusAction(taskId: string, status: OnboardingTaskStatus) {
   const { userId, organizationId, role } = await authenticateAndRedirect();
-  if (!canWrite(role)) return { ok: false, error: "Non autorizzato" };
+  if (!canViewStaff(role)) return { ok: false, error: "Non autorizzato" };
 
   await prisma.onboardingTask.updateMany({
     where: { id: taskId, organizationId },
@@ -47,7 +50,7 @@ export async function updateOnboardingTaskStatusAction(taskId: string, status: O
 
 export async function deleteOnboardingTaskAction(taskId: string) {
   const { userId, organizationId, role } = await authenticateAndRedirect();
-  if (!canWrite(role)) return { ok: false, error: "Non autorizzato" };
+  if (!canViewStaff(role)) return { ok: false, error: "Non autorizzato" };
 
   await prisma.onboardingTask.deleteMany({
     where: { id: taskId, organizationId }

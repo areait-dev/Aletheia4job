@@ -268,7 +268,7 @@ export default function AttendanceClient({ employees, initialAbsences, initialAt
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-center gap-4">
                       <div className="w-12 h-12 rounded-2xl bg-background border flex items-center justify-center text-primary">
-                        {absenceTypeIcons[absence.type]}
+                        {absenceTypeIcons[absence.type] ?? <Calendar className="w-4 h-4" />}
                       </div>
                       <div>
                         <div className="flex items-center gap-2">
@@ -278,7 +278,7 @@ export default function AttendanceClient({ employees, initialAbsences, initialAt
                           </span>
                         </div>
                         <div className="text-sm text-muted-foreground mt-1 flex items-center gap-2">
-                          <span className="font-medium text-primary-strong uppercase text-[10px] tracking-widest">{absence.type}</span>
+                          <span className="font-medium text-primary-strong uppercase text-[10px] tracking-widest">{absence.type ?? "Assenza"}</span>
                           <span>•</span>
                           <span>Dal {new Date(absence.startDate).toLocaleDateString()} al {new Date(absence.endDate).toLocaleDateString()}</span>
                         </div>

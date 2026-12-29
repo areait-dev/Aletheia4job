@@ -39,9 +39,10 @@ type CalendarClientProps = {
   cronofyEvents?: any[];
   /** false per il ruolo di sola lettura: i controlli veri stanno sul server. */
   canEdit: boolean;
+  canSeeAbsences: boolean;
 };
 
-export default function CalendarClient({ interviews, absences, cronofyEvents = [], canEdit }: CalendarClientProps) {
+export default function CalendarClient({ interviews, absences, cronofyEvents = [], canEdit, canSeeAbsences }: CalendarClientProps) {
   const router = useRouter();
   const { toast } = useToast();
   const [view, setView] = useState<"list" | "month">("month");
@@ -145,7 +146,7 @@ export default function CalendarClient({ interviews, absences, cronofyEvents = [
         title: `Assenza: ${a.employee?.firstName || ''} ${a.employee?.lastName || ''}`,
         date: dayjs(a.startDate),
         endDate: dayjs(a.endDate),
-        category: a.type,
+        category: a.type ?? "ASSENZA",
         recruiter: null,
         location: null,
       })),
@@ -268,10 +269,12 @@ export default function CalendarClient({ interviews, absences, cronofyEvents = [
                 <span className="text-sm font-medium">Interviste</span>
                 <span className="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-600 flex items-center justify-center font-bold text-xs">{interviews.length}</span>
               </div>
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium">Assenze</span>
-                <span className="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-600 flex items-center justify-center font-bold text-xs">{absences.length}</span>
-              </div>
+              {canSeeAbsences && (
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-medium">Assenze</span>
+                  <span className="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-600 flex items-center justify-center font-bold text-xs">{absences.length}</span>
+                </div>
+              )}
               <div className="flex items-center justify-between">
                 <span className="text-sm font-medium">Extra (Cronofy)</span>
                 <span className="w-8 h-8 rounded-lg bg-purple-500/10 text-purple-600 flex items-center justify-center font-bold text-xs">{cronofyEvents?.length || 0}</span>

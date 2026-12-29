@@ -23,10 +23,14 @@ import {
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { isMultipostingEnabled } from "@/utils/featureFlags";
+import { getAuthContext } from "@/utils/authz";
+import { canViewStaff } from "@/utils/permissions";
 
 export const revalidate = 30;
 
 export default async function DashboardPage() {
+  const auth = await getAuthContext();
+  const seesStaff = !!auth && canViewStaff(auth.role);
   const [
     stats,
     employees,
@@ -115,7 +119,7 @@ export default async function DashboardPage() {
         {[
           { label: "Candidati Totali", value: stats.totalCandidates, icon: <Users />, color: "text-blue-600", bg: "bg-blue-500/10", href: "/archivio" },
           { label: "Posizioni Aperte", value: openPositions, icon: <Briefcase />, color: "text-indigo-600", bg: "bg-indigo-500/10", href: "/posizioni" },
-          { label: "Team Attivo", value: activeEmployees, icon: <Users />, color: "text-green-600", bg: "bg-green-500/10", href: "/dipendenti" },
+          ...(seesStaff ? [{ label: "Team Attivo", value: activeEmployees, icon: <Users />, color: "text-green-600", bg: "bg-green-500/10", href: "/dipendenti" }] : []),
           { label: "Documenti Firma", value: pendingSignatures, icon: <Files />, color: "text-amber-600", bg: "bg-amber-500/10", href: "/documenti" },
         ].map((s, idx) => (
           <Link key={idx} href={s.href} className="glass-card group rounded-2xl sm:rounded-[2.5rem] p-5 sm:p-8 flex flex-col gap-4 sm:gap-6 hover:border-primary/40 transition-all duration-300 hover:-translate-y-1">
