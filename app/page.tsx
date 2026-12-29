@@ -2,7 +2,8 @@ export const dynamic = 'force-dynamic';
 
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
-import { getPublicJobsAction, getPublicJobSlugMapAction } from '@/utils/actions';
+import { getPublicJobsAction } from '@/utils/actions';
+import { getPublicJobSlugMap } from '@/utils/publicJobSlugs';
 import { MapPin, Briefcase, Clock, Euro, Wifi, Search, ArrowRight } from 'lucide-react';
 import { SOCIAL_LINKS } from '@/utils/socialLinks';
 import Link from 'next/link';
@@ -36,7 +37,7 @@ export default async function CareersPage({
       location: searchParams.location,
       mode:     searchParams.mode,
     }),
-    getPublicJobSlugMapAction(),
+    getPublicJobSlugMap(),
   ]);
   const slugById = new Map(slugMap.map(e => [e.id, e.slug]));
 

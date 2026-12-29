@@ -14,7 +14,8 @@ import { AuditAction, Prisma } from "@prisma/client";
 import { canWrite, createAuditLogEntry } from "../authz";
 import { authenticateAndRedirect } from "./shared";
 import { inngest } from "@/inngest/client";
-import { buildJobSlugMap, findSlugEntry } from "@/utils/jobSlug";
+import { findSlugEntry } from "@/utils/jobSlug";
+import { getJobSlugMap } from "../publicJobSlugs";
 import { logger } from "../logger";
 import { checkRateLimit, getClientIp } from "../rate-limiter";
 import { unstable_cache } from "next/cache";
@@ -224,39 +225,13 @@ export async function getPublicJobsAction(params?: { sector?: string; location?:
   }
 }
 
-// Career page pubblica: aggrega job di TUTTE le organizzazioni per design (nessuna
-// sessione utente disponibile), quindi usa deliberatamente il client non scoped.
-// Stessa motivazione di cache di getPublicJobsAction sopra.
-const getCachedPublicJobSlugMap = unstable_cache(
-  async () => {
-    // Tutti gli annunci, anche chiusi: i loro indirizzi devono continuare a rispondere.
-    const jobs = await dbUnscoped.job.findMany({
-      where: {},
-      orderBy: [{ createdAt: "asc" }, { id: "asc" }],
-      select: { id: true, title: true },
-    });
-    return buildJobSlugMap(jobs);
-  },
-  ["public-job-slug-map-v2"],
-  { revalidate: 60, tags: ["public-jobs"] }
-);
-
-export async function getPublicJobSlugMapAction() {
-  try {
-    return await getCachedPublicJobSlugMap();
-  } catch (error) {
-    logger.error("Errore generazione slug annunci", error);
-    return [];
-  }
-}
-
 // Dall'indirizzo all'annuncio. Un indirizzo non più attuale (titolo cambiato, vecchi
 // link con l'id) porta all'annuncio giusto, con `canonicalSlug` diverso da quello chiesto.
 // null per indirizzi sconosciuti e per annunci mai pubblicati o in attesa.
 export async function resolvePublicJobSlugAction(
   slug: string,
 ): Promise<{ id: string; canonicalSlug: string; title: string; closed: boolean } | null> {
-  const entry = findSlugEntry(await getPublicJobSlugMapAction(), slug);
+  const entry = findSlugEntry(await getJobSlugMap(), slug);
   if (!entry) return null;
 
   // Lo stato si legge sempre aggiornato, fuori dalla cache degli indirizzi.
@@ -481,10 +456,6 @@ export async function updateApplicationStatusAction(applicationId: string, statu
   }
 }
 
-export async function getActiveJobsForFeed() {
-  return dbUnscoped.job.findMany({ where: { isActive: true }, orderBy: { postedAt: 'desc' } });
-}
-
 export async function getJobStatsBySourceAction() {
   const { organizationId } = await authenticateAndRedirect();
   try {
@@ -512,6 +483,8 @@ export async function generateJobDescriptionAction({
   experienceLevel: string;
   remoteType: string;
 }) {
+  const { role } = await authenticateAndRedirect();
+  if (!canWrite(role)) throw new Error("Non autorizzato");
   if (!process.env.GROQ_API_KEY) {
     throw new Error("Chiave API GROQ non configurata");
   }
