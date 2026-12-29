@@ -473,6 +473,8 @@ export async function generateJobDescriptionAction({
   experienceLevel: string;
   remoteType: string;
 }) {
+  const { role } = await authenticateAndRedirect();
+  if (!canWrite(role)) throw new Error("Non autorizzato");
   if (!process.env.GROQ_API_KEY) {
     throw new Error("Chiave API GROQ non configurata");
   }

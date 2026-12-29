@@ -9,6 +9,9 @@ import { revalidatePath } from "next/cache";
 import { parseCvWithAI, scoreCandidateWithAI } from "@/lib/aiCv";
 
 export async function parseCVAction(text: string) {
+  // Fuori dal try: il rimando al login non va intercettato. L'AI si chiama solo dopo i controlli.
+  const { role } = await authenticateAndRedirect();
+  if (!canWrite(role)) return null;
   try {
     return await parseCvWithAI(text);
   } catch (error) {
