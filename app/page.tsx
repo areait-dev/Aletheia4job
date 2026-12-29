@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { getPublicJobsAction } from '@/utils/actions';
 import { getPublicJobSlugMap } from '@/utils/publicJobSlugs';
+import { salaryRange } from '@/utils/salary';
 import { MapPin, Briefcase, Clock, Euro, Wifi, Search, ArrowRight } from 'lucide-react';
 import { SOCIAL_LINKS } from '@/utils/socialLinks';
 import Link from 'next/link';
@@ -149,7 +150,9 @@ export default async function CareersPage({
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-            {filtered.map((job, i) => (
+            {filtered.map((job, i) => {
+              const salary = salaryRange(job);
+              return (
               <Reveal key={job.id} delay={(i % 6) * 60} immediate={i < 3} className="h-full">
               <div
                 className="group relative h-full flex flex-col bg-white/70 dark:bg-background/70 backdrop-blur-md rounded-2xl overflow-hidden border border-white/40 dark:border-white/10 shadow-sm hover:border-primary/30 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-1 transition-all duration-300 cursor-pointer">
@@ -192,12 +195,12 @@ export default async function CareersPage({
                   <span className="flex items-center gap-1 px-2 py-1 rounded-full bg-muted/60 text-muted-foreground"><MapPin className="w-3 h-3" />{job.location}</span>
                   <span className="flex items-center gap-1 px-2 py-1 rounded-full bg-muted/60 text-muted-foreground"><Briefcase className="w-3 h-3" />{job.sector}</span>
                   {job.remoteType && <span className="flex items-center gap-1 px-2 py-1 rounded-full bg-muted/60 text-muted-foreground"><Wifi className="w-3 h-3" />{job.remoteType}</span>}
-                  {(job.salaryMin || job.salaryMax) && (
+                  {salary && (
                     <span className="flex items-center gap-1">
                       <Euro className="w-3 h-3" />
-                      {job.salaryMin && `${(job.salaryMin / 1000).toFixed(0)}k`}
-                      {job.salaryMin && job.salaryMax && " - "}
-                      {job.salaryMax && `${(job.salaryMax / 1000).toFixed(0)}k`}
+                      {salary.min !== undefined && `${(salary.min / 1000).toFixed(0)}k`}
+                      {salary.min !== undefined && salary.max !== undefined && " - "}
+                      {salary.max !== undefined && `${(salary.max / 1000).toFixed(0)}k`}
                     </span>
                   )}
                   {job.postedAt && (
@@ -226,7 +229,8 @@ export default async function CareersPage({
                 </div>
               </div>
               </Reveal>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>

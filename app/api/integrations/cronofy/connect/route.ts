@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getAuthContext, type AuthContext } from "@/utils/authz";
+import { canWrite, getAuthContext, type AuthContext } from "@/utils/authz";
 import { signState } from "@/utils/signedState";
 import { buildCronofyAuthorizeUrl } from "@/utils/integrations/cronofy";
 
@@ -51,6 +51,8 @@ export async function GET(req: NextRequest) {
     return authResult.response;
   }
   const { auth } = authResult;
+
+  if (!canWrite(auth.role)) return new NextResponse("forbidden", { status: 403 });
 
   const state = signState({
     userId: auth.userId,

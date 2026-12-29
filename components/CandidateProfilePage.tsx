@@ -20,6 +20,7 @@ import {
   updateCandidateAction, retryCvParsingAction, deleteCandidateAction,
   getMatchingJobsForCandidateAction, assignCandidateToJobAction,
 } from '@/utils/actions';
+import { positiveAmount } from '@/utils/salary';
 import { useToast } from './ui/use-toast';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { CandidateStatus } from '@/utils/types';
@@ -312,7 +313,7 @@ export default function CandidateProfilePage({ candidate, canDelete = false }: {
             <InfoRow label="Settore" value={candidate.sector} />
             <InfoRow label="Seniority" value={candidate.seniority} />
             {candidate.education && <InfoRow label="Titolo di Studio" value={candidate.education} />}
-            {candidate.expectedSalary && <InfoRow label="RAL Attesa" value={`€ ${candidate.expectedSalary.toLocaleString('it-IT')}`} />}
+            {positiveAmount(candidate.expectedSalary) !== undefined && <InfoRow label="RAL Attesa" value={`€ ${candidate.expectedSalary!.toLocaleString('it-IT')}`} />}
             <InfoRow label="Aggiunto il" value={new Date(candidate.createdAt).toLocaleDateString('it-IT')} />
           </div>
 
@@ -614,7 +615,7 @@ export default function CandidateProfilePage({ candidate, canDelete = false }: {
                       <div className="text-xs text-muted-foreground flex items-center gap-1">
                         <Clock className="w-3 h-3" />
                         {new Date(itv.scheduledAt).toLocaleString('it-IT', { dateStyle: 'medium', timeStyle: 'short' })}
-                        {itv.duration && ` · ${itv.duration} min`}
+                        {itv.duration != null && itv.duration > 0 && ` · ${itv.duration} min`}
                       </div>
                     </div>
                   </div>

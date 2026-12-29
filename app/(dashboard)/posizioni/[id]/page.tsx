@@ -56,7 +56,12 @@ export default async function JobDetailPage({ params }: { params: { id: string }
           >
             Modifica
           </Link>
-          <DeleteJobButton jobId={job.id} jobTitle={job.title} />
+          <DeleteJobButton
+            jobId={job.id}
+            jobTitle={job.title}
+            applicationsCount={applications.length}
+            closed={job.status === "Chiuso"}
+          />
         </div>
       </div>
 

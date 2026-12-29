@@ -4,7 +4,8 @@ import { revalidatePath } from "next/cache";
 import { createEmployeeAction, getEmployeesAction } from "@/utils/actions";
 import { Users, UserPlus, Building2, Calendar, Briefcase, Mail, CheckCircle2, Clock, User } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { canWrite, protectPageByRole } from "@/utils/authz";
+import { protectPageByRole } from "@/utils/authz";
+import { canManageOrg, canViewStaff } from "@/utils/permissions";
 
 const statusBadge: Record<string, string> = {
   ACTIVE:       "bg-green-500/15 text-green-600 border-green-200",
@@ -18,7 +19,8 @@ const statusLabel: Record<string, string> = {
 };
 
 async function EmployeesPage() {
-  await protectPageByRole(canWrite);
+  const { role } = await protectPageByRole(canViewStaff);
+  const canAdd = canManageOrg(role);
   const employees = await getEmployeesAction();
 
   const stats = {
@@ -76,29 +78,31 @@ async function EmployeesPage() {
       </div>
 
       {/* Add form */}
-      <div className="glass rounded-3xl p-6 space-y-4">
-        <h2 className="font-semibold text-primary flex items-center gap-2">
-          <UserPlus className="w-4 h-4" /> Aggiungi Dipendente
-        </h2>
-        <form action={createEmployee} className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <input name="firstName"   placeholder="Nome *"         required className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
-          <input name="lastName"    placeholder="Cognome *"      required className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
-          <input name="email"       type="email" placeholder="Email *" required className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
-          <input name="roleTitle"   placeholder="Ruolo *"        required className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
-          <input name="department"  placeholder="Dipartimento"            className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
-          <input name="managerName" placeholder="Manager diretto"         className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
-          <input name="hiredAt"     type="date"                           className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
-          <button type="submit" className="h-10 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary-hover transition-colors shadow-sm shadow-primary/20">
-            Aggiungi
-          </button>
-        </form>
-      </div>
+      {canAdd && (
+        <div className="glass rounded-3xl p-6 space-y-4">
+          <h2 className="font-semibold text-primary flex items-center gap-2">
+            <UserPlus className="w-4 h-4" /> Aggiungi Dipendente
+          </h2>
+          <form action={createEmployee} className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <input name="firstName"   placeholder="Nome *"         required className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+            <input name="lastName"    placeholder="Cognome *"      required className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+            <input name="email"       type="email" placeholder="Email *" required className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+            <input name="roleTitle"   placeholder="Ruolo *"        required className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+            <input name="department"  placeholder="Dipartimento"            className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+            <input name="managerName" placeholder="Manager diretto"         className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+            <input name="hiredAt"     type="date"                           className="h-10 rounded-xl border border-border bg-background/50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+            <button type="submit" className="h-10 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary-hover transition-colors shadow-sm shadow-primary/20">
+              Aggiungi
+            </button>
+          </form>
+        </div>
+      )}
 
       {/* Employees list */}
       <div className="space-y-3">
         {employees.length === 0 && (
           <div className="glass rounded-3xl p-12 text-center text-muted-foreground">
-            Nessun dipendente ancora. Aggiungine uno sopra.
+            Nessun dipendente ancora.{canAdd && " Aggiungine uno sopra."}
           </div>
         )}
         {employees.map(employee => (
@@ -119,7 +123,7 @@ async function EmployeesPage() {
               <div className="flex flex-wrap gap-x-4 gap-y-1 mt-1 text-xs text-muted-foreground">
                 <span className="flex items-center gap-1"><Briefcase className="w-3 h-3" />{employee.roleTitle}</span>
                 {employee.department && <span className="flex items-center gap-1"><Building2 className="w-3 h-3" />{employee.department}</span>}
-                <span className="flex items-center gap-1"><Mail className="w-3 h-3" />{employee.email}</span>
+                {employee.email && <span className="flex items-center gap-1"><Mail className="w-3 h-3" />{employee.email}</span>}
                 {employee.hiredAt && (
                   <span className="flex items-center gap-1">
                     <Calendar className="w-3 h-3" />

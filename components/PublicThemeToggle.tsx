@@ -12,11 +12,15 @@ import { isDashboardRoute, isEmbedRoute } from '@/utils/publicRouteSegments';
 // fluttuante, così ogni pagina pubblica ha sempre un modo di cambiare tema.
 const HAS_OWN_TOGGLE_PREFIXES = ['/offerte-di-lavoro', '/registrazione'];
 
+export function hasGlobalThemeToggle(pathname: string): boolean {
+  if (isDashboardRoute(pathname) || isEmbedRoute(pathname)) return false;
+  return !HAS_OWN_TOGGLE_PREFIXES.some(p => pathname.startsWith(p));
+}
+
 export default function PublicThemeToggle() {
   const pathname = usePathname() || '/';
 
-  if (isDashboardRoute(pathname) || isEmbedRoute(pathname)) return null;
-  if (HAS_OWN_TOGGLE_PREFIXES.some(p => pathname.startsWith(p))) return null;
+  if (!hasGlobalThemeToggle(pathname)) return null;
 
   return (
     // In alto, non in basso: in dev il floating button di React Query Devtools

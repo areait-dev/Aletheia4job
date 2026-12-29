@@ -1,5 +1,7 @@
 export const dynamic = 'force-dynamic';
 
+import { protectPageByRole } from "@/utils/authz";
+import { canViewStaff } from "@/utils/permissions";
 import { getEmployeesAction, getAbsencesAction, getAttendanceEntriesAction } from "@/utils/actions";
 import AttendanceClient from "@/components/AttendanceClient";
 import { 
@@ -13,6 +15,7 @@ import {
 } from "lucide-react";
 
 export default async function AttendancePage() {
+  await protectPageByRole(canViewStaff);
   const [employees, absences, attendance] = await Promise.all([
     getEmployeesAction(),
     getAbsencesAction(),

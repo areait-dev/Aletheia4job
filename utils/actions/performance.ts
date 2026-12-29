@@ -3,10 +3,13 @@
 import prisma from "@/utils/db";
 import { AuditAction, ReviewCycleStatus } from "@prisma/client";
 import { canManageMembers, createAuditLogEntry } from "../authz";
+import { canManageOrg } from "../permissions";
+import { staffSelect } from "../staffData";
 import { authenticateAndRedirect } from "./shared";
 
 export async function getReviewCyclesAction() {
-  const { organizationId } = await authenticateAndRedirect();
+  const { organizationId, role } = await authenticateAndRedirect();
+  if (!canManageOrg(role)) return [];
   return prisma.reviewCycle.findMany({ where: { organizationId }, orderBy: { createdAt: "desc" } });
 }
 
@@ -35,6 +38,7 @@ export async function createEmployeeReviewAction(values: { employeeId: string; r
 }
 
 export async function getReviewsAction(reviewCycleId?: string) {
-  const { organizationId } = await authenticateAndRedirect();
-  return prisma.review.findMany({ where: { organizationId, ...(reviewCycleId ? { reviewCycleId } : {}) }, include: { employee: true, reviewCycle: true }, orderBy: { createdAt: "desc" } });
+  const { organizationId, role } = await authenticateAndRedirect();
+  if (!canManageOrg(role)) return [];
+  return prisma.review.findMany({ where: { organizationId, ...(reviewCycleId ? { reviewCycleId } : {}) }, include: { employee: { select: staffSelect(role) }, reviewCycle: true }, orderBy: { createdAt: "desc" } });
 }

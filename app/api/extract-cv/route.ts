@@ -1,10 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Groq } from 'groq-sdk';
+import { canWrite, getAuthContext } from '@/utils/authz';
 
 export const dynamic = 'force-dynamic';
 
 export async function POST(req: NextRequest) {
   try {
+    // Controllo prima di leggere il corpo e di chiamare l'AI, che ha un costo.
+    const auth = await getAuthContext();
+    if (!auth) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    if (!canWrite(auth.role)) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+
     const apiKey = process.env.GROQ_API_KEY;
     if (!apiKey) {
       return NextResponse.json({ error: 'GROQ_API_KEY non configurata nel file .env' }, { status: 500 });

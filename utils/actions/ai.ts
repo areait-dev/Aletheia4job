@@ -5,20 +5,7 @@ import { authenticateAndRedirect } from "./shared";
 import { canWrite } from "../authz";
 import { inngest } from "@/inngest/client";
 import { revalidatePath } from "next/cache";
-import { parseCvWithAI } from "@/lib/aiCv";
 import { processAICandidateAnalysis } from "../aiAnalysis";
-
-export async function parseCVAction(text: string) {
-  // Fuori dal try: il rimando al login non va intercettato. L'AI si chiama solo dopo i controlli.
-  const { role } = await authenticateAndRedirect();
-  if (!canWrite(role)) return null;
-  try {
-    return await parseCvWithAI(text);
-  } catch (error) {
-    console.error("Errore AI CV Parsing:", error);
-    return null;
-  }
-}
 
 export async function calculateMatchingScoreAction(candidateId: string, jobId: string) {
   try {

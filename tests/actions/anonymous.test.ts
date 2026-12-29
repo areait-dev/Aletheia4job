@@ -64,7 +64,7 @@ describe("chiamata anonima alle funzioni server", () => {
     expect(riservate.length).toBeGreaterThan(55);
     const nomi = actions.map(([name]) => name);
     for (const name of PUBBLICHE) expect(nomi).toContain(name);
-    for (const name of ["getActiveJobsForFeed", "getPublicJobSlugMapAction", "processAICandidateAnalysis"]) {
+    for (const name of ["getActiveJobsForFeed", "getPublicJobSlugMapAction", "processAICandidateAnalysis", "parseCVAction"]) {
       expect(nomi).not.toContain(name);
     }
   });
@@ -79,17 +79,11 @@ describe("chiamata anonima alle funzioni server", () => {
 
 describe("funzioni AI", () => {
   const perNome = Object.fromEntries(actions);
-  it.each(["parseCVAction", "generateJobDescriptionAction"])("%s: il ruolo di sola lettura non chiama l'AI", async (name) => {
+  it.each(["generateJobDescriptionAction"])("%s: il ruolo di sola lettura non chiama l'AI", async (name) => {
     process.env.GROQ_API_KEY = "finta";
     m.auth.mockResolvedValue({ userId: "u", organizationId: "o", role: MembershipRole.VIEWER });
     await perNome[name]({ title: "t" }).catch((e: Error) => expect(e.message).toBe("Non autorizzato"));
     expect(m.ai).not.toHaveBeenCalled();
-  });
-
-  it("parseCVAction: chi può scrivere la usa come prima", async () => {
-    m.auth.mockResolvedValue({ userId: "u", organizationId: "o", role: MembershipRole.RECRUITER });
-    m.ai.mockResolvedValue({ firstName: "Ada" });
-    expect(await perNome.parseCVAction("testo")).toEqual({ firstName: "Ada" });
   });
 });
 

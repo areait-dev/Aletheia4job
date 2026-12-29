@@ -237,6 +237,12 @@ export type JobType = {
   postToJooble: boolean;
 };
 
+// Campo lasciato vuoto: si salva vuoto (null), non 0 come farebbe la sola conversione a numero.
+const optionalAmount = z.preprocess(
+  (value) => (typeof value === 'string' && value.trim() === '' ? null : value),
+  z.coerce.number().nullable().optional(),
+);
+
 const jobFieldsSchema = z.object({
   title: z.string().min(2, {
     message: 'Il titolo deve essere di almeno 2 caratteri.',
@@ -255,9 +261,9 @@ const jobFieldsSchema = z.object({
   requirements: z.string().min(10, {
     message: 'I requisiti devono essere di almeno 10 caratteri.',
   }),
-  salary: z.coerce.number().optional().nullable(),
-  salaryMin: z.coerce.number().optional().nullable(),
-  salaryMax: z.coerce.number().optional().nullable(),
+  salary: optionalAmount,
+  salaryMin: optionalAmount,
+  salaryMax: optionalAmount,
   salaryCurrency: z.string().optional().nullable(),
   salaryInterval: z.string().optional().nullable(),
   salaryText: z.string().optional().nullable(),

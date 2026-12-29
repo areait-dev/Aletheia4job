@@ -11,6 +11,7 @@ import { Download, FileText, Table } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import { useQueryClient } from "@tanstack/react-query";
 import { CandidateType } from "@/utils/types";
+import { positiveAmount } from '@/utils/salary';
 
 function DownloadDropdown() {
   const { toast } = useToast();
@@ -39,7 +40,7 @@ function DownloadDropdown() {
       Seniority: c.seniority,
       Scolarità: c.education || '',
       Settore: c.sector,
-      RAL: c.expectedSalary || 0,
+      RAL: positiveAmount(c.expectedSalary) ?? '',
       Stato: c.status,
       Note: c.notes || '',
       Data_Inserimento: new Date(c.createdAt).toLocaleDateString('it-IT')

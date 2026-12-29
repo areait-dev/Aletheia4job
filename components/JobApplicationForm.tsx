@@ -200,7 +200,7 @@ export default function JobApplicationForm({ jobId, jobTitle, locationInputType,
               <FormItem>
                 <FormLabel>Nome<RequiredMark /></FormLabel>
                 <FormControl>
-                  <Input placeholder="Mario" aria-required="true" {...field} />
+                  <Input autoComplete="given-name" placeholder="Mario" aria-required="true" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -213,7 +213,7 @@ export default function JobApplicationForm({ jobId, jobTitle, locationInputType,
               <FormItem>
                 <FormLabel>Cognome<RequiredMark /></FormLabel>
                 <FormControl>
-                  <Input placeholder="Rossi" aria-required="true" {...field} />
+                  <Input autoComplete="family-name" placeholder="Rossi" aria-required="true" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -228,7 +228,7 @@ export default function JobApplicationForm({ jobId, jobTitle, locationInputType,
             <FormItem>
               <FormLabel>Email<RequiredMark /></FormLabel>
               <FormControl>
-                <Input type="email" placeholder="mario.rossi@esempio.it" aria-required="true" {...field} />
+                <Input type="email" autoComplete="email" placeholder="mario.rossi@esempio.it" aria-required="true" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -243,7 +243,7 @@ export default function JobApplicationForm({ jobId, jobTitle, locationInputType,
               <FormItem>
                 <FormLabel>Telefono (opzionale)</FormLabel>
                 <FormControl>
-                  <Input placeholder="+39 333 1234567" {...field} />
+                  <Input autoComplete="tel" placeholder="+39 333 1234567" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>

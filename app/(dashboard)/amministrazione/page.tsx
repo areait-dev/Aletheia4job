@@ -16,6 +16,7 @@ import {
 } from "@/utils/actions";
 import { canAccessAdmin, protectPageByRole } from "@/utils/authz";
 import { isMultipostingEnabled } from "@/utils/featureFlags";
+import { canAssignRole } from "@/utils/memberRules";
 
 const roles = Object.values(MembershipRole);
 const auditActions = Object.values(AuditAction);
@@ -37,6 +38,7 @@ async function AdminPage({
     toDate: searchParams?.toDate || undefined,
   });
   const canManage = context.role === MembershipRole.OWNER || context.role === MembershipRole.ADMIN;
+  const assignableRoles = roles.filter((role) => canAssignRole(context.role, role));
 
   async function updateRole(formData: FormData) {
     "use server";
@@ -96,11 +98,12 @@ async function AdminPage({
           />
           <select
             name="role"
+            aria-label="Ruolo da assegnare con l'invito"
             defaultValue={MembershipRole.RECRUITER}
             className="h-9 rounded-md border bg-background px-3 text-sm"
             disabled={!canManage}
           >
-            {roles.map((role) => (
+            {assignableRoles.map((role) => (
               <option key={role} value={role}>
                 {role}
               </option>
@@ -172,11 +175,12 @@ async function AdminPage({
               </div>
               <select
                 name="role"
+                aria-label={`Ruolo del membro ${member.userId}`}
                 defaultValue={member.role}
                 className="h-9 rounded-md border bg-background px-3 text-sm"
-                disabled={!canManage}
+                disabled={!canManage || !canAssignRole(context.role, member.role)}
               >
-                {roles.map((role) => (
+                {(canAssignRole(context.role, member.role) ? assignableRoles : roles).map((role) => (
                   <option value={role} key={role}>
                     {role}
                   </option>
@@ -185,7 +189,7 @@ async function AdminPage({
               <button
                 type="submit"
                 className="h-9 rounded-md border px-3 text-sm font-medium"
-                disabled={!canManage}
+                disabled={!canManage || !canAssignRole(context.role, member.role)}
               >
                 Save
               </button>
@@ -266,6 +270,7 @@ async function AdminPage({
           />
           <select
             name="action"
+            aria-label="Tipo di azione"
             defaultValue={searchParams?.action ?? ""}
             className="h-9 rounded-md border bg-background px-3 text-sm"
           >
@@ -278,12 +283,14 @@ async function AdminPage({
           </select>
           <input
             name="fromDate"
+            aria-label="Dalla data"
             type="date"
             defaultValue={searchParams?.fromDate ?? ""}
             className="h-9 rounded-md border bg-background px-3 text-sm"
           />
           <input
             name="toDate"
+            aria-label="Alla data"
             type="date"
             defaultValue={searchParams?.toDate ?? ""}
             className="h-9 rounded-md border bg-background px-3 text-sm"

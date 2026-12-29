@@ -2,8 +2,18 @@
 
 import dayjs from "dayjs";
 import { authenticateAndRedirect } from "./shared";
+import { canWrite } from "../permissions";
 import prisma from "@/utils/db";
 import { cronofyReadManagedEvents, getCronofyAccessTokenForUser } from "../integrations/cronofy";
+
+// L'elenco identifica un evento con l'id di Cronofy quando c'è, altrimenti con quello locale:
+// vanno cercati entrambi, e solo fra gli eventi di chi sta chiedendo.
+// Non esportata: in un file "use server" sarebbe richiamabile dal browser.
+function findOwnEvent(eventId: string, organizationId: string, userId: string) {
+  return prisma.calendarEvent.findFirst({
+    where: { organizationId, userId, OR: [{ id: eventId }, { cronofyEventId: eventId }] },
+  });
+}
 
 export async function getCronofyEventsAction() {
   const { userId, organizationId } = await authenticateAndRedirect();
@@ -51,13 +61,19 @@ export async function getCronofyEventsAction() {
         end: event.endDate.toISOString(),
         deleted: false,
         calendarId: null,
+        description: event.description ?? "",
+        editable: true,
       }));
     } catch (e) {
       console.warn("Database locale non ancora pronto:", e);
     }
 
     // 3. Unione senza duplicati
-    const merged = [...cronofyEventsList];
+    // Lo stesso evento può arrivare da entrambe le parti: vale una volta, con i dati salvati qui.
+    const merged = cronofyEventsList.map((event) => {
+      const local = localMapped.find((le) => le.id === event.id);
+      return local ? { ...event, description: local.description, editable: true } : event;
+    });
     localMapped.forEach(le => {
       if (!merged.find(me => me.id === le.id)) {
         merged.push(le);
@@ -77,7 +93,8 @@ export async function createCronofyEventAction(data: {
   start: string;
   end: string;
 }) {
-  const { userId, organizationId } = await authenticateAndRedirect();
+  const { userId, organizationId, role } = await authenticateAndRedirect();
+  if (!canWrite(role)) return { success: false, message: "Il tuo ruolo consente solo la lettura del calendario." };
   
   const cronofyData = await getCronofyAccessTokenForUser({ organizationId, userId });
   if (!cronofyData || !cronofyData.account.calendarId) {
@@ -138,23 +155,12 @@ export async function createCronofyEventAction(data: {
 }
 
 export async function deleteCronofyEventAction(eventId: string) {
-  const { userId, organizationId } = await authenticateAndRedirect();
+  const { userId, organizationId, role } = await authenticateAndRedirect();
+  if (!canWrite(role)) return { success: false, message: "Il tuo ruolo consente solo la lettura del calendario." };
   
   try {
     // 1. Cerca l'evento nel DB locale
-    const event = await prisma.calendarEvent.findUnique({
-      where: { id: eventId }
-    });
-
-    if (!event) {
-      // Potrebbe essere un ID di Cronofy direttamente? Proviamo a cercare per cronofyEventId
-      const eventByCronofyId = await prisma.calendarEvent.findUnique({
-        where: { cronofyEventId: eventId }
-      });
-      if (!eventByCronofyId) return { success: false, message: "Evento non trovato." };
-    }
-
-    const targetEvent = event || await prisma.calendarEvent.findUnique({ where: { cronofyEventId: eventId } });
+    const targetEvent = await findOwnEvent(eventId, organizationId, userId);
     if (!targetEvent) return { success: false, message: "Evento non trovato." };
 
     // 2. Tenta l'eliminazione su Cronofy se abbiamo il token e l'ID
@@ -190,12 +196,16 @@ export async function updateCronofyEventAction(eventId: string, data: {
   start: string;
   end: string;
 }) {
-  const { userId, organizationId } = await authenticateAndRedirect();
+  const { userId, organizationId, role } = await authenticateAndRedirect();
+  if (!canWrite(role)) return { success: false, message: "Il tuo ruolo consente solo la lettura del calendario." };
   
   try {
     // 1. Aggiorna DB locale
+    const existing = await findOwnEvent(eventId, organizationId, userId);
+    if (!existing) return { success: false, message: "Evento non trovato." };
+
     const localEvent = await prisma.calendarEvent.update({
-      where: { id: eventId },
+      where: { id: existing.id },
       data: {
         title: data.summary,
         description: data.description || "",

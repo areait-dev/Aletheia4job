@@ -1,5 +1,7 @@
 export const dynamic = 'force-dynamic';
 
+import { protectPageByRole } from "@/utils/authz";
+import { canViewStaff } from "@/utils/permissions";
 import { revalidatePath } from "next/cache";
 import {
   createOnboardingTaskAction, getEmployeesAction,
@@ -18,6 +20,7 @@ const statusConfig: Record<string, { label: string; icon: React.ReactNode; cls: 
 };
 
 async function OnboardingPage() {
+  await protectPageByRole(canViewStaff);
   const [employees, tasks] = await Promise.all([getEmployeesAction(), getOnboardingTasksAction()]);
 
   const stats = {

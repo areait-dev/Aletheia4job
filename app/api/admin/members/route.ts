@@ -7,6 +7,7 @@ import {
   getAuthContext,
   type AuthContext,
 } from "@/utils/authz";
+import { canAssignRole, isMembershipRole, roleChangeError } from "@/utils/memberRules";
 
 export const dynamic = "force-dynamic";
 
@@ -50,6 +51,10 @@ export async function GET() {
   if (!authResult.ok) return authResult.response;
   const { auth } = authResult;
 
+  if (!canManageMembers(auth.role)) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
+
   const members = await prisma.membership.findMany({
     where: { organizationId: auth.organizationId },
     orderBy: [{ role: "asc" }, { createdAt: "asc" }],
@@ -68,7 +73,7 @@ export async function PATCH(request: Request) {
   }
 
   const body = await request.json().catch(() => null) as { membershipId?: string; role?: MembershipRole } | null;
-  if (!body?.membershipId || !body.role) {
+  if (!body?.membershipId || !isMembershipRole(body.role)) {
     return NextResponse.json({ error: "membershipId and role are required" }, { status: 400 });
   }
 
@@ -79,6 +84,9 @@ export async function PATCH(request: Request) {
     },
   });
   if (!membership) return NextResponse.json({ error: "Member not found" }, { status: 404 });
+
+  const refused = roleChangeError(auth, membership, body.role);
+  if (refused) return NextResponse.json({ error: refused }, { status: 403 });
 
   const updated = await prisma.membership.update({
     where: { id: body.membershipId },
@@ -107,8 +115,11 @@ export async function POST(request: Request) {
   }
 
   const body = await request.json().catch(() => null) as { email?: string; role?: MembershipRole } | null;
-  if (!body?.email || !body.role) {
+  if (!body?.email || !isMembershipRole(body.role)) {
     return NextResponse.json({ error: "email and role are required" }, { status: 400 });
+  }
+  if (!canAssignRole(auth.role, body.role)) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
   const normalizedEmail = body.email.trim().toLowerCase();
   if (!normalizedEmail.includes("@")) {

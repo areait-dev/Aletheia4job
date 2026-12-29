@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/utils/db";
 import { DocumentSignatureStatus } from "@prisma/client";
-import { getAuthContext, canWrite, type AuthContext } from "@/utils/authz";
+import { getAuthContext, canManageOrg, type AuthContext } from "@/utils/authz";
 import { sendSignatureRequest } from "@/utils/integrations/dropboxSign";
 
 export const dynamic = "force-dynamic";
@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
   if (!authResult.ok) return authResult.response;
   const { auth } = authResult;
 
-  if (!canWrite(auth.role)) return new NextResponse("forbidden", { status: 403 });
+  if (!canManageOrg(auth.role)) return new NextResponse("forbidden", { status: 403 });
 
   const body = await req.json().catch(() => null);
   const documentId = body?.documentId as string | undefined;

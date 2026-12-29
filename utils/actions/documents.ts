@@ -3,12 +3,13 @@
 import prisma from "@/utils/db";
 import { AuditAction } from "@prisma/client";
 import { canAccessDocuments, createAuditLogEntry } from "../authz";
+import { staffSelect } from "../staffData";
 import { authenticateAndRedirect } from "./shared";
 
 export async function getDocumentsAction() {
   const { organizationId, role } = await authenticateAndRedirect();
   if (!canAccessDocuments(role)) return [];
-  return prisma.document.findMany({ where: { organizationId }, include: { employee: true }, orderBy: { createdAt: "desc" } });
+  return prisma.document.findMany({ where: { organizationId }, include: { employee: { select: staffSelect(role) } }, orderBy: { createdAt: "desc" } });
 }
 
 export async function createDocumentAction(values: { title: string; fileUrl: string; employeeId?: string; }) {

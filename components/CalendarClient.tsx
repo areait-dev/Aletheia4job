@@ -37,9 +37,12 @@ type CalendarClientProps = {
   interviews: any[];
   absences: any[];
   cronofyEvents?: any[];
+  /** false per il ruolo di sola lettura: i controlli veri stanno sul server. */
+  canEdit: boolean;
+  canSeeAbsences: boolean;
 };
 
-export default function CalendarClient({ interviews, absences, cronofyEvents = [] }: CalendarClientProps) {
+export default function CalendarClient({ interviews, absences, cronofyEvents = [], canEdit, canSeeAbsences }: CalendarClientProps) {
   const router = useRouter();
   const { toast } = useToast();
   const [view, setView] = useState<"list" | "month">("month");
@@ -119,7 +122,7 @@ export default function CalendarClient({ interviews, absences, cronofyEvents = [
   const handleEditClick = (event: any) => {
     setEditingEvent(event);
     setSummary(event.title);
-    setDescription(""); // Se vogliamo la descrizione dovremmo passarla nel memo
+    setDescription(event.description ?? "");
     setStartDate(event.date.format("YYYY-MM-DDTHH:mm"));
     setEndDate(event.endDate ? event.endDate.format("YYYY-MM-DDTHH:mm") : event.date.add(1, 'hour').format("YYYY-MM-DDTHH:mm"));
     setIsAddingEvent(true);
@@ -143,7 +146,7 @@ export default function CalendarClient({ interviews, absences, cronofyEvents = [
         title: `Assenza: ${a.employee?.firstName || ''} ${a.employee?.lastName || ''}`,
         date: dayjs(a.startDate),
         endDate: dayjs(a.endDate),
-        category: a.type,
+        category: a.type ?? "ASSENZA",
         recruiter: null,
         location: null,
       })),
@@ -154,6 +157,8 @@ export default function CalendarClient({ interviews, absences, cronofyEvents = [
         date: dayjs(e.start),
         endDate: e.end ? dayjs(e.end) : null,
         category: "CALENDAR",
+        description: e.description,
+        editable: e.editable,
         recruiter: null,
         location: null,
       }))
@@ -198,6 +203,7 @@ export default function CalendarClient({ interviews, absences, cronofyEvents = [
           <Button 
             variant="ghost" 
             size="icon" 
+            aria-label="Mese precedente"
             onClick={() => setCurrentMonth(prev => prev.subtract(1, 'month'))}
           >
             <ChevronLeft className="w-5 h-5" />
@@ -208,6 +214,7 @@ export default function CalendarClient({ interviews, absences, cronofyEvents = [
           <Button 
             variant="ghost" 
             size="icon" 
+            aria-label="Mese successivo"
             onClick={() => setCurrentMonth(prev => prev.add(1, 'month'))}
           >
             <ChevronRight className="w-5 h-5" />
@@ -249,13 +256,15 @@ export default function CalendarClient({ interviews, absences, cronofyEvents = [
       <div className="grid lg:grid-cols-4 gap-8">
         {/* Sidebar */}
         <div className="lg:col-span-1 space-y-6">
-          <Button 
-            onClick={() => setIsAddingEvent(true)}
-            className="w-full h-14 rounded-2xl shadow-lg shadow-primary/20 flex items-center gap-2 text-lg font-bold"
-          >
-            <Plus className="w-5 h-5" />
-            Nuovo Impegno
-          </Button>
+          {canEdit && (
+            <Button 
+              onClick={() => setIsAddingEvent(true)}
+              className="w-full h-14 rounded-2xl shadow-lg shadow-primary/20 flex items-center gap-2 text-lg font-bold"
+            >
+              <Plus className="w-5 h-5" />
+              Nuovo Impegno
+            </Button>
+          )}
 
           <div className="glass rounded-3xl p-6">
             <h3 className="font-bold text-sm uppercase tracking-widest text-muted-foreground mb-4">Riepilogo</h3>
@@ -264,10 +273,12 @@ export default function CalendarClient({ interviews, absences, cronofyEvents = [
                 <span className="text-sm font-medium">Interviste</span>
                 <span className="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-600 flex items-center justify-center font-bold text-xs">{interviews.length}</span>
               </div>
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium">Assenze</span>
-                <span className="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-600 flex items-center justify-center font-bold text-xs">{absences.length}</span>
-              </div>
+              {canSeeAbsences && (
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-medium">Assenze</span>
+                  <span className="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-600 flex items-center justify-center font-bold text-xs">{absences.length}</span>
+                </div>
+              )}
               <div className="flex items-center justify-between">
                 <span className="text-sm font-medium">Extra (Cronofy)</span>
                 <span className="w-8 h-8 rounded-lg bg-purple-500/10 text-purple-600 flex items-center justify-center font-bold text-xs">{cronofyEvents?.length || 0}</span>
@@ -403,12 +414,13 @@ export default function CalendarClient({ interviews, absences, cronofyEvents = [
                               </div>
                             </div>
                             
-                            {event.type === "CRONOFY" && (
+                            {canEdit && event.type === "CRONOFY" && event.editable && (
                               <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-all">
                                 <Button 
                                   variant="ghost" 
                                   size="icon" 
                                   className="text-primary-strong hover:text-primary-strong hover:bg-primary/10 rounded-xl"
+                                  aria-label="Modifica evento"
                                   onClick={() => handleEditClick(event)}
                                 >
                                   <Pencil className="w-4 h-4" />
@@ -417,6 +429,7 @@ export default function CalendarClient({ interviews, absences, cronofyEvents = [
                                   variant="ghost" 
                                   size="icon" 
                                   className="text-destructive hover:text-destructive hover:bg-destructive/10 rounded-xl"
+                                  aria-label="Elimina evento"
                                   onClick={() => handleDeleteEvent(event.id)}
                                 >
                                   <Trash2 className="w-4 h-4" />

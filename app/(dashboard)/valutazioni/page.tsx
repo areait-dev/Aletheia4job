@@ -1,5 +1,7 @@
 export const dynamic = 'force-dynamic';
 
+import { protectPageByRole } from "@/utils/authz";
+import { canManageOrg } from "@/utils/permissions";
 import { revalidatePath } from "next/cache";
 import {
   createEmployeeReviewAction, createReviewCycleAction,
@@ -29,6 +31,7 @@ function StarRating({ score }: { score: number | null }) {
 }
 
 async function PerformancePage() {
+  await protectPageByRole(canManageOrg);
   const [cycles, employees, reviews] = await Promise.all([
     getReviewCyclesAction(), getEmployeesAction(), getReviewsAction(),
   ]);

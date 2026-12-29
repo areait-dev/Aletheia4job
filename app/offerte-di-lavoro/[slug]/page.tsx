@@ -16,6 +16,7 @@ import { SOCIAL_LINKS } from '@/utils/socialLinks';
 import ApplyClickCta from '@/components/ApplyClickCta';
 import { logFunnelEvent } from '@/utils/actions/funnelEvents';
 import SkipLink from '@/components/SkipLink';
+import { salaryLabel, salaryRange } from '@/utils/salary';
 import ClosedPosition from '@/components/ClosedPosition';
 
 const modeColor: Record<string, string> = {
@@ -61,6 +62,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 }
 
 function jobPostingJsonLd(job: NonNullable<Awaited<ReturnType<typeof getPublicJobByIdAction>>>, siteUrl: string, canonicalSlug: string) {
+  const salary = salaryRange(job);
   return {
     '@context': 'https://schema.org',
     '@type': 'JobPosting',
@@ -87,13 +89,13 @@ function jobPostingJsonLd(job: NonNullable<Awaited<ReturnType<typeof getPublicJo
         addressCountry: 'IT',
       },
     },
-    baseSalary: (job.salaryMin || job.salaryMax) ? {
+    baseSalary: salary ? {
       '@type': 'MonetaryAmount',
       currency: job.salaryCurrency || 'EUR',
       value: {
         '@type': 'QuantitativeValue',
-        minValue: job.salaryMin || undefined,
-        maxValue: job.salaryMax || undefined,
+        minValue: salary.min,
+        maxValue: salary.max,
         unitText: 'YEAR',
       },
     } : undefined,
@@ -197,6 +199,7 @@ export default async function CareerJobPage({ params }: { params: { slug: string
   await logFunnelEvent({ organizationId: job.organizationId, jobId: job.id, eventType: 'job_view' });
 
   const hasMultipleSites = job.locationInputType === 'select';
+  const salary = salaryRange(job);
 
   const requirementsText = hasMultipleSites ? stripLocationTail(job.requirements) : job.requirements;
 
@@ -304,18 +307,8 @@ export default async function CareerJobPage({ params }: { params: { slug: string
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <MetaCard icon={<MapPin className="w-4 h-4" />} label="Sede" value={sedeMetaValue} />
             <MetaCard icon={<Briefcase className="w-4 h-4" />} label="Settore" value={job.sector} />
-            {(job.salaryMin || job.salaryMax) && (
-              <MetaCard
-                icon={<Euro className="w-4 h-4" />}
-                label="RAL"
-                value={
-                  job.salaryMin && job.salaryMax
-                    ? `€${(job.salaryMin / 1000).toFixed(0)}k – €${(job.salaryMax / 1000).toFixed(0)}k`
-                    : job.salaryMin
-                    ? `da €${(job.salaryMin / 1000).toFixed(0)}k`
-                    : `fino a €${(job.salaryMax! / 1000).toFixed(0)}k`
-                }
-              />
+            {salary && (
+              <MetaCard icon={<Euro className="w-4 h-4" />} label="RAL" value={salaryLabel(salary)} />
             )}
             {job.experienceLevel && (
               <MetaCard icon={<Star className="w-4 h-4" />} label="Esperienza" value={job.experienceLevel} />
