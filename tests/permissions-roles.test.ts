@@ -111,7 +111,7 @@ describe.each(ruoli)("ruolo %s", (role) => {
 
   it(`calendario: lettura sì, scrittura ${scrive ? "sì" : "no"}`, async () => {
     m.results["calendarEvent.findMany"] = [{ id: "e1", title: "t", startDate: new Date(0), endDate: new Date(0) }];
-    m.results["calendarEvent.findUnique"] = { id: "e1", cronofyEventId: "c1" };
+    m.results["calendarEvent.findFirst"] = { id: "e1", cronofyEventId: "c1" };
     m.results["calendarEvent.create"] = m.results["calendarEvent.update"] = { id: "evento-1", cronofyEventId: "c1" };
     expect(await calendario.getCronofyEventsAction()).toHaveLength(1);
     const dati = { summary: "s", start: "2027-01-01T10:00:00Z", end: "2027-01-01T11:00:00Z" };

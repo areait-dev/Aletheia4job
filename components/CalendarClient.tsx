@@ -122,7 +122,7 @@ export default function CalendarClient({ interviews, absences, cronofyEvents = [
   const handleEditClick = (event: any) => {
     setEditingEvent(event);
     setSummary(event.title);
-    setDescription(""); // Se vogliamo la descrizione dovremmo passarla nel memo
+    setDescription(event.description ?? "");
     setStartDate(event.date.format("YYYY-MM-DDTHH:mm"));
     setEndDate(event.endDate ? event.endDate.format("YYYY-MM-DDTHH:mm") : event.date.add(1, 'hour').format("YYYY-MM-DDTHH:mm"));
     setIsAddingEvent(true);
@@ -157,6 +157,8 @@ export default function CalendarClient({ interviews, absences, cronofyEvents = [
         date: dayjs(e.start),
         endDate: e.end ? dayjs(e.end) : null,
         category: "CALENDAR",
+        description: e.description,
+        editable: e.editable,
         recruiter: null,
         location: null,
       }))
@@ -201,6 +203,7 @@ export default function CalendarClient({ interviews, absences, cronofyEvents = [
           <Button 
             variant="ghost" 
             size="icon" 
+            aria-label="Mese precedente"
             onClick={() => setCurrentMonth(prev => prev.subtract(1, 'month'))}
           >
             <ChevronLeft className="w-5 h-5" />
@@ -211,6 +214,7 @@ export default function CalendarClient({ interviews, absences, cronofyEvents = [
           <Button 
             variant="ghost" 
             size="icon" 
+            aria-label="Mese successivo"
             onClick={() => setCurrentMonth(prev => prev.add(1, 'month'))}
           >
             <ChevronRight className="w-5 h-5" />
@@ -410,12 +414,13 @@ export default function CalendarClient({ interviews, absences, cronofyEvents = [
                               </div>
                             </div>
                             
-                            {canEdit && event.type === "CRONOFY" && (
+                            {canEdit && event.type === "CRONOFY" && event.editable && (
                               <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-all">
                                 <Button 
                                   variant="ghost" 
                                   size="icon" 
                                   className="text-primary-strong hover:text-primary-strong hover:bg-primary/10 rounded-xl"
+                                  aria-label="Modifica evento"
                                   onClick={() => handleEditClick(event)}
                                 >
                                   <Pencil className="w-4 h-4" />
@@ -424,6 +429,7 @@ export default function CalendarClient({ interviews, absences, cronofyEvents = [
                                   variant="ghost" 
                                   size="icon" 
                                   className="text-destructive hover:text-destructive hover:bg-destructive/10 rounded-xl"
+                                  aria-label="Elimina evento"
                                   onClick={() => handleDeleteEvent(event.id)}
                                 >
                                   <Trash2 className="w-4 h-4" />

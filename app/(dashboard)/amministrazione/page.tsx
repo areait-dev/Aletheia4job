@@ -98,6 +98,7 @@ async function AdminPage({
           />
           <select
             name="role"
+            aria-label="Ruolo da assegnare con l'invito"
             defaultValue={MembershipRole.RECRUITER}
             className="h-9 rounded-md border bg-background px-3 text-sm"
             disabled={!canManage}
@@ -174,6 +175,7 @@ async function AdminPage({
               </div>
               <select
                 name="role"
+                aria-label={`Ruolo del membro ${member.userId}`}
                 defaultValue={member.role}
                 className="h-9 rounded-md border bg-background px-3 text-sm"
                 disabled={!canManage || !canAssignRole(context.role, member.role)}
@@ -268,6 +270,7 @@ async function AdminPage({
           />
           <select
             name="action"
+            aria-label="Tipo di azione"
             defaultValue={searchParams?.action ?? ""}
             className="h-9 rounded-md border bg-background px-3 text-sm"
           >
@@ -280,12 +283,14 @@ async function AdminPage({
           </select>
           <input
             name="fromDate"
+            aria-label="Dalla data"
             type="date"
             defaultValue={searchParams?.fromDate ?? ""}
             className="h-9 rounded-md border bg-background px-3 text-sm"
           />
           <input
             name="toDate"
+            aria-label="Alla data"
             type="date"
             defaultValue={searchParams?.toDate ?? ""}
             className="h-9 rounded-md border bg-background px-3 text-sm"
