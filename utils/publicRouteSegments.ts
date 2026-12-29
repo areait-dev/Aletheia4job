@@ -5,7 +5,7 @@
 // perimetro del sito pubblico.
 export const DASHBOARD_ROUTE_SEGMENTS = [
   'dashboard', 'archivio', 'posizioni', 'nuovo-candidato', 'amministrazione', 'presenze',
-  'calendario', 'documenti', 'dipendenti', 'inserimento', 'valutazioni', 'selezione', 'statistiche',
+  'calendario', 'documenti', 'dipendenti', 'inserimento', 'valutazioni', 'selezione', 'statistiche', 'contenuti',
 ];
 
 export function isDashboardRoute(pathname: string): boolean {
