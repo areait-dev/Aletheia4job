@@ -5,6 +5,7 @@ import { AuditAction, MembershipRole, MembershipInviteStatus } from "@prisma/cli
 import { canManageMembers, createAuditLogEntry, getCurrentUserPrimaryEmail, getAuthContext } from "@/utils/authz";
 import { authenticateAndRedirect } from "./shared";
 import { sendEmail } from "@/utils/email";
+import { canAssignRole, isMembershipRole, roleChangeError } from "@/utils/memberRules";
 
 async function sendInviteEmail(email: string, token: string) {
   const base = (process.env.NEXT_PUBLIC_SITE_URL || "https://aletheia4job.it").replace(/\/+$/, "");
@@ -27,7 +28,8 @@ export async function getCurrentOrganizationContextAction() {
 }
 
 export async function getTenantMembersAction() {
-  const { organizationId } = await authenticateAndRedirect();
+  const { organizationId, role } = await authenticateAndRedirect();
+  if (!canManageMembers(role)) return [];
   return prisma.membership.findMany({ where: { organizationId }, orderBy: [{ role: "asc" }, { createdAt: "asc" }] });
 }
 
@@ -37,8 +39,9 @@ export async function updateMemberRoleAction(membershipId: string, newRole: Memb
 
   const membership = await prisma.membership.findFirst({ where: { id: membershipId, organizationId } });
   if (!membership) return { ok: false, error: "Membro non trovato" };
-  if (membership.userId === userId && role === MembershipRole.OWNER && newRole !== MembershipRole.OWNER) return { ok: false, error: "Owner non può fare downgrade" };
-  if (membership.role === MembershipRole.OWNER && role !== MembershipRole.OWNER) return { ok: false, error: "Solo un owner può modificare un owner" };
+  if (!isMembershipRole(newRole)) return { ok: false, error: "Ruolo non valido" };
+  const refused = roleChangeError({ userId, role }, membership, newRole);
+  if (refused) return { ok: false, error: refused };
 
   await prisma.membership.update({ where: { id: membershipId }, data: { role: newRole } });
   await createAuditLogEntry({ userId, organizationId, action: AuditAction.UPDATE, entity: "membership", entityId: membershipId, metadata: { newRole } });
@@ -48,6 +51,7 @@ export async function updateMemberRoleAction(membershipId: string, newRole: Memb
 export async function createMemberInviteAction(email: string, inviteRole: MembershipRole) {
   const { userId, organizationId, role } = await authenticateAndRedirect();
   if (!canManageMembers(role)) return { ok: false, error: "Non autorizzato" };
+  if (!isMembershipRole(inviteRole) || !canAssignRole(role, inviteRole)) return { ok: false, error: "Ruolo non assegnabile" };
 
   const normalizedEmail = email.trim().toLowerCase();
   const token = crypto.randomUUID();
@@ -62,7 +66,8 @@ export async function createMemberInviteAction(email: string, inviteRole: Member
 }
 
 export async function getPendingInvitesAction() {
-  const { organizationId } = await authenticateAndRedirect();
+  const { organizationId, role } = await authenticateAndRedirect();
+  if (!canManageMembers(role)) return [];
   return prisma.membershipInvite.findMany({ where: { organizationId, status: MembershipInviteStatus.PENDING }, orderBy: { createdAt: "desc" } });
 }
 
@@ -79,6 +84,7 @@ export async function resendMemberInviteAction(inviteId: string) {
 
   const invite = await prisma.membershipInvite.findFirst({ where: { id: inviteId, organizationId } });
   if (!invite) return { ok: false, error: "Invito non trovato" };
+  if (!canAssignRole(role, invite.role)) return { ok: false, error: "Solo un owner può reinviare l'invito di un owner" };
 
   // Il reinvio genera un nuovo token e una nuova scadenza: il link precedente non vale più.
   const newToken = crypto.randomUUID();
@@ -103,9 +109,13 @@ export async function acceptMemberInviteAction(token: string) {
   if (invite.email.toLowerCase() !== email) return { ok: false, error: "Email non corrispondente" };
 
   await prisma.$transaction(async (tx) => {
+    // Un invito non abbassa mai il ruolo di un proprietario.
+    const current = await tx.membership.findUnique({
+      where: { userId_organizationId: { userId: auth.userId, organizationId: invite.organizationId } },
+    });
     await tx.membership.upsert({
       where: { userId_organizationId: { userId: auth.userId, organizationId: invite.organizationId } },
-      update: { role: invite.role },
+      update: { role: current?.role === MembershipRole.OWNER ? current.role : invite.role },
       create: { userId: auth.userId, organizationId: invite.organizationId, role: invite.role }
     });
     await tx.membershipInvite.update({ where: { id: invite.id }, data: { status: MembershipInviteStatus.ACCEPTED } });

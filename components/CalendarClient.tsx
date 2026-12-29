@@ -37,9 +37,11 @@ type CalendarClientProps = {
   interviews: any[];
   absences: any[];
   cronofyEvents?: any[];
+  /** false per il ruolo di sola lettura: i controlli veri stanno sul server. */
+  canEdit: boolean;
 };
 
-export default function CalendarClient({ interviews, absences, cronofyEvents = [] }: CalendarClientProps) {
+export default function CalendarClient({ interviews, absences, cronofyEvents = [], canEdit }: CalendarClientProps) {
   const router = useRouter();
   const { toast } = useToast();
   const [view, setView] = useState<"list" | "month">("month");
@@ -249,13 +251,15 @@ export default function CalendarClient({ interviews, absences, cronofyEvents = [
       <div className="grid lg:grid-cols-4 gap-8">
         {/* Sidebar */}
         <div className="lg:col-span-1 space-y-6">
-          <Button 
-            onClick={() => setIsAddingEvent(true)}
-            className="w-full h-14 rounded-2xl shadow-lg shadow-primary/20 flex items-center gap-2 text-lg font-bold"
-          >
-            <Plus className="w-5 h-5" />
-            Nuovo Impegno
-          </Button>
+          {canEdit && (
+            <Button 
+              onClick={() => setIsAddingEvent(true)}
+              className="w-full h-14 rounded-2xl shadow-lg shadow-primary/20 flex items-center gap-2 text-lg font-bold"
+            >
+              <Plus className="w-5 h-5" />
+              Nuovo Impegno
+            </Button>
+          )}
 
           <div className="glass rounded-3xl p-6">
             <h3 className="font-bold text-sm uppercase tracking-widest text-muted-foreground mb-4">Riepilogo</h3>
@@ -403,7 +407,7 @@ export default function CalendarClient({ interviews, absences, cronofyEvents = [
                               </div>
                             </div>
                             
-                            {event.type === "CRONOFY" && (
+                            {canEdit && event.type === "CRONOFY" && (
                               <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-all">
                                 <Button 
                                   variant="ghost" 

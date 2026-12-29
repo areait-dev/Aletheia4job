@@ -2,6 +2,7 @@
 
 import dayjs from "dayjs";
 import { authenticateAndRedirect } from "./shared";
+import { canWrite } from "../permissions";
 import prisma from "@/utils/db";
 import { cronofyReadManagedEvents, getCronofyAccessTokenForUser } from "../integrations/cronofy";
 
@@ -77,7 +78,8 @@ export async function createCronofyEventAction(data: {
   start: string;
   end: string;
 }) {
-  const { userId, organizationId } = await authenticateAndRedirect();
+  const { userId, organizationId, role } = await authenticateAndRedirect();
+  if (!canWrite(role)) return { success: false, message: "Il tuo ruolo consente solo la lettura del calendario." };
   
   const cronofyData = await getCronofyAccessTokenForUser({ organizationId, userId });
   if (!cronofyData || !cronofyData.account.calendarId) {
@@ -138,7 +140,8 @@ export async function createCronofyEventAction(data: {
 }
 
 export async function deleteCronofyEventAction(eventId: string) {
-  const { userId, organizationId } = await authenticateAndRedirect();
+  const { userId, organizationId, role } = await authenticateAndRedirect();
+  if (!canWrite(role)) return { success: false, message: "Il tuo ruolo consente solo la lettura del calendario." };
   
   try {
     // 1. Cerca l'evento nel DB locale
@@ -190,7 +193,8 @@ export async function updateCronofyEventAction(eventId: string, data: {
   start: string;
   end: string;
 }) {
-  const { userId, organizationId } = await authenticateAndRedirect();
+  const { userId, organizationId, role } = await authenticateAndRedirect();
+  if (!canWrite(role)) return { success: false, message: "Il tuo ruolo consente solo la lettura del calendario." };
   
   try {
     // 1. Aggiorna DB locale

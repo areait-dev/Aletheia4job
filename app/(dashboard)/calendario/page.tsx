@@ -5,8 +5,11 @@ import { getUpcomingInterviewsAction } from "@/utils/actions/interviews";
 import { getAbsencesAction } from "@/utils/actions/attendance";
 import { getCronofyEventsAction } from "@/utils/actions/cronofy";
 import CalendarClient from "@/components/CalendarClient";
+import { canWrite, getAuthContext } from "@/utils/authz";
 
 export default async function CalendarPage() {
+  const auth = await getAuthContext();
+  const canEdit = !!auth && canWrite(auth.role);
   let interviews: any[] = [];
   let absences: any[] = [];
   let cronofyEvents: any[] = [];
@@ -37,7 +40,7 @@ export default async function CalendarPage() {
         </div>
       </div>
 
-      <CalendarClient interviews={interviews} absences={absences} cronofyEvents={cronofyEvents} />
+      <CalendarClient interviews={interviews} absences={absences} cronofyEvents={cronofyEvents} canEdit={canEdit} />
     </div>
   );
 }
