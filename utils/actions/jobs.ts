@@ -471,10 +471,6 @@ export async function updateApplicationStatusAction(applicationId: string, statu
   }
 }
 
-export async function getActiveJobsForFeed() {
-  return dbUnscoped.job.findMany({ where: { isActive: true }, orderBy: { postedAt: 'desc' } });
-}
-
 export async function getJobStatsBySourceAction() {
   const { organizationId } = await authenticateAndRedirect();
   try {
