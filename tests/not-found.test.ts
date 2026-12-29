@@ -1,5 +1,4 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
-import { readdirSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { NextRequest } from "next/server";
@@ -12,18 +11,14 @@ vi.mock("next-themes", () => ({ useTheme: () => ({ resolvedTheme: "light", setTh
 
 import NotFound from "@/app/not-found";
 import { updateSession } from "@/utils/supabase/middleware";
-import { APP_ROUTE_SEGMENTS } from "@/utils/appRoutes";
+import { appSections } from "@/utils/appSections";
 
 const visita = (path: string) => updateSession(new NextRequest(`http://localhost${path}`));
 
-beforeEach(() => getUser.mockResolvedValue({ data: { user: null } }));
-
-// Cartelle di primo livello di app/, attraversando i gruppi "(...)".
-function segmenti(dir: string): string[] {
-  return readdirSync(dir, { withFileTypes: true })
-    .filter((e) => e.isDirectory())
-    .flatMap((e) => (e.name.startsWith("(") ? segmenti(`${dir}/${e.name}`) : [e.name]));
-}
+beforeEach(() => {
+  process.env.APP_SECTIONS = JSON.stringify(appSections(process.cwd()));
+  getUser.mockResolvedValue({ data: { user: null } });
+});
 
 describe("pagina 404", () => {
   it("è in italiano e porta alle offerte", () => {
@@ -46,9 +41,5 @@ describe("pagina 404", () => {
       const res = await visita(path);
       expect(res.headers.get("location"), path).toBe("http://localhost/login");
     }
-  });
-
-  it("l'elenco dei percorsi coincide con le cartelle di app/", () => {
-    expect([...APP_ROUTE_SEGMENTS].sort()).toEqual(segmenti("app").sort());
   });
 });

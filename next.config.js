@@ -1,4 +1,5 @@
 const incorpora = require('./utils/incorpora.json');
+const { appSections } = require('./utils/appSections');
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -8,6 +9,8 @@ const nextConfig = {
     eslint: {
         ignoreDuringBuilds: true,
     },
+    // Sezioni esistenti, per il middleware (utils/appRoutes.ts).
+    env: { APP_SECTIONS: JSON.stringify(appSections(__dirname)) },
     experimental: {
         serverComponentsExternalPackages: ['pdf-parse', 'pdfjs-dist'],
     },
