@@ -5,6 +5,7 @@ import { setTenantContext } from "../tenant-context";
 import { logger } from "../logger";
 import { checkRateLimit, getClientIp } from "../rate-limiter";
 import { validateCvForOrganization } from "../cvStorage";
+import { normalizeEmail, savePublicSubmission, withMinimumDuration } from "../publicSubmission";
 import {
   TEACHER_SOURCE,
   teacherLongListSchema,
@@ -18,6 +19,10 @@ import {
 // candidatura spontanea. Il profilo viene salvato come Candidate (source
 // "Long List Docenti") e notificato via email all'indirizzo interno.
 export async function applyTeacherLongListAction(input: TeacherLongListInput) {
+  return withMinimumDuration(() => saveTeacherApplication(input));
+}
+
+async function saveTeacherApplication(input: TeacherLongListInput) {
   const clientIp = getClientIp();
   const rateLimit = checkRateLimit(`teacher-longlist:${clientIp}`, 5, 10 * 60 * 1000);
   if (!rateLimit.allowed) {
@@ -47,7 +52,7 @@ export async function applyTeacherLongListAction(input: TeacherLongListInput) {
 
   const [firstName, ...rest] = values.fullName.split(/\s+/);
   const lastName = rest.join(" ");
-  const emailLower = values.email.toLowerCase();
+  const emailLower = normalizeEmail(values.email);
   const submittedAt = new Date();
   const notesBlock = buildNotesBlock(values, submittedAt);
   const areasLabel = formatAreas(values);
@@ -55,54 +60,31 @@ export async function applyTeacherLongListAction(input: TeacherLongListInput) {
   let candidateId = "";
 
   try {
-    const existing = await prisma.candidate.findFirst({
-      where: { email: { equals: emailLower, mode: "insensitive" }, organizationId },
-    });
-
     // Il CV deve essere un file caricato per questa organizzazione (prefisso organizationId).
-    const cvCheck = validateCvForOrganization(values.cvUrl, organizationId, { existingCvUrl: existing?.cvUrl });
+    const cvCheck = validateCvForOrganization(values.cvUrl, organizationId);
     if (!cvCheck.ok) return { ok: false as const, error: cvCheck.error };
     const cvValue = cvCheck.value;
+    const person = { firstName, lastName, phone: values.phone, city: values.city };
 
-    if (existing) {
-      alreadyInDatabase = true;
-      candidateId = existing.id;
-      // Candidato già presente (es. si era candidato a un annuncio): non
-      // sovrascriviamo ruolo/settore/fonte, aggiungiamo il blocco Long List
-      // alle note e aggiorniamo contatti e CV.
-      await prisma.candidate.update({
-        where: { id: existing.id },
-        data: {
-          firstName,
-          lastName: lastName || existing.lastName,
-          phone: values.phone,
-          city: values.city,
-          ...(cvValue ? { cvUrl: cvValue } : {}),
-          notes: existing.notes ? `${existing.notes}\n\n${notesBlock}` : notesBlock,
-        },
-      });
-    } else {
-      const created = await prisma.candidate.create({
-        data: {
-          firstName,
-          lastName,
-          email: emailLower,
-          phone: values.phone,
-          city: values.city,
-          role: values.profile,
-          seniority: "N/D",
-          sector: "Formazione",
-          skills: areasLabel,
-          status: "Nuovo",
-          source: TEACHER_SOURCE,
-          notes: notesBlock,
-          organizationId,
-          userId,
-          cvUrl: cvValue,
-        },
-      });
-      candidateId = created.id;
-    }
+    const result = await savePublicSubmission(prisma, {
+      organizationId,
+      email: emailLower,
+      create: {
+        ...person,
+        role: values.profile,
+        seniority: "N/D",
+        sector: "Formazione",
+        skills: areasLabel,
+        status: "Nuovo",
+        source: TEACHER_SOURCE,
+        notes: notesBlock,
+        userId,
+        cvUrl: cvValue,
+      },
+      submission: { form: "docenti", data: person, cvUrl: cvValue, details: notesBlock },
+    });
+    alreadyInDatabase = !result.isNew;
+    candidateId = result.candidateId;
   } catch (error) {
     logger.error("Errore salvataggio Long List Docenti", error);
     return { ok: false as const, error: "Si è verificato un errore durante l'invio. Riprova." };
@@ -196,7 +178,7 @@ async function sendNotificationEmail(
   const html = `
     <div style="font-family:Arial,sans-serif;font-size:14px;color:#1f2937">
       <h2 style="margin:0 0 12px">Nuova candidatura Long List Docenti</h2>
-      ${alreadyInDatabase ? '<p style="color:#b45309">Il candidato era già presente nel database: il profilo è stato aggiornato.</p>' : ""}
+      ${alreadyInDatabase ? '<p style="color:#b45309">Il candidato era già presente nel database: la scheda non è stata modificata. Nuovi dati inviati, da verificare.</p>' : ""}
       <table cellpadding="6" style="border-collapse:collapse">
         ${rows
           .map(

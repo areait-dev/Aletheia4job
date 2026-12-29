@@ -2,6 +2,7 @@ import { AuditAction } from "@prisma/client";
 import { dbUnscoped } from "@/utils/db";
 import { createAuditLogEntry } from "@/utils/authz";
 import { logger } from "@/utils/logger";
+import { SUBMISSION_AUTHOR } from "@/utils/publicSubmission";
 import { inngest } from "@/inngest/client";
 import { deleteCvFileWithRetry, resolveCvRef } from "@/utils/cvStorage";
 
@@ -23,7 +24,10 @@ export async function removeCvFileAfterCandidateDelete(
 
     // Il file potrebbe essere condiviso con un altro candidato: in tal caso non si tocca.
     const stillReferenced = await dbUnscoped.candidate.count({ where: { cvUrl: { in: [cvUrl as string, ref.path] } } });
-    if (stillReferenced > 0) {
+    const inSubmissions = await dbUnscoped.candidateNote.count({
+      where: { authorId: SUBMISSION_AUTHOR, content: { contains: ref.path } },
+    });
+    if (stillReferenced > 0 || inSubmissions > 0) {
       logger.warn("[cv-delete] file ancora collegato a un altro candidato: non eliminato", { path: ref.path });
       return { status: "skipped", detail: "file ancora collegato a un altro candidato" };
     }

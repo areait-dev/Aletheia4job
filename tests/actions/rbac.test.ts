@@ -19,6 +19,7 @@ const prismaMock = vi.hoisted(() => ({
     findFirst: vi.fn(),
     delete: vi.fn(),
   },
+  candidateNote: { findMany: vi.fn(async () => []), count: vi.fn(async () => 0) },
   $transaction: vi.fn(),
 }));
 

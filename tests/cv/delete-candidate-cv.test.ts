@@ -6,6 +6,7 @@ const remove = vi.hoisted(() => vi.fn());
 const inngestSend = vi.hoisted(() => vi.fn());
 const prismaMock = vi.hoisted(() => ({
   candidate: { findFirst: vi.fn(), deleteMany: vi.fn(), count: vi.fn() },
+  candidateNote: { findMany: vi.fn(), count: vi.fn() },
   $transaction: vi.fn(),
 }));
 
@@ -47,6 +48,8 @@ describe("deleteCandidateAction: elimina anche il CV dallo Storage", () => {
     prismaMock.candidate.findFirst.mockResolvedValue({ cvUrl: "org-1/a.pdf" });
     prismaMock.candidate.deleteMany.mockResolvedValue({ count: 1 });
     prismaMock.candidate.count.mockResolvedValue(0);
+    prismaMock.candidateNote.findMany.mockResolvedValue([]);
+    prismaMock.candidateNote.count.mockResolvedValue(0);
     remove.mockImplementation(async () => {
       events.push("remove");
       return { data: [], error: null };
@@ -61,6 +64,14 @@ describe("deleteCandidateAction: elimina anche il CV dallo Storage", () => {
     expect(events).toEqual(["tx-commit", "remove"]);
     expect(mockAudit).toHaveBeenCalledTimes(1); // solo l'audit dell'eliminazione del candidato
     expect(inngestSend).not.toHaveBeenCalled();
+  });
+
+  it("elimina anche i CV degli invii dal modulo pubblico, nuovo e precedente", async () => {
+    prismaMock.candidateNote.findMany.mockResolvedValue([
+      { content: JSON.stringify({ form: "annuncio", status: "aggiornata", data: {}, cvUrl: "org-1/b.pdf", previousCvUrl: "org-1/c.pdf" }) },
+    ]);
+    expect(await run()).toBe(true);
+    expect(remove.mock.calls.map(([p]) => p[0]).sort()).toEqual(["org-1/a.pdf", "org-1/b.pdf", "org-1/c.pdf"]);
   });
 
   it("candidato senza CV: nessuna chiamata allo Storage", async () => {
