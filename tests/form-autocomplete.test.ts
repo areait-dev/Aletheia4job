@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createElement } from "react";
+import { createElement, type FC } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 vi.mock("@/utils/actions", () => ({}));
@@ -12,7 +12,7 @@ import SpontaneousApplicationForm from "@/components/SpontaneousApplicationForm"
 const moduli = {
   "annuncio": createElement(JobApplicationForm, { jobId: "job-1", jobTitle: "Autista" }),
   "candidatura spontanea": createElement(SpontaneousApplicationForm),
-  "incorporato": createElement(SpontaneousApplicationForm, { incorporata: true }),
+  "incorporato": createElement(SpontaneousApplicationForm as FC<{ incorporata?: boolean }>, { incorporata: true }),
 };
 
 describe.each(Object.entries(moduli))("modulo %s", (_nome, modulo) => {
