@@ -298,7 +298,7 @@ export default function JobApplicationForm({ jobId, jobTitle, locationInputType,
           name="cvUrl"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Carica CV (PDF, DOC, DOCX)<RequiredMark /></FormLabel>
+              <FormLabel>Carica CV (PDF, DOC, DOCX) (obbligatorio)<RequiredMark /></FormLabel>
               <div className="relative rounded-2xl focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 ring-offset-background">
                 <FormControl>
                   <input
