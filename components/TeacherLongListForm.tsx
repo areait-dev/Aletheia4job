@@ -364,7 +364,7 @@ export default function TeacherLongListForm() {
           name="cvUrl"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Curriculum vitae (obbligatorio) * <span className="font-normal text-muted-foreground">(PDF, DOC, DOCX, max {MAX_UPLOAD_LABEL})</span></FormLabel>
+              <FormLabel>Curriculum vitae (obbligatorio) <span aria-hidden="true">*</span> <span className="font-normal text-muted-foreground">(PDF, DOC, DOCX, max {MAX_UPLOAD_LABEL})</span></FormLabel>
               <div className="relative rounded-md focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 ring-offset-background">
                 <FormControl>
                   <input
