@@ -83,6 +83,8 @@ export default function CandidaturaIncorporata({
 
   return (
     <main ref={setContenitore} data-incorpora={tema} className={fontClassName}>
+      {/* Il titolo a video lo mostra già la pagina contenitore. */}
+      <h1 className="sr-only">Candidatura spontanea</h1>
       <SpontaneousApplicationForm incorporata origine={incorpora.origineCandidatura} />
     </main>
   );

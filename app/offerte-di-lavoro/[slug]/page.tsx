@@ -221,13 +221,13 @@ export default async function CareerJobPage({ params }: { params: { slug: string
       />
       <SkipLink />
       {/* Top bar */}
-      <div className="border-b border-border/50 bg-background/80 backdrop-blur-sm sticky top-0 z-10">
+      <header className="border-b border-border/50 bg-background/80 backdrop-blur-sm sticky top-0 z-10">
         <div className="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-2 sm:gap-4 min-w-0">
             <Link href="/" className="shrink-0">
               <Logo size={28} showText={false} />
             </Link>
-            <Link href="/" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary-strong transition-colors font-medium min-w-0">
+            <Link href="/" aria-label="Tutte le posizioni" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary-strong transition-colors font-medium min-w-0">
               <ArrowLeft className="w-4 h-4 shrink-0" /> <span className="hidden sm:inline truncate">Tutte le posizioni</span>
             </Link>
           </div>
@@ -242,7 +242,7 @@ export default async function CareerJobPage({ params }: { params: { slug: string
             </ApplyClickCta>
           </div>
         </div>
-      </div>
+      </header>
 
       <main id="contenuto" tabIndex={-1} className="max-w-4xl mx-auto px-4 py-10 space-y-8 focus:outline-none">
         {/* Immagine annuncio */}
