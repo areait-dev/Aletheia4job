@@ -14,7 +14,7 @@ export default function RegistrazionePage() {
   return (
     <div className="min-h-screen bg-background">
       <SkipLink />
-      <div className="relative overflow-hidden bg-gradient-to-br from-primary/15 via-muted/40 to-background border-b border-border/50">
+      <header className="relative overflow-hidden bg-gradient-to-br from-primary/15 via-muted/40 to-background border-b border-border/50">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-0 left-1/4 w-96 h-96 rounded-full bg-primary/10 blur-3xl" />
           <div className="absolute bottom-0 right-1/4 w-64 h-64 rounded-full bg-primary/10 blur-2xl" />
@@ -29,7 +29,7 @@ export default function RegistrazionePage() {
           </Link>
           <ThemeToggle />
         </div>
-      </div>
+      </header>
 
       <main id="contenuto" tabIndex={-1} className="max-w-2xl mx-auto px-4 py-10 focus:outline-none">
         <SpontaneousApplicationForm />
