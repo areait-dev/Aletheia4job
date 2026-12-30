@@ -47,7 +47,12 @@ export default function PrivacyPolicyContent() {
         In qualità di Agenzia per il Lavoro, Alètheia S.r.l. tratta i dati personali dei candidati per le finalità di ricerca,
         selezione e intermediazione di personale, secondo quanto riepilogato nella tabella seguente.
       </p>
-      <div className="overflow-x-auto rounded-2xl border border-border">
+      <div
+        role="region"
+        aria-label="Tabella di finalità, dati trattati e conservazione"
+        tabIndex={0}
+        className="overflow-x-auto rounded-2xl border border-border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      >
         <table className="w-full min-w-[640px] border-collapse text-xs sm:text-sm">
           <thead>
             <tr className="bg-muted/50 text-left">

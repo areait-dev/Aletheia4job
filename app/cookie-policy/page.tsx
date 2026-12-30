@@ -67,7 +67,12 @@ export default function CookiePolicyPage() {
               staff interno) e non richiedono consenso. I cookie di Google Analytics, forniti da Google Ireland
               Limited, vengono installati solo dopo aver premuto &quot;Accetta&quot; nel banner.
             </p>
-            <div className="overflow-x-auto rounded-2xl border border-border">
+            <div
+              role="region"
+              aria-label="Tabella dei cookie utilizzati"
+              tabIndex={0}
+              className="overflow-x-auto rounded-2xl border border-border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
               <table className="w-full min-w-[640px] border-collapse text-xs sm:text-sm">
                 <thead>
                   <tr className="bg-muted/50 text-left">
