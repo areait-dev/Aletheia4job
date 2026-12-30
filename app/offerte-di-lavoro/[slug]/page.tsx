@@ -227,7 +227,7 @@ export default async function CareerJobPage({ params }: { params: { slug: string
             <Link href="/" className="shrink-0">
               <Logo size={28} showText={false} />
             </Link>
-            <Link href="/" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary-strong transition-colors font-medium min-w-0">
+            <Link href="/" aria-label="Tutte le posizioni" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary-strong transition-colors font-medium min-w-0">
               <ArrowLeft className="w-4 h-4 shrink-0" /> <span className="hidden sm:inline truncate">Tutte le posizioni</span>
             </Link>
           </div>
